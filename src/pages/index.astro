@@ -45,7 +45,7 @@ const todo = [
   <section class="cover">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset={url(film.posterTall)} />
-      <img src={url(film.posterWide)} alt="Treetops Cottage at night, its timber gables lit under the Milky Way" width="1920" height="1080" fetchpriority="high" />
+      <img src={url(film.posterWide)} alt="The Studio at Treetops Cottage: a wide bed, timber ceiling and seats by a window full of trees" width="1920" height="1080" fetchpriority="high" />
     </picture>
     <video data-film data-wide={url(film.wide)} data-tall={url(film.tall)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap">
@@ -64,7 +64,7 @@ const todo = [
           <p class="serif">A dining pavilion in slate and glass</p>
         </a>
       </div>
-      <button type="button" class="pause" data-pause hidden><Icon name="pause" /><Icon name="play" /></button>
+      <button type="button" class="pause" data-pause hidden><Icon name="pause" /><Icon name="play" /><span>Pause film</span></button>
     </div>
   </section>
 

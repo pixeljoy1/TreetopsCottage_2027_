@@ -52,7 +52,7 @@ if (film && pause) {
   // What the visitor wants, not what the network has managed so far: on a slow phone the film can take a while to begin.
   let wanted = !calm.matches && !saving;
   let near = true;
-  const show = () => { pause.dataset.on = String(wanted); pause.setAttribute('aria-label', wanted ? 'Pause the film' : 'Play the film'); };
+  const show = () => { pause.dataset.on = String(wanted); $('span', pause)!.textContent = wanted ? 'Pause film' : 'Play film'; };
   const run = () => {
     show();
     if (!wanted || !near) { film.pause(); return; }

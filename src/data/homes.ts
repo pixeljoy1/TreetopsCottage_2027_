@@ -142,12 +142,12 @@ export const homes: Home[] = [
     best: '3 adults, or 2 with 2 children',
     page: {
       description: 'A private one-bedroom home on the ground floor of Treetops Cottage, Naggar, with a living room, kitchen, dining and verandah.',
-      cover: { photo: 'b-night', tall: 'b-tall', focus: '55% 50%' },
+      cover: { photo: 'b-living', focus: '60% 45%' },
       line: ['A little closer', 'to the earth'],
       opening: 'The Bangloo is a whole home on the ground floor. The garden begins at the verandah, the kitchen is your own, and the living room has floors of warm parquet and a sofa for every kind of afternoon.',
       glance: [['users-three', '3 adults', 'or 2 with 2 children'], ['bed', 'One', 'ensuite bedroom'], ['couch', 'Private', 'living room'], ['cooking-pot', 'Yours', 'kitchen and dining table'], ['plant', 'A verandah', 'and a sit-out'], ['door-open', 'Private', 'entrance']],
       side: { photo: 'b-flowers', focus: '50% 60%' },
-      feature: { photo: 'b-living', line: ['The art of', 'staying in'], focus: '50% 70%' },
+      feature: { photo: 'b-night', line: ['The art of', 'staying in'], focus: '50% 70%' },
       rooms: { line: ['Rest comes', 'naturally'], lead: 'Cook, eat, put your feet up. Nobody needs the table back.', list: [
         { photo: 'bangloo', title: 'Living and dining', text: 'From the table you can see the sofas, the window seat and the trees outside.' },
         { photo: 'b-bed2', title: 'The bedroom', text: 'A timber bed on a parquet floor, just off the living room.' },
