@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../data/url';
+import { contact } from '../data/contact';
+/** The road from the airport, drawn over the real valley as the cards are read. Moving part: src/scripts/valley.ts. */
+const legs = [
+  { far: 'Bhuntar', name: 'Land beside the Beas', text: 'Kullu Manali airport lies on the valley floor, at about 1,090 m. Naggar is up the river from here.' },
+  { far: '11 km', name: 'Up the river to Kullu', text: 'The Manali highway keeps the Beas company all the way to Kullu town.' },
+  { far: 'Patlikuhal', name: 'Cross the river', text: 'Stay on the highway as far as Patlikuhal. Leave it there and take the bridge over the Beas.' },
+  { far: '5 km', name: 'Climb to Naggar', text: 'The road winds uphill from the river. At the top, Naggar is to the left.' },
+  { far: 'Naggar', name: 'You are at Treetops', text: 'You have come up about 600 m from the runway, and the valley is laid out below you.' },
+];
+---
+<section class="road" id="road" data-valley={url('road/')}>
+  <div class="road-map" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset={url('road/still-tall.webp')} /><img src={url('road/still.webp')} alt="" loading="lazy" width="1600" height="900" /></picture>
+    <canvas></canvas>
+    <i class="traveller"></i>
+    <p class="place" data-at="start"><b>Bhuntar airport</b></p>
+    <p class="place" data-at="kullu"><b>Kullu</b></p>
+    <p class="place" data-at="bridge"><b>Patlikuhal</b></p>
+    <p class="place home" data-at="home"><Icon name="house-line" /><b>Treetops Cottage</b></p>
+  </div>
+  <div class="legs">
+    <div class="leg on"><div class="wrap"><h2>The road <em>to Treetops</em></h2><p class="lead">From Bhuntar airport, up the Kullu valley and over the Beas to Naggar.</p><p class="credit">Drawn on the true shape of the valley. The road is a guide, not a survey.</p></div></div>
+    <ol>
+      {legs.map((l, i) => (
+        <li class="leg"><div class="wrap">
+          <p class="far">{l.far}</p>
+          <h3>{l.name}</h3>
+          <p class="lead">{l.text}</p>
+          {i === legs.length - 1 && <p class="ways"><a class="button light" href={contact.map} target="_blank" rel="noopener"><Icon name="map-pin" />Open in Google Maps</a><a class="link" href={contact.tel}>Call Chandan</a></p>}
+        </div></li>
+      ))}
+    </ol>
+  </div>
+</section>

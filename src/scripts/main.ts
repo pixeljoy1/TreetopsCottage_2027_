@@ -49,27 +49,35 @@ const film = $<HTMLVideoElement>('[data-film]');
 const pause = $<HTMLButtonElement>('[data-pause]');
 if (film && pause) {
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  let stopped = calm.matches || !!saving;
-  let loaded = false;
-  const show = () => {
-    const playing = !film.paused;
-    pause.textContent = playing ? 'Pause film' : 'Play film';
+  // What the visitor wants, not what the network has managed so far: on a slow phone the film can take a while to begin.
+  let wanted = !calm.matches && !saving;
+  let near = true;
+  const show = () => { pause.dataset.on = String(wanted); pause.setAttribute('aria-label', wanted ? 'Pause the film' : 'Play the film'); };
+  const run = () => {
+    show();
+    if (!wanted || !near) { film.pause(); return; }
+    if (!film.src) film.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? film.dataset.tall! : film.dataset.wide!;
+    // A phone saving its battery refuses to start films by itself: offer the play sign instead.
+    film.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') { wanted = false; show(); } });
   };
-  const play = () => {
-    if (!loaded) {
-      film.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? film.dataset.tall! : film.dataset.wide!;
-      loaded = true;
-    }
-    film.play().catch(show);
-  };
-  film.addEventListener('playing', () => { film.classList.add('ready'); show(); });
-  film.addEventListener('pause', show);
+  film.muted = true;
+  film.addEventListener('playing', () => film.classList.add('ready'));
   film.addEventListener('error', () => { pause.hidden = true; film.classList.remove('ready'); });
   pause.hidden = false;
-  show();
-  pause.addEventListener('click', () => { stopped = !film.paused; if (stopped) film.pause(); else play(); });
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!stopped) play(); }).observe(film);
+  pause.addEventListener('click', () => { wanted = !wanted; run(); });
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; run(); }).observe(film);
 }
+
+// A dated line leaves the page once its day has passed.
+document.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => { if (Date.now() > Date.parse(el.dataset.until!)) el.remove(); });
+
+// The road from the airport is fetched only when it is close.
+const valley = $<HTMLElement>('[data-valley]');
+if (valley && !calm.matches) new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  o.disconnect();
+  import('./valley').then((m) => m.startValley(valley)).catch(() => valley.classList.remove('running'));
+}, { rootMargin: '150% 0px' }).observe(valley);
 
 // Photographs open large. Without scripts the link simply opens the picture.
 const viewer = $<HTMLDialogElement>('[data-viewer]')!;

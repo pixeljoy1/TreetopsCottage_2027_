@@ -1,9 +1,10 @@
 ---
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
+import Road from '../components/Road.astro';
 import Icon from '../components/Icon.astro';
 import { homes, short } from '../data/homes';
-import { upnorth } from '../data/contact';
+import { upnorth, opens } from '../data/contact';
 import { film } from '../data/film';
 import { url } from '../data/url';
 
@@ -14,6 +15,7 @@ const around = [
   ['The night sky', '#sky'],
   ['Golden comforts', '#stay'],
   ['The Naggar experience', '#naggar'],
+  ['The road from the airport', '#road'],
   ['Begin your story', '#ask'],
 ];
 const comforts = [
@@ -62,7 +64,7 @@ const todo = [
           <p class="serif">A dining pavilion in slate and glass</p>
         </a>
       </div>
-      <button type="button" class="pause" data-pause hidden>Pause film</button>
+      <button type="button" class="pause" data-pause hidden><Icon name="pause" /><Icon name="play" /></button>
     </div>
   </section>
 
@@ -129,6 +131,7 @@ const todo = [
     <div class="wrap">
       <h2><em>The</em> Glasshouse</h2>
       <div class="rise">
+        <p class="opens" data-until={opens.until}>{opens.words}</p>
         <p class="lead">A window to the mountains. A dining pavilion in slate and glass, where the outdoors is always part of the meal.</p>
         <a class="button light" href={url('glasshouse.html')}>Step inside<Icon name="arrow-right" /></a>
       </div>
@@ -175,6 +178,8 @@ const todo = [
       <ol class="walks">{near.map(([a, b]) => <li><span>{a}</span><i>{b}</i></li>)}</ol>
     </div>
   </section>
+
+  <Road />
 
   <section class="todo">
     <Photo name="panorama" ratio="auto" sizes="max(100vw, 180vh)" focus="50% 30%" />

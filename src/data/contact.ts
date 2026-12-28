@@ -16,3 +16,6 @@ export const whatsapp = (home?: string) =>
 
 /** Our sister concern. When its new site moves to upnorth.co.in, change this one line. */
 export const upnorth = 'https://newsite.upnorth.co.in/';
+
+/** Shown on the Glasshouse until the day has passed, then it takes itself away. */
+export const opens = { words: 'Opens 7 January 2027', until: '2027-01-08T00:00:00+05:30' };

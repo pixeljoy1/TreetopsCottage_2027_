@@ -4,7 +4,7 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Brochure from '../components/Brochure.astro';
 import { url } from '../data/url';
-import { write } from '../data/contact';
+import { write, opens } from '../data/contact';
 const parts = [
   ['g-slate', 'Glass and slate', 'A light-filled roof in local slate and glass'],
   ['g-wood', 'Traditional woodwork', 'Hand-carved skirting, from local craft'],
@@ -24,6 +24,7 @@ const note = 'Architectural visualisation';
     <p class="serif craft">Heritage craft in a contemporary Himalayan setting</p>
     <div class="wrap poster-foot">
       <div class="rise">
+        <p class="opens" data-until={opens.until}>{opens.words}</p>
         <p class="lead">A thoughtfully crafted dining pavilion at Treetops Cottage, where local materials, traditional detailing and modern comfort come together.</p>
         <a class="button light" href={write('Hello Chandan, I would like to know more about the Glasshouse at Treetops Cottage. ')} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about the Glasshouse</a>
       </div>
