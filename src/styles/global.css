@@ -151,11 +151,6 @@ h3 { font-size: var(--mid); font-style: italic; line-height: 1.12; }
 .chapter-cover > .wrap { position: relative; z-index: 1; min-height: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 34vh; padding-block: clamp(40px, 5vw, 80px) 0; }
 .chapter-cover.first { height: 100svh; min-height: 620px; }
 .chapter-cover.first > .wrap { height: 100%; gap: 0; padding-block: 104px 32px; }
-.get { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 14px; border: 1px solid var(--amber); background: rgb(12 34 48 / 0.62); color: var(--warm); font: 400 16px/1 var(--sans); text-decoration: none; text-shadow: none; letter-spacing: 0; white-space: nowrap; transition: background 0.4s; }
-.get:hover { background: rgb(12 34 48 / 0.92); }
-.get .icon { width: 22px; height: 22px; color: var(--amber); }
-.get small { font-size: 13px; opacity: 0.78; }
-.opener .get { display: flex; width: max-content; margin-top: 28px; }
 .opener { text-shadow: 0 0 34px rgb(12 34 48 / 0.75), 0 0 5px rgb(12 34 48 / 0.35); }
 .where { text-shadow: 0 0 14px rgb(12 34 48 / 0.9), 0 0 4px rgb(12 34 48 / 0.8); font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; }
 .panel { padding: clamp(28px, 3vw, 48px); background: rgb(12 34 48 / 0.9); color: var(--warm); }

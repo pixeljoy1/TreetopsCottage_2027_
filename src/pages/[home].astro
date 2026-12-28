@@ -1,7 +1,6 @@
 ---
 import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
-import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
 import Ask from '../components/Ask.astro';
 import Icon from '../components/Icon.astro';
@@ -20,7 +19,7 @@ const best = h.best;
   {p.cover.split ? (
     <section class:list={['split night', { wide: p.cover.wide }]}>
       <div class="wrap">
-        <Title class="opener" name={name} sub={h.kind}><Download slug={h.slug} /></Title>
+        <Title class="opener" name={name} sub={h.kind} />
         <Photo name={p.cover.photo} eager ratio="auto" focus={p.cover.focus} shown={p.cover.wide ? 1.5 : 0.8} sizes="(max-width: 900px) 100vw, 45vw" />
       </div>
     </section>
@@ -28,7 +27,7 @@ const best = h.best;
     <section class="chapter-cover first">
       <Photo name={p.cover.photo} tall={p.cover.tall} eager ratio="auto" focus={p.cover.focus} sizes="max(100vw, 150vh)" />
       <div class="wrap">
-        <Title class="opener" name={name} sub={h.kind}><Download slug={h.slug} /></Title>
+        <Title class="opener" name={name} sub={h.kind} />
         <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
       </div>
     </section>
