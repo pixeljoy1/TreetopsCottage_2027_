@@ -1,21 +1,22 @@
 ---
 import { url } from '../data/url';
 import { whatsapp } from '../data/contact';
+import { places } from '../data/places';
 import Icon from './Icon.astro';
-const links = [['The Stay Collection', 'index.html#homes'], ['The Glasshouse', 'glasshouse.html'], ['Amenities & Hospitality', 'index.html#stay'], ['See & Do in Naggar', 'index.html#naggar']];
+const links = [[places.homes, 'index.html#homes'], [places.glasshouse, 'glasshouse.html'], [places.stay, 'index.html#stay'], [places.naggar, 'index.html#naggar']] as const;
 const life = { href: url('treetops-life.html'), 'aria-label': 'Open Treetops Life, our magazine' };
 ---
 <header class="top" data-top>
   <a class="logo" href={url('index.html')} aria-label="Treetops Cottage, home page"><img src={url('logo-light.svg')} width="544" height="236" alt="Treetops Cottage" /></a>
   <nav aria-label="Main">
-    {links.map(([t, to]) => <a href={url(to)}>{t}</a>)}
+    {links.map(([p, to]) => <a href={url(to)}>{p.name}</a>)}
     <a class="life" {...life}>Treetops Life<Icon name="book-open" /></a>
     <a class="ask" href={whatsapp()} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Book on WhatsApp</a>
   </nav>
   <details class="menu" data-menu>
     <summary><span class="open">Menu</span><span class="close">Close</span></summary>
     <div>
-      {links.map(([t, to]) => <a href={url(to)}>{t}</a>)}
+      {links.map(([p, to]) => <a href={url(to)}><Icon name={p.icon} />{p.name}</a>)}
       <a class="small" {...life}><Icon name="book-open" />Treetops Life</a>
       <a class="small" href={whatsapp()} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Book on WhatsApp</a>
     </div>

@@ -6,19 +6,10 @@ import Road from '../components/Road.astro';
 import Icon from '../components/Icon.astro';
 import { homes, short } from '../data/homes';
 import { upnorth, opens } from '../data/contact';
+import { places } from '../data/places';
 import { film } from '../data/film';
 import { url } from '../data/url';
 
-const around = [
-  ['The Penthouse', url('penthouse.html')],
-  ['The Stay Collection', '#homes'],
-  ['The Glasshouse', '#glasshouse'],
-  ['The Heavens', '#sky'],
-  ['Amenities & Hospitality', '#stay'],
-  ['See & Do in Naggar', '#naggar'],
-  ['The Road to Treetops', '#road'],
-  ['Contact & Booking', '#ask'],
-];
 const comforts = [
   ['fork-knife', 'Meals to order', 'Home-style food from the Treetops Kitchen'],
   ['broom', 'Housekeeping', 'Every day'],
@@ -37,7 +28,7 @@ const near = [
   ['Jana Waterfall', '30 min drive'],
 ];
 const todo = [
-  ['person-simple-hike', 'Nature walks'], ['house-line', 'Village tours'], ['flower-lotus', 'Yoga'], ['bird', 'Birdwatching'],
+  ['person-simple-hike', 'Nature walks'], ['signpost', 'Village tours'], ['flower-lotus', 'Yoga'], ['bird', 'Birdwatching'],
   ['bicycle', 'Mountain biking'], ['parachute', 'Paragliding'], ['motorcycle', 'Motorbikes and drives'], ['waves', 'Lake hopping'],
   ['mask-happy', 'Cultural tours'], ['basket', 'Riverside picnics'], ['campfire', 'Bonfires'], 
 ];
@@ -81,7 +72,7 @@ const todo = [
         </div>
         <nav class="contents rise" aria-label="On this page">
           <h3>Look around</h3>
-          <ul>{around.map(([t, to]) => <li><a href={to}>{t}<Icon name="arrow-right" /></a></li>)}</ul>
+          <ul>{Object.entries(places).map(([id, p]) => <li><a href={`#${id}`}><Icon name={p.icon} /><span>{p.name}</span><Icon name="arrow-right" /></a></li>)}</ul>
         </nav>
       </div>
     </div>

@@ -140,9 +140,11 @@ h3 { font-size: var(--mid); font-style: italic; line-height: 1.12; }
 .drop::first-letter { float: left; margin: 0.06em 0.09em 0 0; font: 400 4.5em/0.74 var(--display); color: var(--gold); }
 .signed { margin-top: 28px; padding-top: 20px; font: italic 400 clamp(22px, 1.9vw, 30px)/1.25 var(--serif); }
 .contents h3 { margin-top: -6px; color: #8a6623; margin-bottom: 18px; }
-.contents a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding 0.5s var(--ease); }
+.contents a { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding 0.5s var(--ease); }
 .contents a:hover { padding-inline: 10px 0; }
-.contents .icon, .numbered .icon { width: 24px; height: 24px; }
+.contents .icon, .numbered .icon { flex: none; width: 24px; height: 24px; }
+.contents span { flex: 1; }
+.contents .icon:first-child { color: var(--gold); }
 
 /* Chapter covers */
 .chapter-cover { position: relative; min-height: min(112vh, 1100px); color: #fff; background: var(--night); }
@@ -603,7 +605,7 @@ html:not(.live) .through .after { bottom: 28px; }
   .menu .close, .menu[open] .open { display: none; }
   .menu[open] .close { display: inline; }
   .menu > div { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 80px var(--gap) 40px; background: var(--night); }
-  .menu > div a { padding: 10px 0; font: 420 34px/1.2 var(--display); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .menu > div a { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 420 28px/1.2 var(--display); text-decoration: none; border-bottom: 1px solid var(--line); }
   .menu > div .small { display: flex; align-items: center; gap: 10px; margin-top: 22px; border: 0; font: 500 18px var(--sans); }
   .menu > div .small + .small { margin-top: 0; }
   .menu-open, .menu-open body { overflow: hidden; }
