@@ -1,0 +1,7 @@
+---
+import { readFileSync } from 'node:fs';
+interface Props { name: string }
+const { name } = Astro.props;
+const svg = readFileSync(`node_modules/@phosphor-icons/core/assets/light/${name}-light.svg`, 'utf8').replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" ');
+---
+<Fragment set:html={svg} />

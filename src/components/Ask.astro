@@ -1,6 +1,7 @@
 ---
 import { whatsapp } from '../data/contact';
+import Icon from './Icon.astro';
 interface Props { home?: string; label?: string; light?: boolean }
 const { home, label = 'Ask on WhatsApp', light = false } = Astro.props;
 ---
-<a class:list={['button', { light }]} href={whatsapp(home)} target="_blank" rel="noopener">{label}</a>
+<a class:list={['button', { light }]} href={whatsapp(home)} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />{label}</a>

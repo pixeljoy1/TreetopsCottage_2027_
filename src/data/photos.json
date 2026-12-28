@@ -1,4 +1,139 @@
 {
+ "kitchen": {
+  "w": 2714,
+  "h": 2133,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2714
+  ],
+  "alt": "The Penthouse kitchen in morning sun: a gabled window full of trees and a table for six"
+ },
+ "table": {
+  "w": 2133,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "The dining table with a basket of green apples, sunlight falling from the roof window"
+ },
+ "lounge": {
+  "w": 3200,
+  "h": 2133,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The Penthouse living room, windows along two sides under a folded timber roof"
+ },
+ "living": {
+  "w": 3200,
+  "h": 2133,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The Penthouse living room: a stone wall, sofas and tall windows"
+ },
+ "entrance": {
+  "w": 2133,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "The private entrance to the Penthouse, sun on the stone wall and mountains beyond the rail"
+ },
+ "verandah": {
+  "w": 2133,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "A cane chair on the balcony, the slate roof below and the mountains beyond"
+ },
+ "teal": {
+  "w": 2133,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "A Penthouse bedroom under the timber gable, with a desk, an armchair and its own balcony"
+ },
+ "deodar": {
+  "w": 2133,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "The old deodar beside the house, forest and hillside behind"
+ },
+ "milky": {
+  "w": 1280,
+  "h": 1705,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way above Treetops Cottage, the timber gables lit below"
+ },
+ "sunset": {
+  "w": 3200,
+  "h": 1930,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "Last light over the Kullu valley from Naggar, cloud rolling off the ridge"
+ },
+ "panorama": {
+  "w": 2000,
+  "h": 1037,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2000
+  ],
+  "alt": "Evening cloud over the mountains across the valley from Naggar"
+ },
+ "castle": {
+  "w": 2560,
+  "h": 2768,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2560
+  ],
+  "alt": "Naggar Castle in black and white, sunbeams breaking through the deodars behind it"
+ },
  "window": {
   "w": 4031,
   "h": 1834,
@@ -7,20 +142,9 @@
    1080,
    1600,
    2400,
-   3000
+   4031
   ],
   "alt": "The living room window of the Penthouse, open onto the Kullu valley and a line of snow peaks"
- },
- "living": {
-  "w": 2117,
-  "h": 1588,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2117
-  ],
-  "alt": "The Penthouse living room: timber ceiling, stone wall, sofas and the attic above"
  },
  "evening": {
   "w": 1370,
@@ -32,39 +156,6 @@
   ],
   "alt": "The Penthouse living room in the evening with the lights on"
  },
- "orchard": {
-  "w": 2052,
-  "h": 957,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2052
-  ],
-  "alt": "Two living room windows over the orchard, mountains behind"
- },
- "kitchen": {
-  "w": 3728,
-  "h": 1677,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   3000
-  ],
-  "alt": "The Penthouse kitchen, with a dining table under a gabled window"
- },
- "leaf": {
-  "w": 1268,
-  "h": 804,
-  "sizes": [
-   640,
-   1080,
-   1268
-  ],
-  "alt": "The gabled kitchen window full of green leaves"
- },
  "snow": {
   "w": 2223,
   "h": 972,
@@ -74,7 +165,7 @@
    1600,
    2223
   ],
-  "alt": "The same kitchen window in winter, snow on every branch and plants on the sill"
+  "alt": "The kitchen window in winter, snow on every branch and plants on the sill"
  },
  "bed1": {
   "w": 1963,
@@ -87,26 +178,15 @@
   ],
   "alt": "Bedroom one, with windows on two sides and a balcony"
  },
- "bed1view": {
-  "w": 1754,
-  "h": 790,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   1754
-  ],
-  "alt": "The view from the bed in bedroom one: hillside to the left, valley to the right"
- },
  "bed2": {
-  "w": 3558,
-  "h": 1602,
+  "w": 3200,
+  "h": 1441,
   "sizes": [
    640,
    1080,
    1600,
    2400,
-   3000
+   2800
   ],
   "alt": "Bedroom two, with a wide window onto a deodar tree"
  },
@@ -131,17 +211,6 @@
    2482
   ],
   "alt": "The attic room under the timber roof, open to the living room below"
- },
- "attic2": {
-  "w": 2046,
-  "h": 921,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2046
-  ],
-  "alt": "The attic bed with its own bathroom door"
  },
  "bath": {
   "w": 1123,
@@ -184,13 +253,27 @@
   ],
   "alt": "Geraniums along the balcony, the valley and a deodar beyond"
  },
- "castle": {
-  "w": 632,
-  "h": 537,
+ "garden": {
+  "w": 2481,
+  "h": 1028,
   "sizes": [
-   632
+   640,
+   1080,
+   1600,
+   2481
   ],
-  "alt": "The carved wooden courtyard of Naggar Castle"
+  "alt": "The garden at Treetops, apples on the trees and mountains behind"
+ },
+ "sign": {
+  "w": 2480,
+  "h": 1254,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2480
+  ],
+  "alt": "The Treetops sign at the gate at night, the house lit behind it"
  },
  "corner": {
   "w": 822,
@@ -213,14 +296,14 @@
   "alt": "The Studio: bed, seating by the window, timber ceiling, stone floor"
  },
  "hill": {
-  "w": 3144,
-  "h": 1490,
+  "w": 2992,
+  "h": 1418,
   "sizes": [
    640,
    1080,
    1600,
    2400,
-   3000
+   2800
   ],
   "alt": "The Hill Side room, opening onto its verandah"
  },
@@ -234,28 +317,6 @@
   ],
   "alt": "The Bangloo living room seen from the dining table"
  },
- "garden": {
-  "w": 2481,
-  "h": 1028,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2481
-  ],
-  "alt": "The garden, apple trees and mountains from the Studio side"
- },
- "sign": {
-  "w": 2480,
-  "h": 1254,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2480
-  ],
-  "alt": "The Treetops sign at the gate at night, the house lit behind it"
- },
  "valleyside": {
   "w": 808,
   "h": 441,
@@ -264,5 +325,15 @@
    808
   ],
   "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
+ },
+ "glasshouse": {
+  "w": 1170,
+  "h": 741,
+  "sizes": [
+   640,
+   1080,
+   1170
+  ],
+  "alt": "Architectural visualisation of the proposed Glasshouse at dusk: a dining pavilion with a slate and glass roof, lit tables and a wood stove"
  }
 }

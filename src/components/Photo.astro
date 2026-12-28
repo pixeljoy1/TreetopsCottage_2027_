@@ -14,9 +14,11 @@ interface Props {
   eager?: boolean;
   /** Opens large when clicked. */
   zoom?: boolean;
+  /** Another photo to show instead on upright screens. */
+  tall?: string;
   class?: string;
 }
-const { name, sizes = '100vw', ratio, shown, focus, eager = false, zoom = false, class: cls } = Astro.props;
+const { name, sizes = '100vw', ratio, shown, focus, eager = false, zoom = false, tall, class: cls } = Astro.props;
 const p = photos[name as keyof typeof photos];
 if (!p) throw new Error(`No photo called "${name}"`);
 const file = (w: number) => url(`photos/${name}-${w}.webp`);
@@ -29,7 +31,10 @@ const style = [`aspect-ratio:${ratio ?? `${p.w} / ${p.h}`}`, focus && `object-po
 const mid = p.sizes.find((w) => w >= 1080) ?? big;
 const img = { src: file(mid), srcset: p.sizes.map((w) => `${file(w)} ${w}w`).join(', '), sizes: need, width: p.w, height: p.h, alt: p.alt, style,
   loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : 'auto', decoding: 'async' } as const;
+const t = tall ? photos[tall as keyof typeof photos] : undefined;
 ---
-{zoom
+{t
+  ? <picture><source media="(max-aspect-ratio: 1/1)" sizes="max(100vw, 70vh)" srcset={t.sizes.map((w) => `${url(`photos/${tall}-${w}.webp`)} ${w}w`).join(', ')} /><img class:list={['photo', cls]} {...img} /></picture>
+  : zoom
   ? <a class:list={['photo zoom', cls]} href={file(big)} data-zoom data-alt={p.alt}><img {...img} /></a>
   : <img class:list={['photo', cls]} {...img} />}

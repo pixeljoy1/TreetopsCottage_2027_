@@ -1,71 +1,124 @@
 ---
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Folio from '../components/Folio.astro';
 import { homes } from '../data/homes';
 import { whatsapp } from '../data/contact';
 import { film } from '../data/film';
 import { url } from '../data/url';
 
-const near = [
-  ['Naggar Castle', '10 minutes on foot'],
-  ['Tripura Sundari Temple', '10 minutes on foot'],
-  ['Roerich Art Gallery and Museum', '20 minutes on foot'],
-  ['Murlidhar Krishna Temple', 'A 30 minute hike'],
-  ['Jana Waterfall', '30 minutes by car'],
+const contents = [
+  ['The Penthouse', url('penthouse.html')],
+  ['The Stay Collection', '#homes'],
+  ['The Glasshouse', '#glasshouse'],
+  ['The night sky', '#sky'],
+  ['Golden comforts', '#stay'],
+  ['The Naggar experience', '#naggar'],
+  ['Begin your story', '#ask'],
 ];
-const care = [
-  ['Meals', 'Cooked in the Treetops Kitchen when you order.'],
-  ['Housekeeping', 'Every day.'],
-  ['Evenings', 'A firepit in the garden, lit when you ask.'],
-  ['Warmth', 'Heating in winter, cooling in summer.'],
-  ['Work', 'Fast Wi-Fi and a desk with a view.'],
-  ['Parking', 'Free, on the property.'],
+const comforts = [
+  ['fork-knife', 'Meals to order', 'Home-style food from the Treetops Kitchen'],
+  ['broom', 'Housekeeping', 'Every day'],
+  ['campfire', 'Firepit', 'Lit in the garden when you ask'],
+  ['thermometer', 'Heating and cooling', 'Warm in snow, cool in June'],
+  ['wifi-high', 'Fast Wi-Fi', 'And places to sit and work'],
+  ['plant', 'Verandahs and balconies', 'Private to your home'],
+  ['bathtub', 'Attached bathrooms', 'Toiletries are in place'],
+  ['car', 'Free parking', 'On the property'],
+];
+const near = [
+  ['Naggar Castle', '10 min walk'],
+  ['Tripura Sundari Temple', '10 min walk'],
+  ['Roerich Art Gallery', '20 min walk'],
+  ['Murlidhar Krishna Temple', '30 min hike'],
+  ['Jana Waterfall', '30 min drive'],
+];
+const todo = [
+  ['person-simple-hike', 'Nature walks'], ['house-line', 'Village tours'], ['flower-lotus', 'Yoga'], ['bird', 'Birdwatching'],
+  ['bicycle', 'Mountain biking'], ['parachute', 'Paragliding'], ['motorcycle', 'Motorbike tours'], ['waves', 'Lake hopping'],
+  ['mask-happy', 'Cultural tours'], ['basket', 'Riverside picnics'], ['campfire', 'Bonfires'], ['road-horizon', 'Scenic drives'],
 ];
 ---
 <Page title="Treetops Cottage, Naggar" description="Six private mountain homes, fully serviced, in Naggar in the Kullu valley, Himachal Pradesh.">
-  <section class="hero forest">
+  <section class="cover">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset={url(film.posterTall)} />
-      <img src={url(film.posterWide)} alt="A window at Treetops, open onto the Kullu valley and a line of snow peaks" width="1920" height="1080" fetchpriority="high" />
+      <img src={url(film.posterWide)} alt="Treetops Cottage at night, its timber gables lit under the Milky Way" width="1920" height="1080" fetchpriority="high" />
     </picture>
     <video data-film data-wide={url(film.wide)} data-tall={url(film.tall)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap">
-      <h1>Where Naggar <br />slows the day down.</h1>
-      <p>Private mountain homes, fully serviced, above the Kullu valley.</p>
+      <p class="strip"><span>Architecture <i>·</i> Travel <i>·</i> Stays <i>·</i> Himalayas</span><span class="vol">Vol. 01 <i>|</i> Issue 01 <i>|</i> 2026–27</span></p>
+      <h1>Treetops <em>Cottage</em></h1>
+      <div class="lines">
+        <div class="line">
+          <h2><small>The</small> <em>Stay Collection</em></h2>
+          <p class="serif">Six private mountain homes, fully serviced</p>
+          <p class="names">{homes.map((h, i) => <>{i > 0 && <i> / </i>}<span>{h.name.replace(/^The /, '')}</span></>)}</p>
+        </div>
+        <a class="line plus" href="#glasshouse">
+          <h2><small>The</small> <em>Glasshouse</em></h2>
+          <p class="serif">Coming to Treetops: a dining pavilion in slate and glass</p>
+        </a>
+        <p class="place">Naggar,<br />Himachal<br />Pradesh</p>
+      </div>
       <button type="button" class="pause" data-pause hidden>Pause film</button>
     </div>
   </section>
 
-  <section class="ivory opening">
-    <div class="wrap rise">
-      <p class="say">Six homes among apple trees and deodars, in the old village of Naggar. Chandan and Kalpana Sharma built them, and look after everyone who comes to stay.</p>
-    </div>
-  </section>
-
-  <section class="ivory feature">
-    <div class="wrap">
-      <a class="rise big" href={url('penthouse.html')} tabindex="-1" aria-hidden="true"><Photo name="living" ratio="16 / 9" focus="50% 60%" sizes="(max-width: 1440px) 100vw, 1360px" /></a>
-      <div class="cols rise">
-        <h2><span class="no">01</span>A home above the valley.</h2>
-        <div>
-          <p class="lead">The Penthouse has a stone wall, a timber roof and one great window. Two bedrooms open onto their own balconies, and a third bed waits up in the attic.</p>
-          <a class="link" href={url('penthouse.html')}>See the Penthouse</a>
+  <section class="ivory letter">
+    <div class="tall"><Photo name="deodar" ratio="auto" shown={0.72} focus="60% 40%" sizes="(max-width: 900px) 100vw, 40vw" /></div>
+    <div class="body">
+      <Folio left="Welcome" right="Vol. 01 / Issue 01" />
+      <h2 class="rise">Where Naggar <em>slows the day down</em></h2>
+      <div class="spread">
+        <div class="rise">
+          <p class="drop">Treetops stands among apple trees and deodars in the old village of Naggar, with the Kullu valley laid out below. Chandan and Kalpana Sharma built it in stone and timber, and they look after everyone who comes to stay.</p>
+          <p>There are six homes here. Each one is private, with a door you close behind you and a balcony, verandah or garden to open it onto. The fire, the kitchen and the long evenings are for sharing, if you wish.</p>
+          <p class="signed">May all who arrive as guests, leave as friends.</p>
         </div>
+        <nav class="contents rise" aria-label="On this page">
+          <h3>Contents</h3>
+          <ol>{contents.map(([t, to], i) => <li><a href={to}><span>{String(i + 1).padStart(2, '0')}</span>{t}</a></li>)}</ol>
+        </nav>
       </div>
     </div>
   </section>
 
-  <section class="ivory homes" id="homes">
+  <section class="chapter-cover" id="penthouse">
+    <Photo name="kitchen" ratio="auto" sizes="max(100vw, 150vh)" focus="50% 55%" />
     <div class="wrap">
-      <div class="title rise"><h2>Six ways to stay.</h2><p class="lead">Each is private, with its own bathroom and its own way out to the garden or the view.</p></div>
-      <ul>
+      <div class="opener rise"><p>Chapter 01</p><h2><em>The</em> Penthouse</h2><span class="serif">3 BHK mountain home</span></div>
+      <div class="panel rise">
+        <p class="lead">Stone, timber and one table long enough for everybody. The top of the house is all yours.</p>
+        <ul class="specs">
+          <li><Icon name="users-three" />Up to 6 guests</li>
+          <li><Icon name="bed" />Two bedrooms and an attic</li>
+          <li><Icon name="cooking-pot" />Your own kitchen</li>
+          <li><Icon name="mountains" />Balconies on the valley</li>
+        </ul>
+        <a class="button light" href={url('penthouse.html')}>See the Penthouse<Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory collection" id="homes">
+    <div class="wrap">
+      <Folio right="Chapters 01 to 06" />
+      <div class="title rise"><h2>Six ways <em>to stay</em></h2><p class="lead">Choose your mountain home. Every one has its own bathroom, its own way out to the air, and the same family looking after it.</p></div>
+      <ul class="cards">
         {homes.map((h) => (
           <li class="rise">
             <a href={h.page ? url(h.page) : whatsapp(h.name.replace(/^The /, ''))} {...(h.page ? {} : { target: '_blank', rel: 'noopener' })}>
-              <span class="frame"><Photo name={h.photo} ratio="auto" shown={1.33} focus={h.photo === 'corner' ? '50% 40%' : undefined} sizes="(max-width: 900px) 100vw, 60vw" /></span>
-              <h3><span class="no">{h.no}</span>{h.name}</h3>
+              <div class="frame">
+                <Photo name={h.photo} ratio="auto" shown={0.8} focus={h.photo === 'hill' ? '30% 50%' : h.photo === 'studio' ? '34% 50%' : '50% 45%'} sizes="(max-width: 900px) 100vw, 33vw" />
+                <span class="no">{h.no}</span>
+                <h3>{h.name.startsWith('The ') && <em>The</em>}{h.name.replace(/^The /, '')}</h3>
+              </div>
               <p class="kind">{h.kind}</p>
               <p>{h.text}</p>
+              <ul class="has">{h.has.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
+              <p class="best"><b>Best for</b>{h.best}</p>
               <span class="link">{h.page ? 'See this home' : 'Ask about it on WhatsApp'}</span>
             </a>
           </li>
@@ -74,46 +127,86 @@ const care = [
     </div>
   </section>
 
-  <section class="forest seasons">
+  <section class="night glass" id="glasshouse">
     <div class="wrap">
-      <div class="title rise"><h2>One kitchen window.</h2><p class="lead">In leaf, and in snow. Come for either, or for both.</p></div>
-      <div class="pair rise">
-        <Photo name="leaf" ratio="4 / 3" zoom sizes="(max-width: 900px) 100vw, 46vw" />
-        <Photo name="snow" ratio="4 / 3" zoom sizes="(max-width: 900px) 100vw, 46vw" />
+      <Folio left="The Glasshouse Edition" right="Coming to Treetops" />
+      <div class="glass-grid">
+        <div class="words rise">
+          <h2><em>The</em> Glass&shy;house</h2>
+          <p class="lead">A window to the mountains. A dining pavilion in slate and glass, planned for the garden, where the outdoors is always part of the meal.</p>
+          <a class="button light" href={url('glasshouse.html')}>Look inside the idea<Icon name="arrow-right" /></a>
+        </div>
+        <figure class="rise">
+          <span class="stamp">Proposed space</span>
+          <Photo name="glasshouse" sizes="(max-width: 900px) 100vw, 900px" />
+          <figcaption>Architectural visualisation. The Glasshouse is not built yet.</figcaption>
+        </figure>
       </div>
+      <ul class="four rise">
+        <li><Icon name="house-line" /><h3>Glass and slate</h3><p>A roof of local slate, opened up with glass</p></li>
+        <li><Icon name="hammer" /><h3>Traditional woodwork</h3><p>Hand-carved, from local craft</p></li>
+        <li><Icon name="flame" /><h3>A modern hearth</h3><p>For all four seasons</p></li>
+        <li><Icon name="scroll" /><h3>Local textiles</h3><p>Himalayan weaves and natural textures</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="ivory" id="stay">
-    <div class="wrap stay">
-      <Photo name="balcony" ratio="4 / 5" focus="62% 50%" sizes="(max-width: 900px) 100vw, 42vw" class="rise" />
-      <div class="rise">
-        <h2>Yours alone, and well looked after.</h2>
-        <p class="lead">Close your own door, or come and sit by the fire. The house is run by the family who built it.</p>
-        <dl class="facts">{care.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-        <p class="note">Comforts differ a little from home to home. Ask Chandan about the one you have in mind.</p>
+  <section class="sky" id="sky">
+    <Photo name="milky" ratio="auto" shown={0.8} focus="50% 100%" sizes="(max-width: 900px) 100vw, 60vw" />
+    <div class="wrap"><div class="rise">
+      <h2>A call to <em>the heavens</em></h2>
+      <p class="lead">On a clear night the Milky Way stands over the roof. Turn the lights down, take a blanket out, and look up.</p>
+      <p class="credit">The house at night, photographed by Joydeep, 2020</p>
+    </div></div>
+  </section>
+
+  <section class="ivory comforts" id="stay">
+    <div class="wrap">
+      <Folio left="Hospitality" right="Amenities" />
+      <div class="comfort-grid">
+        <div class="rise">
+          <h2>Golden <em>comforts</em></h2>
+          <p class="lead">Close your own door, or come and sit by the fire. Either way, you are looked after.</p>
+          <ul class="amen">{comforts.map(([i, a, b]) => <li><Icon name={i} /><div><h3>{a}</h3><p>{b}</p></div></li>)}</ul>
+          <p class="note">Facilities vary a little from home to home. Ask Chandan about the one you have in mind.</p>
+        </div>
+        <div class="stack rise">
+          <Photo name="table" ratio="4 / 5" focus="50% 80%" sizes="(max-width: 900px) 100vw, 40vw" />
+          <Photo name="verandah" ratio="3 / 4" focus="50% 70%" sizes="(max-width: 900px) 50vw, 22vw" />
+        </div>
       </div>
+    </div>
+    <div class="slant rise">
+      <Photo name="garden" ratio="auto" shown={1.2} focus="70% 50%" sizes="(max-width: 900px) 60vw, 38vw" />
+      <Photo name="snow" ratio="auto" shown={1.2} focus="40% 50%" sizes="(max-width: 900px) 60vw, 38vw" />
+      <Photo name="pots" ratio="auto" shown={1.2} focus="70% 50%" sizes="(max-width: 900px) 60vw, 38vw" />
     </div>
   </section>
 
-  <section class="wide"><Photo name="garden" sizes="(max-width: 900px) 150vh, 100vw" /></section>
-
-  <section class="ivory" id="naggar">
-    <div class="wrap naggar">
-      <div class="rise">
-        <h2>Out of the gate, <br />into Naggar.</h2>
-        <p class="lead">Naggar sits at about 1,700 m, in the valley between Kullu and Manali. Most of it is a walk away.</p>
-        <dl class="walks">{near.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      </div>
-      <figure class="rise"><Photo name="castle" zoom sizes="(max-width: 900px) 100vw, 480px" /><figcaption>Naggar Castle</figcaption></figure>
+  <section class="naggar" id="naggar">
+    <div class="castle"><Photo name="castle" ratio="auto" shown={0.85} focus="50% 75%" sizes="(max-width: 900px) 100vw, 55vw" /><p class="credit">Naggar Castle, photographed by Joydeep, 2020</p></div>
+    <div class="body rise">
+      <Folio left="See and do" right="Naggar" />
+      <h2>Slow days, <em>wide horizons</em></h2>
+      <p class="lead">Naggar sits at about 1,700 m, between Kullu and Manali. Most of what you came to see is a walk from the gate.</p>
+      <ol class="walks">{near.map(([a, b]) => <li><span>{a}</span><i>{b}</i></li>)}</ol>
     </div>
   </section>
 
-  <section class="ivory words">
+  <section class="todo">
+    <Photo name="panorama" ratio="auto" sizes="max(100vw, 180vh)" focus="50% 30%" />
     <div class="wrap rise">
-      <blockquote><p>May all who arrive as guests, leave as friends.</p></blockquote>
-      <p>The family’s wish for every guest. On Airbnb, 145 reviews give the homes 4.97 out of 5.</p>
-      <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read the reviews on Airbnb</a>
+      <h2>Things <em>to do</em></h2>
+      <ul>{todo.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
+      <p class="credit">Arranged on request, subject to local availability.</p>
+    </div>
+  </section>
+
+  <section class="ivory rating">
+    <div class="wrap rise">
+      <p class="figure">4.97</p>
+      <div><h2>Small in scale, <em>rich in experience</em></h2>
+      <p>The average from 145 guest reviews on Airbnb. <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read them there</a></p></div>
     </div>
   </section>
 </Page>
