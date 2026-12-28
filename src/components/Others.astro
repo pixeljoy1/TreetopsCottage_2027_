@@ -1,4 +1,5 @@
 ---
+import Title from './Title.astro';
 import Photo from './Photo.astro';
 import { homes } from '../data/homes';
 import { url } from '../data/url';
@@ -7,7 +8,7 @@ const { but } = Astro.props;
 ---
 <section class="ivory others">
   <div class="wrap">
-    <div class="title rise"><h2>The other <em>homes</em></h2></div>
+    <div class="title rise"><Title section name="Stay Collection" sub="The other five homes" /></div>
     <ul class="rise">
       {homes.filter((h) => h.slug !== but).map((h) => (
         <li><a href={url(`${h.slug}.html`)}><div class="frame"><Photo name={h.photo} ratio="auto" shown={0.8} focus={h.focus} sizes="(max-width: 900px) 70vw, 20vw" /><h3>{h.name.startsWith('The ') && <em>The</em>}{h.name.replace(/^The /, '')}</h3></div><p>{h.kind}</p></a></li>

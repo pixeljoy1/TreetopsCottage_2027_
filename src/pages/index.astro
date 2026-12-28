@@ -11,13 +11,13 @@ import { url } from '../data/url';
 
 const around = [
   ['The Penthouse', url('penthouse.html')],
-  ['All six homes', '#homes'],
+  ['The Stay Collection', '#homes'],
   ['The Glasshouse', '#glasshouse'],
-  ['The night sky', '#sky'],
-  ['Golden comforts', '#stay'],
-  ['The Naggar experience', '#naggar'],
-  ['The road from the airport', '#road'],
-  ['Begin your story', '#ask'],
+  ['The Heavens', '#sky'],
+  ['Amenities & Hospitality', '#stay'],
+  ['See & Do in Naggar', '#naggar'],
+  ['The Road to Treetops', '#road'],
+  ['Contact & Booking', '#ask'],
 ];
 const comforts = [
   ['fork-knife', 'Meals to order', 'Home-style food from the Treetops Kitchen'],
@@ -72,7 +72,7 @@ const todo = [
   <section class="ivory letter">
     <div class="tall"><Photo name="deodar" ratio="auto" shown={0.72} focus="60% 40%" sizes="(max-width: 900px) 100vw, 40vw" /></div>
     <div class="body">
-      <h2 class="rise">Where Naggar <em>slows the day down</em></h2>
+      <Title section the={false} name="Welcome to Treetops" sub="Where Naggar slows the day down" class="rise" />
       <div class="spread">
         <div class="rise">
           <p class="drop">Treetops stands among apple trees and deodars in the old village of Naggar, with the Kullu valley laid out below. Chandan and Kalpana Sharma built it in stone and timber, and they look after everyone who comes to stay.</p>
@@ -106,7 +106,7 @@ const todo = [
 
   <section class="ivory collection" id="homes">
     <div class="wrap">
-      <div class="title rise"><h2>Six ways <em>to stay</em></h2><p class="lead">Choose your mountain home. Every one has its own bathroom, its own way out to the air, and the same family looking after it.</p></div>
+      <div class="title rise"><Title section name="Stay Collection" sub="Six ways to stay" /><p class="lead">Choose your mountain home. Every one has its own bathroom, its own way out to the air, and the same family looking after it.</p></div>
       <ul class="cards">
         {homes.map((h) => (
           <li class="rise">
@@ -143,9 +143,9 @@ const todo = [
   <section class="sky" id="sky">
     <Photo name="milky" ratio="auto" shown={0.8} focus="50% 100%" sizes="(max-width: 900px) 100vw, 60vw" />
     <div class="wrap"><div class="rise">
-      <h2>A call to <em>the heavens</em></h2>
+      <Title section name="Heavens" sub="over Treetops Cottage" />
       <p class="lead">On a clear night the Milky Way stands over the roof. Turn the lights down, take a blanket out, and look up.</p>
-      <a class="link" href={url('night-sky.html')}>See the night sky</a>
+      <a class="link" href={url('night-sky.html')}>See the Heavens</a>
       <p class="credit">The house at night. Photograph by Joydeep Mitra</p>
     </div></div>
   </section>
@@ -154,7 +154,7 @@ const todo = [
     <div class="wrap">
       <div class="comfort-grid">
         <div class="rise">
-          <h2>Golden <em>comforts</em></h2>
+          <Title section the={false} name="Amenities & Hospitality" sub="Golden comforts" />
           <p class="lead">Close your own door, or come and sit by the fire. Either way, you are looked after.</p>
           <ul class="amen">{comforts.map(([i, a, b]) => <li><Icon name={i} /><div><h3>{a}</h3><p>{b}</p></div></li>)}</ul>
           <p class="note">Facilities vary a little from home to home. Ask us about the one you have in mind.</p>
@@ -175,7 +175,7 @@ const todo = [
   <section class="naggar" id="naggar">
     <div class="castle"><Photo name="castle" ratio="auto" shown={0.85} focus="50% 75%" sizes="(max-width: 900px) 100vw, 55vw" /><p class="credit">Naggar Castle. Photograph by Joydeep Mitra</p></div>
     <div class="body rise">
-      <h2>Slow days, <em>wide horizons</em></h2>
+      <Title section the={false} name="See & Do in Naggar" sub="Slow days, wide horizons" />
       <p class="lead">Naggar sits at about 1,700 m, between Kullu and Manali. Most of what you came to see is a walk from the gate.</p>
       <ol class="walks">{near.map(([a, b]) => <li><span>{a}</span><i>{b}</i></li>)}</ol>
     </div>
@@ -186,7 +186,7 @@ const todo = [
   <section class="todo">
     <Photo name="panorama" ratio="auto" sizes="max(100vw, 180vh)" focus="50% 30%" />
     <div class="wrap rise">
-      <h2>Things <em>to do</em></h2>
+      <Title section the={false} name="Things to Do" />
       <ul>{todo.map(([i, t]) => <li><Icon name={i} />{t}</li>)}<li><a href={url('night-sky.html')}><Icon name="shooting-star" />Astrophotography</a></li></ul>
       <p class="credit">Arranged on request, subject to local availability.</p>
       <p class="sister">Going higher? <a href={upnorth} target="_blank" rel="noopener">UpNorth<Icon name="arrow-up-right" /></a> is our sister concern. It takes groups trekking, climbing and riding from its own base camp near Naggar.</p>
@@ -196,7 +196,7 @@ const todo = [
   <section class="ivory rating">
     <div class="wrap rise">
       <p class="figure">4.97</p>
-      <div><h2>Small in scale, <em>rich in experience</em></h2>
+      <div><Title section the={false} name="Guest Reviews" sub="Small in scale, rich in experience" />
       <p>The average from 145 guest reviews on Airbnb. <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read them there</a></p></div>
     </div>
   </section>

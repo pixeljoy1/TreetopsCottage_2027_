@@ -23,7 +23,7 @@ const credit = 'Photograph by Joydeep Mitra';
     <section class="wrap over">
       <figure class="rise"><Photo name="t-garden" opens="sky-garden" zoom ratio="4 / 5" caption={`The Milky Way from the garden at Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
       <div class="rise">
-        <h2>Three places <em>to look up</em></h2>
+        <Title section the={false} name="Places to Look Up" />
         <ul class="places">
           <li><Icon name="campfire" /><b>The garden</b><span>Sit by the firepit, let it burn low, and give your eyes a few minutes.</span></li>
           <li><Icon name="moon-stars" /><b>Your own balcony</b><span>Every home has a balcony or a verandah of its own.</span></li>
@@ -34,7 +34,7 @@ const credit = 'Photograph by Joydeep Mitra';
     </section>
 
     <section class="wrap wall">
-      <h2 class="rise">Further <em>out</em></h2>
+      <Title section name="Deep Sky" sub="Further out" class="rise" />
       <p class="lead rise">Past the Milky Way there is more. These are the latest deep-sky photographs by Joydeep Mitra. A camera gathers light for far longer than an eye can, so it finds colours you would not see from the garden.</p>
       <div class="shots">
         {sky.map((s, i) => (
@@ -49,7 +49,7 @@ const credit = 'Photograph by Joydeep Mitra';
     <section class="wrap window">
       <figure class="rise"><Photo name="g-stars" sizes="(max-width: 900px) 100vw, 900px" /><figcaption>Architectural visualisation</figcaption></figure>
       <div class="rise">
-        <h2>A warm seat <em>under it</em></h2>
+        <Title section name="Glasshouse" sub="A warm seat under the sky" />
         <p class="lead">The Glasshouse gives you the comfort of indoors and an open view of the sky. In Naggar’s clear December nights it makes a good base for slow astrophotography.</p>
         <a class="link" href={url('glasshouse.html')}>See the Glasshouse</a>
       </div>

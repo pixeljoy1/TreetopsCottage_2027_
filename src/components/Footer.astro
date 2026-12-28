@@ -1,6 +1,7 @@
 ---
 import Photo from './Photo.astro';
 import Ask from './Ask.astro';
+import Title from './Title.astro';
 import Icon from './Icon.astro';
 import { contact, upnorth } from '../data/contact';
 import { url } from '../data/url';
@@ -11,7 +12,7 @@ const { home } = Astro.props;
   <Photo name="sign" ratio="auto" focus="100% 50%" sizes="max(100vw, 200vh)" />
   <div class="wrap">
     <div class="panel rise">
-      <h2>{home ? <>Reserve the <em>{home}</em></> : <>Begin your <em>Treetops story</em></>}</h2>
+      <Title section the={false} name="Contact & Booking" sub={home ? `Reserve the ${home}` : 'Begin your Treetops story'} />
       <p class="lead">Tell us your dates and how many of you there are. You will hear which home fits, and what it costs.</p>
       <Ask home={home} light />
       <ul class="reach">
@@ -25,7 +26,7 @@ const { home } = Astro.props;
   <div class="foot"><div class="wrap">
     <img src={url('logo-light.svg')} width="544" height="236" alt="" loading="lazy" />
     <p>Private mountain homes, fully serviced</p>
-    <p><a href={url('night-sky.html')}>The night sky</a></p>
+    <p><a href={url('night-sky.html')}>The Heavens</a></p>
     <p>Sister concern <a href={upnorth} target="_blank" rel="noopener">UpNorth</a></p>
   </div></div>
 </footer>

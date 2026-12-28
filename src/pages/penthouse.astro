@@ -34,7 +34,7 @@ const know = [
   <section class="ivory letter flip">
     <div class="body">
       <div class="rise">
-        <h2>The stay, <em>at a glance</em></h2>
+        <Title section name="Stay" sub="At a glance" />
         <p class="drop">Climb the stair, open your own door, and the valley is already in the room. The Penthouse is the top of the house: a wide living room under a folded timber roof, a sunny kitchen, two bedrooms with balconies, and an attic above.</p>
         <ul class="glance">{glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
         <p class="acts"><Ask home="Penthouse" /></p>
@@ -45,7 +45,7 @@ const know = [
 
   <section class="heart">
     <a class="photo-foot" href={url('photos/living-2800.webp')} data-zoom data-alt="The Penthouse living room: a stone wall, sofas and tall windows"><Photo name="living" ratio="auto" focus="50% 60%" sizes="max(100vw, 150vh)" /></a>
-    <div class="wrap"><h2 class="rise">The social heart <em>of the stay</em></h2></div>
+    <div class="wrap"><Title section name="Living Room" sub="The social heart of the stay" class="rise" /></div>
   </section>
   <section class="ivory after">
     <div class="wrap">
@@ -64,7 +64,7 @@ const know = [
       <div class="kitchen-grid">
         <Photo name="table" zoom ratio="4 / 5" focus="50% 75%" sizes="(max-width: 900px) 100vw, 36vw" class="rise" />
         <div class="rise">
-          <h2>Living, dining, <em>gathering</em></h2>
+          <Title section name="Kitchen & Table" sub="Living, dining, gathering" />
           <p class="lead">Six chairs, a bowl of apples and a window full of trees. Cook for yourselves, or let the Treetops Kitchen send something up.</p>
           <Photo name="kitchen" zoom ratio="3 / 2" sizes="(max-width: 900px) 100vw, 56vw" />
         </div>
@@ -74,7 +74,7 @@ const know = [
 
   <section class="ivory corners">
     <div class="wrap">
-      <div class="title rise"><h2>Private <em>corners</em></h2><p class="lead">Three places to wake up, each with a bathroom of its own.</p></div>
+      <div class="title rise"><Title section name="Rooms" sub="Private corners" /><p class="lead">Three places to wake up, each with a bathroom of its own.</p></div>
     </div>
     <article class="corner rise">
       <Photo name="bed1" zoom ratio="auto" shown={1.7} focus="50% 50%" sizes="(max-width: 900px) 100vw, 64vw" />
@@ -92,7 +92,7 @@ const know = [
 
   <section class="vista">
     <Photo name="valley" ratio="auto" sizes="max(100vw, 200vh)" focus="50% 50%" />
-    <div class="wrap"><h2 class="rise">Warmth, privacy and <em>mountain light</em></h2></div>
+    <div class="wrap"><Title section name="View" sub="Warmth, privacy and mountain light" class="rise" /></div>
   </section>
   <section class="ivory">
     <div class="slant rise">
@@ -101,7 +101,7 @@ const know = [
       <Photo name="bath" ratio="auto" shown={1.2} focus="20% 50%" sizes="(max-width: 900px) 60vw, 38vw" />
     </div>
     <div class="wrap plan">
-      <div class="title rise"><h2>How it is <em>laid out</em></h2><p class="lead">The stair brings you in by the kitchen. The living room lies between the two bedrooms, and the attic sits above.</p></div>
+      <div class="title rise"><Title section name="Floor Plan" sub="How it is laid out" /><p class="lead">The stair brings you in by the kitchen. The living room lies between the two bedrooms, and the attic sits above.</p></div>
       <div class="drawings rise">
         <img src={url('photos/plan.webp')} width="1800" height="1217" loading="lazy" alt="Floor plan: entry stair, kitchen with dining table, powder room, bedroom one with bath and balcony, bedroom two with bath, living room, and a balcony on the valley side" />
         <img src={url('photos/attic.webp')} width="900" height="1060" loading="lazy" alt="Upper level plan: the attic room with its bathroom, and the kids’ bed reached from bedroom two" />
@@ -112,7 +112,7 @@ const know = [
   <section class="who">
     <Photo name="verandah" ratio="auto" shown={0.8} focus="50% 70%" sizes="(max-width: 900px) 100vw, 50vw" />
     <div class="body rise">
-      <h2>Who <em>it’s for</em></h2>
+      <Title section the={false} name="Who It’s For" />
       <div><h3>Families first</h3><p>Two proper bedrooms, a kids’ bed up its own stair, and one big room to be together in.</p></div>
       <div><h3>For slower stays</h3><p>A kitchen, a desk and laundry service make a week as easy as a weekend.</p></div>
       <div><h3>Before you book</h3><p>The attic is semi-open to the living room, so this home is not the right fit for three couples.</p></div>
@@ -122,8 +122,8 @@ const know = [
   <section class="ivory includes">
     <div class="wrap">
       <div class="two">
-        <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
-        <div class="rise"><h2>Good <em>to know</em></h2><ul class="know">{know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
+        <div class="rise"><Title section the={false} name="What’s Included" /><ol class="numbered">{includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
+        <div class="rise"><Title section the={false} name="Good to Know" /><ul class="know">{know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
           <p class="reviews"><b>5.0</b><span>from 71 guest reviews of the Penthouse on Airbnb. <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read them there</a></span></p></div>
       </div>
     </div>

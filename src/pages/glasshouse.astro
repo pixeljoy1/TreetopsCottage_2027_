@@ -36,7 +36,7 @@ const note = 'Architectural visualisation';
   <section class="ivory hearth">
     <div class="wrap">
       <div class="ruled rise">
-        <h2>The heart <em>of Treetops</em></h2>
+        <Title section name="Dining Room" sub="The heart of Treetops" />
         <p class="lead">More than a dining space. Mornings arrive with dappled sun, afternoons invite unhurried conversation, and evenings bring a warm glow against the mountain night.</p>
       </div>
       <div class="trio rise">
@@ -52,11 +52,11 @@ const note = 'Architectural visualisation';
     <div class="stage">
       <div class="scene by-day">
         <Photo name="g-day" ratio="auto" shown={1.1} focus="52% 41%" sizes="max(100vw, 76vh)" />
-        <div class="wrap"><h2>A conversation <em>with the mountains</em></h2><p class="lead">Deodars overhead, the ridge behind them, and smoke drifting from the village chimneys.</p></div>
+        <div class="wrap"><Title section name="Day" sub="A conversation with the mountains" /><p class="lead">Deodars overhead, the ridge behind them, and smoke drifting from the village chimneys.</p></div>
       </div>
       <div class="scene by-night">
         <Photo name="g-night" ratio="auto" shown={1.1} focus="60% 55%" sizes="max(100vw, 76vh)" />
-        <div class="wrap"><h2>When the mountains <em>fall silent</em></h2><p class="lead">The lamps come on, conversations linger, and dinner takes as long as it likes.</p></div>
+        <div class="wrap"><Title section name="Night" sub="When the mountains fall silent" /><p class="lead">The lamps come on, conversations linger, and dinner takes as long as it likes.</p></div>
       </div>
       <p class="dial" aria-hidden="true"><span>Day</span><i></i><span>Night</span></p>
       <p class="stamp">{note}</p>
@@ -66,7 +66,7 @@ const note = 'Architectural visualisation';
   <section class="ivory season">
     <div class="full">
       <Photo name="g-terrace" ratio="auto" shown={1.7} focus="60% 60%" sizes="max(100vw, 150vh)" />
-      <div class="wrap rise"><h2>A space for <em>every season</em></h2></div>
+      <div class="wrap rise"><Title section name="Seasons" sub="A space for every season" /></div>
       <p class="stamp">{note}</p>
     </div>
     <div class="wrap season-foot">
@@ -81,7 +81,7 @@ const note = 'Architectural visualisation';
       <Photo name="g-stars" ratio="auto" shown={1.9} focus="50% 50%" sizes="max(100vw, 150vh)" />
       <p class="stamp">{note}</p>
     </div>
-    <div class="wrap rise"><h2>A call to <em>the heavens</em></h2><div><p class="lead">Indoor comfort, with an open view of the night sky. A good base for slow astrophotography.</p><a class="link" href={url('night-sky.html')}>See the night sky</a></div></div>
+    <div class="wrap rise"><Title section name="Heavens" sub="over Treetops Cottage" /><div><p class="lead">Indoor comfort, with an open view of the night sky. A good base for slow astrophotography.</p><a class="link" href={url('night-sky.html')}>See the Heavens</a></div></div>
   </section>
 
   <Brochure slug="glasshouse" name="The Glasshouse" pages={8} />

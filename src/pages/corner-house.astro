@@ -25,7 +25,7 @@ const half = '(max-width: 900px) 100vw, 68vw';
       <div class="shade"></div>
       <div class="wrap">
         <Title class="opener" name="Corner House" sub="2.5 BHK mountain home"><Download slug="corner-house" /></Title>
-        <h2 class="own">A mountain home <em>of your own</em></h2>
+        <Title section name="Stay" sub="A mountain home of your own" class="own" />
       </div>
       <p class="stamp">Editorial visualisation</p>
     </div>
@@ -34,7 +34,7 @@ const half = '(max-width: 900px) 100vw, 68vw';
   <section class="night settle">
     <div class="wrap">
       <div class="body rise">
-        <h2 class="again">{p.line[0]} <em>{p.line[1]}</em></h2>
+        <Title section name="Stay" sub={p.line.join(' ')} class="again" />
         <p class="lead">{p.opening}</p>
         <ul class="glance">{p.glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
         <p class="acts"><Ask home="Corner House" light /></p>
@@ -56,8 +56,8 @@ const half = '(max-width: 900px) 100vw, 68vw';
       </div>
       <Photo name="c-door" class="still" ratio="auto" sizes="100vw" />
       <div class="wrap">
-        <h2 class="before">A front door <em>that is only yours</em></h2>
-        <h2 class="after">Living, dining, <em>gathering</em></h2>
+        <Title section name="Front Door" sub="Only yours" class="before" />
+        <Title section name="Living Room" sub="Living, dining, gathering" class="after" />
       </div>
     </div>
   </section>
@@ -81,20 +81,20 @@ const half = '(max-width: 900px) 100vw, 68vw';
       <canvas aria-hidden="true"></canvas>
     </div>
     <div class="body rise">
-      <h2>Who <em>it’s for</em></h2>
+      <Title section the={false} name="Who It’s For" />
       {p.who.list.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
     </div>
   </section>
 
   <section class="vista">
     <Photo name="h-snow" ratio="auto" focus="50% 40%" sizes="max(100vw, 200vh)" />
-    <div class="wrap rise"><h2>Wake to <em>mountain light</em></h2></div>
+    <div class="wrap rise"><Title section name="View" sub="Wake to mountain light" /></div>
   </section>
 
   <section class="ivory includes">
     <div class="wrap two">
-      <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{p.includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
-      <div class="rise"><h2>Good <em>to know</em></h2><ul class="know">{p.know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul></div>
+      <div class="rise"><Title section the={false} name="What’s Included" /><ol class="numbered">{p.includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
+      <div class="rise"><Title section the={false} name="Good to Know" /><ul class="know">{p.know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul></div>
     </div>
   </section>
 

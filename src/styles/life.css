@@ -17,8 +17,9 @@
 .one .page { font-size: calc(var(--w) * 0.041); line-height: 1.42; }
 .page.cream { background: var(--ivory); color: var(--forest); }
 .page.green, .page.front { background: var(--forest); color: var(--warm); }
-.page h2 { font-size: calc(var(--w) * 0.083); line-height: 1; max-width: none; margin: 0; }
+.page h2 { font-family: var(--display); font-style: normal; font-weight: 400; letter-spacing: -0.014em; font-size: calc(var(--w) * 0.083); line-height: 1; max-width: none; margin: 0; }
 .one .page h2 { font-size: calc(var(--w) * 0.093); }
+.one .p9 h2 { font-size: calc(var(--w) * 0.082); }
 .page h3 { font-size: calc(var(--w) * 0.044); line-height: 1.1; }
 .one .page h3 { font-size: calc(var(--w) * 0.06); }
 .page b { display: block; font-weight: 500; font-size: 0.93em; }
@@ -173,7 +174,7 @@
 .p11 .hero { height: calc(var(--w) * 0.66); }
 .p11 .label { font-size: calc(var(--w) * 0.0185); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.9em; }
 .one .p11 .label { font-size: calc(var(--w) * 0.027); }
-.p11 h3 { font-style: normal; font-size: calc(var(--w) * 0.055); }
+.p11 h3 { font-family: var(--display); font-style: normal; font-size: calc(var(--w) * 0.055); }
 .one .p11 h3 { font-size: calc(var(--w) * 0.075); }
 .by-post a { display: block; width: fit-content; padding: 0.3em 0; }
 .by-post a:hover { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 0.3em; }

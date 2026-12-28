@@ -22,7 +22,7 @@ export interface HomePage {
   description: string;
   /** `split` sets an upright or small photo beside the name, so it is never stretched; `wide` is for one that is wider than tall. */
   cover: { photo: string; tall?: string; split?: boolean; wide?: boolean; focus?: string };
-  /** Upright and italic halves of the headline. */
+  /** The subtitle of the section, in two halves. */
   line: [string, string];
   opening: string;
   /** Icon, big word, small words. */
@@ -30,7 +30,7 @@ export interface HomePage {
   side: { photo: string; focus?: string };
   feature?: { photo: string; line: [string, string]; focus?: string };
   rooms: { line: [string, string]; lead: string; list: { photo: string; title: string; text: string }[]; small?: boolean };
-  vista?: { photo: string; line: [string, string]; text?: string; focus?: string };
+  vista?: { /** Left out, it is "View". */ name?: string; photo: string; line: [string, string]; text?: string; focus?: string };
   strip?: [string, string][];
   plan?: { file: string; w: number; h: number; alt: string; text: string };
   who: { photo: string; focus?: string; list: [string, string][] };
@@ -85,7 +85,7 @@ export const homes: Home[] = [
         { photo: 's-kitchen', title: 'The kitchenette', text: 'Cupboards, a hob, a fridge and a sink with a view. Make breakfast, or order it from the Treetops Kitchen.' },
         { photo: 's-bath', title: 'The bathroom', text: 'Dark stone, a walk-in shower and a wide basin.' },
       ] },
-      vista: { photo: 'garden', line: ['The garden', 'is next door'], text: 'Apples in season, and somewhere to sit under them.', focus: '60% 50%' },
+      vista: { name: 'Garden', photo: 'garden', line: ['Right', 'next door'], text: 'Apples in season, and somewhere to sit under them.', focus: '60% 50%' },
       plan: { file: 'plan-studio', w: 1500, h: 1029, alt: 'Floor plan of the Studio: bedroom with seating, closets, bathroom with dressing corner, verandah at the entrance, and the kitchenette', text: 'You arrive over the verandah. The bedroom lies behind it, with the bathroom to one side and the kitchenette to the other.' },
       who: { photo: 's-house', focus: '60% 60%', list: [['For two', 'A quiet place with its own door, for couples who want to be left alone.'], ['For one, and longer', 'A desk, a kitchenette and laundry service make it easy to stay on.'], ['For cooks, a little', 'A kitchenette for simple meals. The Treetops Kitchen does the rest.']] },
       includes: ['Double bedroom with attached bathroom', 'Private verandah', 'Private kitchenette', 'Private entrance', 'Heating and cooling', 'Desk and chair for work', 'Wi-Fi', 'Daily housekeeping', 'Toiletries', 'Power backup', 'Garden and outdoor dining', 'Free parking'],

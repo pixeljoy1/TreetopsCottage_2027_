@@ -1,4 +1,5 @@
 ---
+import Title from './Title.astro';
 import Icon from './Icon.astro';
 import { url } from '../data/url';
 import { contact } from '../data/contact';
@@ -22,7 +23,7 @@ const legs = [
     <p class="place home" data-at="home"><Icon name="house-line" /><b>Treetops Cottage</b></p>
   </div>
   <div class="legs">
-    <div class="leg on"><div class="wrap"><h2>The road <em>to Treetops</em></h2><p class="lead">From Bhuntar airport, up the Kullu valley and over the Beas to Naggar.</p><p class="credit">Drawn on the true shape of the valley. The road is a guide, not a survey.</p></div></div>
+    <div class="leg on"><div class="wrap"><Title section name="Road to Treetops" sub="From Bhuntar airport to Naggar" /><p class="lead">From Bhuntar airport, up the Kullu valley and over the Beas to Naggar.</p><p class="credit">Drawn on the true shape of the valley. The road is a guide, not a survey.</p></div></div>
     <ol>
       {legs.map((l, i) => (
         <li class="leg"><div class="wrap">
