@@ -2,7 +2,7 @@
 import Photo from './Photo.astro';
 import Ask from './Ask.astro';
 import Icon from './Icon.astro';
-import { contact } from '../data/contact';
+import { contact, upnorth } from '../data/contact';
 import { url } from '../data/url';
 interface Props { home?: string }
 const { home } = Astro.props;
@@ -25,6 +25,7 @@ const { home } = Astro.props;
   <div class="foot"><div class="wrap">
     <img src={url('logo-light.svg')} width="544" height="236" alt="" loading="lazy" />
     <p>Private mountain homes, fully serviced</p>
-    <p>Naggar, Himachal Pradesh</p>
+    <p><a href={url('night-sky.html')}>The night sky</a></p>
+    <p>Sister concern <a href={upnorth} target="_blank" rel="noopener">UpNorth</a></p>
   </div></div>
 </footer>

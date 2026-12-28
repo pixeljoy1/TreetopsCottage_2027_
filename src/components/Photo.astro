@@ -14,11 +14,13 @@ interface Props {
   eager?: boolean;
   /** Opens large when clicked. */
   zoom?: boolean;
+  /** Words under the photo when it is open. Left out, its description is used. */
+  caption?: string;
   /** Another photo to show instead on upright screens. */
   tall?: string;
   class?: string;
 }
-const { name, sizes = '100vw', ratio, shown, focus, eager = false, zoom = false, tall, class: cls } = Astro.props;
+const { name, sizes = '100vw', ratio, shown, focus, eager = false, zoom = false, caption, tall, class: cls } = Astro.props;
 const p = photos[name as keyof typeof photos];
 if (!p) throw new Error(`No photo called "${name}"`);
 const file = (w: number) => url(`photos/${name}-${w}.webp`);
@@ -36,5 +38,5 @@ const t = tall ? photos[tall as keyof typeof photos] : undefined;
 {t
   ? <picture><source media="(max-aspect-ratio: 1/1)" sizes="max(100vw, 70vh)" srcset={t.sizes.map((w) => `${url(`photos/${tall}-${w}.webp`)} ${w}w`).join(', ')} /><img class:list={['photo', cls]} {...img} /></picture>
   : zoom
-  ? <a class:list={['photo zoom', cls]} href={file(big)} data-zoom data-alt={p.alt}><img {...img} /></a>
+  ? <a class:list={['photo zoom', cls]} href={file(big)} data-zoom data-alt={p.alt} data-caption={caption}><img {...img} /></a>
   : <img class:list={['photo', cls]} {...img} />}

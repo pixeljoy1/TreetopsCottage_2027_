@@ -326,6 +326,529 @@
   ],
   "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
  },
+ "c-door": {
+  "w": 896,
+  "h": 525,
+  "sizes": [
+   640,
+   896
+  ],
+  "alt": "The front door of the Corner House at night, lamplight on the stone wall"
+ },
+ "c-house": {
+  "w": 687,
+  "h": 1220,
+  "sizes": [
+   687
+  ],
+  "alt": "The Corner House from the garden path: timber balconies, roses and a tall deodar"
+ },
+ "c-living": {
+  "w": 886,
+  "h": 557,
+  "sizes": [
+   640,
+   886
+  ],
+  "alt": "The Corner House living room: a timber stair, a slate wall and the kitchen beyond"
+ },
+ "c-lounge": {
+  "w": 814,
+  "h": 361,
+  "sizes": [
+   640,
+   814
+  ],
+  "alt": "Sofas by three tall windows in the Corner House, trees outside each one"
+ },
+ "c-bed": {
+  "w": 882,
+  "h": 386,
+  "sizes": [
+   640,
+   882
+  ],
+  "alt": "The upper bedroom of the Corner House, lamps along a timber ceiling"
+ },
+ "c-bed2": {
+  "w": 490,
+  "h": 303,
+  "sizes": [
+   490
+  ],
+  "alt": "A Corner House bedroom with a wide window onto the trees"
+ },
+ "c-nook": {
+  "w": 391,
+  "h": 186,
+  "sizes": [
+   391
+  ],
+  "alt": "The smaller room of the Corner House, a bed set by the window"
+ },
+ "c-balcony": {
+  "w": 402,
+  "h": 186,
+  "sizes": [
+   402
+  ],
+  "alt": "The Corner House balcony in winter, snow on the mountains across the valley"
+ },
+ "s-house": {
+  "w": 1536,
+  "h": 2048,
+  "sizes": [
+   640,
+   1080,
+   1536
+  ],
+  "alt": "The ground-floor verandah of the house, a stone path running beside it"
+ },
+ "s-room": {
+  "w": 2148,
+  "h": 995,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2148
+  ],
+  "alt": "The Studio from the window: wardrobes, a work desk and the bed"
+ },
+ "s-kitchen": {
+  "w": 1737,
+  "h": 1861,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   1737
+  ],
+  "alt": "The Studio kitchenette, timber cupboards and a window over the garden"
+ },
+ "s-verandah": {
+  "w": 852,
+  "h": 1410,
+  "sizes": [
+   640,
+   852
+  ],
+  "alt": "Cane chairs on the Studio verandah, seen through the window"
+ },
+ "s-bath": {
+  "w": 1233,
+  "h": 914,
+  "sizes": [
+   640,
+   1080,
+   1233
+  ],
+  "alt": "The Studio bathroom: slate tiles, a walk-in shower and a wide basin"
+ },
+ "s-gold": {
+  "w": 1555,
+  "h": 490,
+  "sizes": [
+   640,
+   1080,
+   1555
+  ],
+  "alt": "The garden in golden autumn light"
+ },
+ "h-gate": {
+  "w": 2481,
+  "h": 1117,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2481
+  ],
+  "alt": "The Treetops sign by the path, the house and the valley behind it"
+ },
+ "h-bed": {
+  "w": 1770,
+  "h": 882,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   1770
+  ],
+  "alt": "The Hill Side bed against a wall of pale timber"
+ },
+ "h-stair": {
+  "w": 691,
+  "h": 1218,
+  "sizes": [
+   640,
+   691
+  ],
+  "alt": "The covered stair up to the Hill Side, stone on one side and leaves on the other"
+ },
+ "h-bath": {
+  "w": 1400,
+  "h": 935,
+  "sizes": [
+   640,
+   1080,
+   1400
+  ],
+  "alt": "The Hill Side bathroom, sun coming in from a high window"
+ },
+ "h-snow": {
+  "w": 1280,
+  "h": 931,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "Treetops under snow, white mountains across the valley"
+ },
+ "h-flowers": {
+  "w": 2158,
+  "h": 816,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2158
+  ],
+  "alt": "Daisies in the grass below the house"
+ },
+ "h-cherry": {
+  "w": 2484,
+  "h": 679,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2484
+  ],
+  "alt": "Cherries on the tree beside the house"
+ },
+ "v-room": {
+  "w": 802,
+  "h": 436,
+  "sizes": [
+   640,
+   802
+  ],
+  "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
+ },
+ "v-door": {
+  "w": 702,
+  "h": 408,
+  "sizes": [
+   640,
+   702
+  ],
+  "alt": "The Valley Side corner: stone, timber and a door from the verandah"
+ },
+ "b-night": {
+  "w": 2048,
+  "h": 1536,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2048
+  ],
+  "alt": "The house on a snowy night, lamps lit on every floor"
+ },
+ "b-tall": {
+  "w": 1536,
+  "h": 2048,
+  "sizes": [
+   640,
+   1080,
+   1536
+  ],
+  "alt": "The lit house between snow-covered trees at night"
+ },
+ "b-house": {
+  "w": 1755,
+  "h": 844,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   1755
+  ],
+  "alt": "The house in bright weather, a red maple in front of its balconies"
+ },
+ "b-garden": {
+  "w": 1634,
+  "h": 844,
+  "sizes": [
+   640,
+   1080,
+   1634
+  ],
+  "alt": "The garden under snow at night, lit from the house"
+ },
+ "b-view": {
+  "w": 2481,
+  "h": 1150,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2481
+  ],
+  "alt": "The view from the garden rail in early spring, snow on the mountains"
+ },
+ "b-living": {
+  "w": 2048,
+  "h": 1536,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2048
+  ],
+  "alt": "The Bangloo living room, arches leading through to the dining table and kitchen"
+ },
+ "b-bed": {
+  "w": 1632,
+  "h": 759,
+  "sizes": [
+   640,
+   1080,
+   1632
+  ],
+  "alt": "The Bangloo bedroom, morning light behind the curtains"
+ },
+ "b-bed2": {
+  "w": 2099,
+  "h": 1439,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2099
+  ],
+  "alt": "The Bangloo bedroom, its door open to the living room"
+ },
+ "b-bath": {
+  "w": 971,
+  "h": 1241,
+  "sizes": [
+   640,
+   971
+  ],
+  "alt": "The Bangloo bathroom: stone tiles, a round basin and a timber ceiling"
+ },
+ "b-flowers": {
+  "w": 697,
+  "h": 979,
+  "sizes": [
+   640,
+   697
+  ],
+  "alt": "Bougainvillea climbing past the balconies"
+ },
+ "g-roof": {
+  "w": 1055,
+  "h": 540,
+  "sizes": [
+   640,
+   1055
+  ],
+  "alt": "Architectural visualisation: the slate and glass roof from above, tables lit below"
+ },
+ "g-dusk": {
+  "w": 660,
+  "h": 552,
+  "sizes": [
+   660
+  ],
+  "alt": "Architectural visualisation: the Glasshouse at dusk, mountains behind its glass gable"
+ },
+ "g-day": {
+  "w": 1055,
+  "h": 517,
+  "sizes": [
+   640,
+   1055
+  ],
+  "alt": "Architectural visualisation: the dining room in daylight, forest behind the glass"
+ },
+ "g-night": {
+  "w": 1055,
+  "h": 755,
+  "sizes": [
+   640,
+   1055
+  ],
+  "alt": "Architectural visualisation: the dining room by candlelight, village lights beyond"
+ },
+ "g-terrace": {
+  "w": 710,
+  "h": 618,
+  "sizes": [
+   640,
+   710
+  ],
+  "alt": "Architectural visualisation: a breakfast table facing snow peaks"
+ },
+ "g-cup": {
+  "w": 330,
+  "h": 350,
+  "sizes": [
+   330
+  ],
+  "alt": "Architectural visualisation: coffee, bread and jam in morning sun"
+ },
+ "g-garden": {
+  "w": 365,
+  "h": 350,
+  "sizes": [
+   365
+  ],
+  "alt": "Architectural visualisation: the lit glass wall seen from the garden"
+ },
+ "g-stars": {
+  "w": 1055,
+  "h": 535,
+  "sizes": [
+   640,
+   1055
+  ],
+  "alt": "Architectural visualisation: a telescope at the window under the night sky"
+ },
+ "sky-fire": {
+  "w": 4800,
+  "h": 3200,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The California Nebula, a long cloud of glowing hydrogen, ember to gold with a teal edge"
+ },
+ "sky-california": {
+  "w": 4800,
+  "h": 8000,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The California Nebula, NGC 1499, in ember and gold, signed by Joydeep Mitra with the Treetops Cottage mark"
+ },
+ "sky-pleiades": {
+  "w": 3600,
+  "h": 4014,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Pleiades, M45: bright blue stars wrapped in blue dust, signed by Joydeep Mitra with the Treetops Cottage mark"
+ },
+ "sky-milky": {
+  "w": 1280,
+  "h": 1920,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way standing over the lit gables of Treetops Cottage"
+ },
+ "sky-bw": {
+  "w": 1280,
+  "h": 1920,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way over Treetops Cottage in black and white"
+ },
+ "sky-m31": {
+  "w": 4000,
+  "h": 2351,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The Andromeda Galaxy, M31, crossing a field of stars"
+ },
+ "sky-m42": {
+  "w": 1565,
+  "h": 842,
+  "sizes": [
+   640,
+   1080,
+   1565
+  ],
+  "alt": "The Orion Nebula, M42, a red and blue cloud on a dark sky"
+ },
+ "sky-horsehead": {
+  "w": 3000,
+  "h": 1981,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The Horsehead and Flame nebulae in Orion, with the Treetops Cottage mark"
+ },
+ "sky-trails": {
+  "w": 5322,
+  "h": 1649,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "Star trails circling above the snow line of the Dhauladhar, town lights below"
+ },
+ "sky-butterfly": {
+  "w": 2042,
+  "h": 3631,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Butterfly Nebula in Cygnus: two red clouds parted by a lane of dark dust"
+ },
+ "sky-m33": {
+  "w": 7228,
+  "h": 4066,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   2800
+  ],
+  "alt": "The Triangulum Galaxy, M33, its blue-green spiral arms seen face on"
+ },
+ "sky-moon": {
+  "w": 2000,
+  "h": 1644,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2000
+  ],
+  "alt": "A full moon above a ridge of deodars, in black and white"
+ },
  "glasshouse": {
   "w": 1170,
   "h": 741,

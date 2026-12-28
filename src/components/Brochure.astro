@@ -1,0 +1,21 @@
+---
+import { statSync } from 'node:fs';
+import Icon from './Icon.astro';
+import { url } from '../data/url';
+/** The PDF brochure, to keep or to send to the others. */
+interface Props { slug: string; name: string; pages: number; night?: boolean }
+const { slug, name, pages, night = false } = Astro.props;
+const file = `brochures/treetops-${slug}.pdf`;
+const size = `${(statSync(`public/${file}`).size / 1e6).toFixed(1)} MB`;
+---
+<section class:list={['brochure', night ? 'night' : 'ivory']} id="brochure">
+  <div class="wrap rise">
+    <a class="booklet" href={url(file)} download tabindex="-1" aria-hidden="true"><img src={url(`photos/cover-${slug}.webp`)} width="640" height="905" alt="" loading="lazy" /></a>
+    <div>
+      <h2>Take it <em>with you</em></h2>
+      <p class="lead">{name} has a brochure of its own, to read later or send to whoever is coming along.</p>
+      <a class:list={['button', { light: night }]} href={url(file)} download><Icon name="download-simple" />Download the brochure</a>
+      <p class="note">PDF, {pages} pages, {size}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import Ask from '../components/Ask.astro';
+import Icon from '../components/Icon.astro';
+import Brochure from '../components/Brochure.astro';
+import Others from '../components/Others.astro';
+import { homes, short, type Home } from '../data/homes';
+import { url } from '../data/url';
+
+export const getStaticPaths = () => homes.filter((h) => h.page).map((h) => ({ params: { home: h.slug }, props: { h } }));
+const { h } = Astro.props as { h: Home };
+const p = h.page!;
+const name = short(h);
+const best = h.best;
+---
+<Page title={`${h.name}, Treetops Cottage`} home={name} description={p.description}>
+  {p.cover.split ? (
+    <section class:list={['split night', { wide: p.cover.wide }]}>
+      <div class="wrap">
+        <div class="opener"><h1><em>The</em> {name}</h1><span class="serif">{h.kind}</span></div>
+        <Photo name={p.cover.photo} eager ratio="auto" focus={p.cover.focus} shown={p.cover.wide ? 1.5 : 0.8} sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
+    </section>
+  ) : (
+    <section class="chapter-cover first">
+      <Photo name={p.cover.photo} tall={p.cover.tall} eager ratio="auto" focus={p.cover.focus} sizes="max(100vw, 150vh)" />
+      <div class="wrap">
+        <div class="opener"><h1><em>The</em> {name}</h1><span class="serif">{h.kind}</span></div>
+        <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
+      </div>
+    </section>
+  )}
+
+  <section class="ivory letter flip">
+    <div class="body rise">
+      <h2>{p.line[0]} <em>{p.line[1]}</em></h2>
+      <p class="drop">{p.opening}</p>
+      <ul class:list={['glance', { pair: p.glance.length === 4 }]}>{p.glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
+      <p class="acts"><Ask home={name} /><a class="link" href="#brochure">Get the brochure</a></p>
+    </div>
+    <div class="tall"><Photo name={p.side.photo} ratio="auto" shown={0.72} focus={p.side.focus} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+  </section>
+
+  {p.feature && (
+    <section class="heart">
+      <Photo name={p.feature.photo} ratio="auto" focus={p.feature.focus} sizes="max(100vw, 134vh)" />
+      <div class="wrap"><h2 class="rise">{p.feature.line[0]} <em>{p.feature.line[1]}</em></h2></div>
+    </section>
+  )}
+
+  <section class="ivory corners">
+    <div class="wrap">
+      <div class="title rise"><h2>{p.rooms.line[0]} <em>{p.rooms.line[1]}</em></h2><p class="lead">{p.rooms.lead}</p></div>
+      {p.rooms.small && (
+        <div class="rooms">
+          {p.rooms.list.map((r) => <article class="rise"><Photo name={r.photo} zoom ratio="8 / 5" sizes="(max-width: 900px) 100vw, 46vw" /><h3>{r.title}</h3><p>{r.text}</p></article>)}
+        </div>
+      )}
+    </div>
+    {!p.rooms.small && p.rooms.list.map((r, i) => (
+      <article class:list={['corner rise', { right: i % 2 }]}>
+        <Photo name={r.photo} zoom ratio="auto" shown={1.7} sizes="(max-width: 900px) 100vw, 64vw" />
+        <div class="card"><h3>{r.title}</h3><p>{r.text}</p></div>
+      </article>
+    ))}
+  </section>
+
+  {p.vista && (
+    <section class="vista">
+      <Photo name={p.vista.photo} ratio="auto" focus={p.vista.focus} sizes="max(100vw, 200vh)" />
+      <div class:list={['wrap rise', { right: p.vista.right }]}><h2>{p.vista.line[0]} <em>{p.vista.line[1]}</em></h2>{p.vista.text && <p class="lead">{p.vista.text}</p>}</div>
+    </section>
+  )}
+  {p.strip && <div class="ivory"><div class="slant rise">{p.strip.map(([n, f]) => <Photo name={n} ratio="auto" shown={1.2} focus={f} sizes="(max-width: 900px) 60vw, 38vw" />)}</div></div>}
+
+  {p.plan && (
+    <section class="ivory">
+      <div class="wrap plan one">
+        <div class="rise"><h2>How it is <em>laid out</em></h2><p class="lead">{p.plan.text}</p></div>
+        <img class="rise" src={url(`photos/${p.plan.file}.webp`)} width={p.plan.w} height={p.plan.h} loading="lazy" alt={p.plan.alt} />
+      </div>
+    </section>
+  )}
+
+  <section class="who">
+    <Photo name={p.who.photo} ratio="auto" shown={0.8} focus={p.who.focus} sizes="(max-width: 900px) 100vw, 45vw" />
+    <div class="body rise">
+      <h2>Who <em>it’s for</em></h2>
+      {p.who.list.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
+    </div>
+  </section>
+
+  <section class="ivory includes">
+    <div class="wrap two">
+      <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{p.includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
+      <div class="rise"><h2>Good <em>to know</em></h2><ul class="know">{p.know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
+        {p.airbnb && <p class="reviews"><b>{p.airbnb.score}</b><span>from {p.airbnb.count} guest reviews of {h.name.replace('The ', 'the ')} on Airbnb. <a class="link" href={p.airbnb.url} target="_blank" rel="noopener">Read them there</a></span></p>}</div>
+    </div>
+  </section>
+
+  <Brochure slug={h.slug} name={h.name.startsWith('The ') ? h.name : `The ${h.name}`} pages={h.pages} night />
+  <Others but={h.slug} />
+
+  <div class="bar" data-bar>
+    <p><em>{h.name}</em><span>{best}</span></p>
+    <Ask home={name} light />
+  </div>
+</Page>

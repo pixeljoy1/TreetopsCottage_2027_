@@ -3,9 +3,8 @@ import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
 import Ask from '../components/Ask.astro';
 import Icon from '../components/Icon.astro';
-import Folio from '../components/Folio.astro';
-import { homes } from '../data/homes';
-import { whatsapp } from '../data/contact';
+import Brochure from '../components/Brochure.astro';
+import Others from '../components/Others.astro';
 import { url } from '../data/url';
 
 const glance = [
@@ -25,19 +24,18 @@ const know = [
   <section class="chapter-cover first">
     <Photo name="window" tall="teal" eager ratio="auto" focus="50% 60%" sizes="max(100vw, 220vh)" />
     <div class="wrap">
-      <div class="opener"><p>Chapter 01</p><h1><em>The</em> Penthouse</h1><span class="serif">3 BHK mountain home</span></div>
+      <div class="opener"><h1><em>The</em> Penthouse</h1><span class="serif">3 BHK mountain home</span></div>
       <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
     </div>
   </section>
 
   <section class="ivory letter flip">
     <div class="body">
-      <Folio right="Chapter 01" />
       <div class="rise">
         <h2>The stay, <em>at a glance</em></h2>
         <p class="drop">Climb the stair, open your own door, and the valley is already in the room. The Penthouse is the top of the house: a wide living room under a folded timber roof, a sunny kitchen, two bedrooms with balconies, and an attic above.</p>
         <ul class="glance">{glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
-        <Ask home="Penthouse" />
+        <p class="acts"><Ask home="Penthouse" /><a class="link" href="#brochure">Get the brochure</a></p>
       </div>
     </div>
     <div class="tall"><Photo name="entrance" ratio="auto" shown={0.72} focus="50% 60%" sizes="(max-width: 900px) 100vw, 40vw" /></div>
@@ -61,7 +59,6 @@ const know = [
 
   <section class="night kitchen">
     <div class="wrap">
-      <Folio left="The Penthouse" right="The kitchen" />
       <div class="kitchen-grid">
         <Photo name="table" zoom ratio="4 / 5" focus="50% 75%" sizes="(max-width: 900px) 100vw, 36vw" class="rise" />
         <div class="rise">
@@ -75,7 +72,6 @@ const know = [
 
   <section class="ivory corners">
     <div class="wrap">
-      <Folio left="The Penthouse" right="Rooms to sleep in" />
       <div class="title rise"><h2>Private <em>corners</em></h2><p class="lead">Three places to wake up, each with a bathroom of its own.</p></div>
     </div>
     <article class="corner rise">
@@ -123,25 +119,16 @@ const know = [
 
   <section class="ivory includes">
     <div class="wrap">
-      <Folio left="The Penthouse" right="The details" />
       <div class="two">
-        <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{includes.map((t, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol></div>
+        <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
         <div class="rise"><h2>Good <em>to know</em></h2><ul class="know">{know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul>
           <p class="reviews"><b>5.0</b><span>from 71 guest reviews of the Penthouse on Airbnb. <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read them there</a></span></p></div>
       </div>
     </div>
   </section>
 
-  <section class="ivory others">
-    <div class="wrap">
-      <div class="title rise"><h2>The other <em>homes</em></h2></div>
-      <ul class="rise">
-        {homes.filter((h) => !h.page).map((h) => (
-          <li><a href={whatsapp(h.name.replace(/^The /, ''))} target="_blank" rel="noopener"><div class="frame"><Photo name={h.photo} ratio="auto" shown={0.8} sizes="(max-width: 900px) 70vw, 20vw" /><span class="no">{h.no}</span><h3>{h.name.startsWith('The ') && <em>The</em>}{h.name.replace(/^The /, '')}</h3></div><p>{h.kind}</p><span class="link">Ask on WhatsApp</span></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <Brochure slug="penthouse" name="The Penthouse" pages={7} night />
+  <Others but="penthouse" />
 
   <div class="bar" data-bar>
     <p><em>The Penthouse</em><span>Up to 6 guests, 3 BHK</span></p>

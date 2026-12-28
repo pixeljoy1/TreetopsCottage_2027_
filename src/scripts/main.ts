@@ -60,7 +60,7 @@ const put = (i: number) => {
   const img = $<HTMLImageElement>('img', viewer)!;
   img.src = shots[at].href;
   img.alt = shots[at].dataset.alt ?? '';
-  $('p', viewer)!.textContent = shots[at].dataset.alt ?? '';
+  $('p', viewer)!.textContent = shots[at].dataset.caption ?? shots[at].dataset.alt ?? '';
 };
 shots.forEach((a, i) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;

@@ -10,7 +10,9 @@ export const contact = {
 };
 
 /** A WhatsApp link that opens with the first words already written. */
+export const write = (words: string) => `https://wa.me/${phone}?text=${encodeURIComponent(words)}`;
 export const whatsapp = (home?: string) =>
-  `https://wa.me/${phone}?text=${encodeURIComponent(
-    home ? `Hello Chandan, I would like to stay in the ${home} at Treetops Cottage. ` : 'Hello Chandan, I would like to stay at Treetops Cottage. ',
-  )}`;
+  write(home ? `Hello Chandan, I would like to stay in the ${home} at Treetops Cottage. ` : 'Hello Chandan, I would like to stay at Treetops Cottage. ');
+
+/** Our sister concern. When its new site moves to upnorth.co.in, change this one line. */
+export const upnorth = 'https://newsite.upnorth.co.in/';
