@@ -714,16 +714,6 @@
   ],
   "alt": "The Orion Nebula, M42, a red and blue cloud on a dark sky"
  },
- "sky-butterfly": {
-  "w": 2042,
-  "h": 3631,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "The Butterfly Nebula in Cygnus: two red clouds parted by a lane of dark dust"
- },
  "g-cover": {
   "w": 2400,
   "h": 2468,
@@ -888,16 +878,6 @@
    1600
   ],
   "alt": "The Pleiades: bright blue stars wrapped in blue dust"
- },
- "t-butterfly": {
-  "w": 2042,
-  "h": 1634,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "Two red clouds in Cygnus parted by a lane of dark dust"
  },
  "t-m42": {
   "w": 876,
