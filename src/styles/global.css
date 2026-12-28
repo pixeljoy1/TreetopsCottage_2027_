@@ -126,15 +126,15 @@ h3 { font-size: 24px; line-height: 1.2; }
 /* Chapter covers */
 .chapter-cover { position: relative; min-height: min(112vh, 1100px); color: #fff; background: var(--night); }
 .chapter-cover > img, .chapter-cover > picture img { position: absolute; inset: 0; height: 100%; }
-.chapter-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(12 34 48 / 0.42), rgb(12 34 48 / 0.3) 36%, transparent 54%), linear-gradient(transparent 70%, rgb(12 34 48 / 0.5)), linear-gradient(250deg, rgb(12 34 48 / 0.62), transparent 52%); }
+.chapter-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(12 34 48 / 0.42), rgb(12 34 48 / 0.3) 36%, transparent 54%), linear-gradient(transparent 70%, rgb(12 34 48 / 0.5)), linear-gradient(110deg, rgb(12 34 48 / 0.7), transparent 52%); }
 .chapter-cover > .wrap { position: relative; z-index: 1; min-height: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 34vh; padding-block: clamp(40px, 5vw, 80px) 0; }
 .chapter-cover.first { height: 100svh; min-height: 620px; }
 .chapter-cover.first > .wrap { height: 100%; gap: 0; padding-block: 104px 32px; }
-.opener { text-align: right; text-shadow: 0 0 34px rgb(12 34 48 / 0.75), 0 0 5px rgb(12 34 48 / 0.35); }
+.opener { text-shadow: 0 0 34px rgb(12 34 48 / 0.75), 0 0 5px rgb(12 34 48 / 0.35); }
 .opener h2, .opener h1 { margin-top: 10px; font-size: clamp(66px, 12.4vw, 210px); line-height: 0.86; letter-spacing: -0.03em; }
 .opener em { display: block; font-size: 0.42em; line-height: 0.9; }
 .opener .serif { display: inline-block; margin-top: 26px; padding-top: 18px; position: relative; font-size: clamp(20px, 1.8vw, 28px); }
-.opener .serif::before { content: ''; position: absolute; top: 0; right: 0; width: 64px; height: 3px; background: var(--amber); }
+.opener .serif::before { content: ''; position: absolute; top: 0; left: 0; width: 64px; height: 3px; background: var(--amber); }
 .where { text-shadow: 0 0 14px rgb(12 34 48 / 0.9), 0 0 4px rgb(12 34 48 / 0.8); text-align: center; font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; }
 .panel { padding: clamp(28px, 3vw, 48px); background: rgb(12 34 48 / 0.9); color: var(--warm); }
 .chapter-cover .panel { width: min(100%, 760px); margin-left: calc(var(--gap) * -1); }
@@ -162,13 +162,12 @@ h3 { font-size: 24px; line-height: 1.2; }
 
 /* A home whose photos are upright or small: the name stands beside the picture */
 .split .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46vw); gap: clamp(24px, 4vw, 72px); align-items: end; min-height: min(100svh, 1080px); padding-top: 96px; }
-.split .opener { position: relative; z-index: 1; margin-right: -13vw; padding-bottom: clamp(48px, 9vh, 110px); text-align: left; }
+.split .opener { position: relative; z-index: 1; align-self: start; margin-right: -13vw; padding-top: 8px; }
 .split .opener h1 { font-size: clamp(66px, 11vw, 190px); }
-.split .opener .serif::before { right: auto; left: 0; }
 .split .photo { align-self: stretch; height: 100%; min-height: 0; max-height: calc(min(100svh, 1080px) - 96px); margin-right: calc(var(--gap) * -1); width: calc(100% + var(--gap)); }
 .split .photo { -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0.35), #000 34%); mask: linear-gradient(90deg, rgb(0 0 0 / 0.35), #000 34%); }
 .split.wide .wrap { grid-template-columns: minmax(0, 1fr) min(62vw, 900px); min-height: min(100svh, 900px); }
-.split.wide .opener { padding-bottom: clamp(48px, 9vh, 110px); }
+.split.wide .opener { margin-right: 0; }
 .split.wide .photo { align-self: center; height: auto; aspect-ratio: 3 / 2; margin-right: 0; width: 100%; }
 .vista .right { text-align: right; }
 .vista .right .lead { margin-left: auto; }
