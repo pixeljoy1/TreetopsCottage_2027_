@@ -1,6 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
 import Road from '../components/Road.astro';
 import Icon from '../components/Icon.astro';
@@ -52,7 +51,6 @@ const todo = [
     <div class="wrap">
       <p class="strip"><span>Naggar <i>·</i> Kullu valley <i>·</i> Himachal Pradesh</span></p>
       <h1>Treetops <em>Cottage</em></h1>
-      <Download slug="life" name="Treetops Life" />
       <div class="lines">
         <div class="line">
           <a class="plus" href="#homes">
@@ -146,6 +144,7 @@ const todo = [
     <div class="wrap"><div class="rise">
       <h2>A call to <em>the heavens</em></h2>
       <p class="lead">On a clear night the Milky Way stands over the roof. Turn the lights down, take a blanket out, and look up.</p>
+      <a class="link" href={url('night-sky.html')}>See the night sky</a>
       <p class="credit">The house at night. Photograph by Joydeep Mitra</p>
     </div></div>
   </section>

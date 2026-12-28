@@ -3,17 +3,20 @@ import { url } from '../data/url';
 import { whatsapp } from '../data/contact';
 import Icon from './Icon.astro';
 const links = [['The homes', 'index.html#homes'], ['The Glasshouse', 'glasshouse.html'], ['Comforts', 'index.html#stay'], ['Naggar', 'index.html#naggar']];
+const life = { href: url('brochures/treetops-life.pdf'), download: true, 'aria-label': 'Download Treetops Life, our brochure (PDF)' };
 ---
 <header class="top" data-top>
   <a class="logo" href={url('index.html')} aria-label="Treetops Cottage, home page"><img src={url('logo-light.svg')} width="544" height="236" alt="Treetops Cottage" /></a>
   <nav aria-label="Main">
     {links.map(([t, to]) => <a href={url(to)}>{t}</a>)}
+    <a class="life" {...life}>Treetops Life<Icon name="download-simple" /></a>
     <a class="ask" href={whatsapp()} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Book on WhatsApp</a>
   </nav>
   <details class="menu" data-menu>
     <summary><span class="open">Menu</span><span class="close">Close</span></summary>
     <div>
       {links.map(([t, to]) => <a href={url(to)}>{t}</a>)}
+      <a class="small" {...life}><Icon name="download-simple" />Treetops Life, PDF</a>
       <a class="small" href={whatsapp()} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Book on WhatsApp</a>
     </div>
   </details>
