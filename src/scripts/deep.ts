@@ -5,12 +5,12 @@
  */
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `precision highp float;
-uniform sampler2D pic, map; uniform vec4 box; uniform vec2 size, view; uniform float t, wind, ratio, focus; uniform vec3 lamp;
+uniform sampler2D pic, map; uniform vec4 box; uniform vec2 size, view; uniform float t, wind, ratio, focus; uniform vec3 lamp, drift; uniform float trim;
 float near(vec2 q){ return texture2D(map, q).r; }
 void main(){
   vec2 at = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
   vec2 q = (at - box.xy) / box.zw;
-  q = (q - .5) * .955 + .5;
+  q = (q - .5) * trim + .5;
   // Walk from the nearest layer to the furthest until the picture is met.
   float l = 1., step = 1. / 28., last = 0.; vec2 s = q; float d = near(s + view * (1. - focus));
   for (int i = 0; i < 28; i++) {
@@ -29,7 +29,7 @@ void main(){
   vec3 c = texture2D(pic, s).rgb;
   if (wind > 0. && m.b > .02) {
     // Clouds: two slow drifts, each fading out as the other fades in, so the sky never jumps.
-    float a = fract(t / 46.), b = fract(a + .5); vec2 way = vec2(.05, -.012);
+    float a = fract(t / drift.z), b = fract(a + .5); vec2 way = drift.xy;
     vec3 one = texture2D(pic, s - way * (a - .5)).rgb, two = texture2D(pic, s - way * (b - .5)).rgb;
     float ka = texture2D(map, s - way * (a - .5)).b, kb = texture2D(map, s - way * (b - .5)).b;
     float w = abs(a * 2. - 1.); one = mix(c, one, smoothstep(.6, 1., ka)); two = mix(c, two, smoothstep(.6, 1., kb));
@@ -75,6 +75,8 @@ async function deepen(el: HTMLElement) {
   const reach = num('reach', 0.03), wind = num('wind', 0), ratio = img.naturalWidth / img.naturalHeight;
   gl.uniform1i(at('pic'), 0); gl.uniform1i(at('map'), 1);
   gl.uniform1f(at('wind'), wind); gl.uniform1f(at('ratio'), ratio); gl.uniform1f(at('focus'), num('focus', 0.35));
+  gl.uniform1f(at('trim'), num('trim', 0.955));
+  gl.uniform3fv(at('drift'), (el.dataset.drift ?? '0.05,-0.012,46').split(',').map(Number));
   gl.uniform3fv(at('lamp'), (el.dataset.lamp ?? '0,0,0').split(',').map(Number));
 
   let want = [0, 0], have = [0, 0], running = false, lost = false, slow = 0, scale = 1, before = 0;

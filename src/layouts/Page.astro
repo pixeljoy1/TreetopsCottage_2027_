@@ -3,9 +3,10 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Script from '../components/Script.astro';
 import { url } from '../data/url';
-interface Props { title: string; description: string; home?: string }
-const { title, description, home } = Astro.props;
+interface Props { title: string; description: string; home?: string; /** A page with no header or footer: the magazine. */ alone?: boolean }
+const { title, description, home, alone = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -28,6 +29,7 @@ const { title, description, home } = Astro.props;
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
+    {alone ? <main id="main"><slot /></main> : <Fragment>
     <a class="skip" href="#main">Skip to the page</a>
     <Header />
     <main id="main"><slot /></main>
@@ -39,6 +41,7 @@ const { title, description, home } = Astro.props;
       <button type="button" data-next aria-label="Next photograph"><Icon name="caret-right" /></button>
       <button type="button" data-close aria-label="Close" autofocus><Icon name="x" /></button>
     </dialog>
-    <script>import '../scripts/main.ts';</script>
+    <Script />
+    </Fragment>}
   </body>
 </html>

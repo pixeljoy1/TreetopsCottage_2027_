@@ -1,0 +1,118 @@
+---
+import '../styles/life.css';
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../data/url';
+import { contact, whatsapp } from '../data/contact';
+import { chapters, previews, stays, comforts, sights, todo } from '../data/life';
+
+/**
+ * Treetops Life, the magazine itself. Every page is real text in the magazine's own layout. While paper moves, src/scripts/book.ts
+ * draws it from pictures of these same pages (public/life/p-*, made by life.mjs); once it lies still, the living page takes over.
+ * [data-w] marks what settles in after the page has landed. Without scripts the pages simply follow one another.
+ */
+const pad = (n: number) => String(n).padStart(2, '0');
+const kinds = ['front', 'cream', 'green', 'cream', 'green', 'cream', 'cream', 'green', 'green', 'cream', 'green'];
+const by = (slug: string) => stays.find((s) => s.slug === slug)!;
+const heads: Record<number, string> = { 6: 'Intimate mountain stays' };
+const alive = { 'data-deep': true, 'data-trim': '0.985', 'data-focus': '0.3' };
+const small = [by('studio'), by('valley-side'), by('hill-side')];
+---
+<Page alone title="Treetops Life, the magazine of Treetops Cottage, Naggar" description="Leaf through Treetops Life: six private mountain homes, the Glasshouse and Naggar, page by page.">
+  <section class="life one night" id="life" data-logo={url('logo-light.svg')} data-pictures={url('life/p-')} aria-label="Treetops Life, the magazine">
+    <div class="table">
+      <canvas data-paper aria-hidden="true"></canvas>
+      <header class="lid">
+        <a class="logo" href={url('index.html')} aria-label="Treetops Cottage, home"><img src={url('logo-light.svg')} width="124" height="54" alt="" /></a>
+        <a class="round" href={url('brochures/treetops-life.pdf')} download aria-label="Download the magazine (PDF)" title="Download the PDF"><Icon name="download-simple" /></a>
+        <a class="round" href={url('index.html')} data-close aria-label="Close the magazine" title="Close"><Icon name="x" /></a>
+      </header>
+      <div class="pose" data-place>
+        {chapters.map((c, i) => (
+          <article class:list={['page', kinds[i], `p${i + 1}`]} data-page={i} aria-label={c}>
+            {i > 0 && <div class="head"><p><i>Treetops Life</i><small>The Stay Collection</small></p><p><b>{heads[i] ?? c}</b><small>Vol. 01 / Issue 01</small></p></div>}
+            {i === 0 && <Fragment>
+              <figure class="art wide" {...alive} data-map={url('life/cover-map.webp')} data-wind="1.5" data-reach="0.006"><img src={url('life/cover.webp')} width="2000" height="2828" alt="The cover of Treetops Life: the timber balconies of Treetops Cottage above a sunlit garden" loading="lazy" /><canvas></canvas></figure>
+              <figure class="art narrow" {...alive} data-map={url('life/cover-tall-map.webp')} data-wind="1.5" data-reach="0.006"><img src={url('life/cover-tall.webp')} width="1300" height="1950" alt="The cover of Treetops Life: the timber balconies of Treetops Cottage above a sunlit garden" loading="lazy" /><canvas></canvas></figure>
+              <h1 class="unseen">Treetops Life, the Stay Collection. Volume 01, Issue 01, 2026 to 2027</h1>
+            </Fragment>}
+            {i === 1 && <Fragment>
+              <h2 data-w>A place to begin.</h2><hr data-w />
+              <div class="halves">
+                <div class="ed"><h3 data-w>Editor’s note</h3>
+                  <p data-w>Treetops Cottage is more than a place to stay. Rooted in the character of historic Naggar, it brings together private mountain homes, thoughtful comfort and the unhurried rhythm of mountain life. This edition introduces the stays, hospitality and experiences that make Treetops a welcoming mountain base.</p>
+                  <figure class="peek" data-peek>{previews.map((p, n) => <img src={url(`${p}.webp`)} class:list={{ on: n === 1 }} alt="" loading="lazy" />)}</figure>
+                </div>
+                <ol class="toc">{chapters.map((t, n) => <li data-w><button type="button" data-go={n}><i>{pad(n + 1)}</i>{t}</button></li>)}</ol>
+              </div>
+            </Fragment>}
+            {i === 2 && <Fragment>
+              <figure class="art hero" {...alive} data-map={url('life/welcome-map.webp')} data-wind="1.3" data-reach="0.02"><img src={url('life/welcome.webp')} width="2000" height="1400" alt="Evening in the garden at Treetops: flowers on the table, the deodar and the snow line" loading="lazy" /><canvas></canvas><h2 data-w>Where Naggar<br />slows the day down</h2></figure>
+              <div class="body"><h3 data-w>A stay for every kind of traveller</h3>
+                <p data-w>Private mountain homes in Naggar, fully serviced, bringing together independent accommodation, mountain views, warm hospitality and the slower pace of village life.</p>
+                <div class="twin"><img data-w src={url('photos/kitchen-1080.webp')} alt="The Penthouse kitchen in morning sun" loading="lazy" /><img data-w src={url('life/terrace.webp')} alt="Lanterns on the terrace at dusk, mountains beyond" loading="lazy" /></div></div>
+              <p class="fine">Photograph: Joydeep Mitra. Garden and terrace: editorial visualisation.</p>
+            </Fragment>}
+            {i === 3 && <Fragment>
+              <h2 data-w>Six ways to stay.</h2><p class="under" data-w>Choose your mountain home.</p>
+              <ul class="tiles">{stays.map((s) => <li data-w><a href={url(`${s.slug}.html`)}><span class="win"><img src={url(`photos/${s.photo}.webp`)} alt="" loading="lazy" /></span><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p></a></li>)}</ul>
+            </Fragment>}
+            {i === 4 && <Fragment>
+              <figure class="art hero"><img class="slow" src={url('photos/window-1600.webp')} alt="The living room window of the Penthouse, open onto the Kullu valley" loading="lazy" /><h2 data-w>A home above<br />the valley.</h2></figure>
+              <div class="body both"><div><h3 data-w>The Penthouse</h3><b data-w>3 BHK, up to 6 guests</b>
+                <p data-w>Two enclosed bedrooms and a semi-open attic. Private living, kitchen and dining. Best for families or friends comfortable sharing the semi-open upper room; not ideal for three couples wanting equal privacy.</p>
+                <a class="on" data-w href={url('penthouse.html')}>Step inside<Icon name="arrow-right" /></a></div>
+                <div class="duo"><img data-w src={url('photos/attic-1080.webp')} alt="The attic room under the timber roof" loading="lazy" /><img data-w src={url('photos/bed1-1080.webp')} alt="Bedroom one, with windows on two sides" loading="lazy" /></div></div>
+            </Fragment>}
+            {i === 5 && <Fragment>
+              <h2 data-w>Space to settle in.</h2><p class="under" data-w>Two distinct private mountain homes.</p>
+              <div class="doors">{([['corner-house', 'c-house-1080', 'Private entrance, kitchen and dining, powder room and balconies. The kids’ room has no attached bathroom.'], ['bangloo', 'b-living-1080', 'Private verandah and sit-out area, and a kitchen and dining of your own.']] as const).map(([slug, photo, more]) => { const s = by(slug); return <a href={url(`${slug}.html`)}><span class="win" data-w><img src={url(`photos/${photo}.webp`)} alt="" loading="lazy" /></span><div data-w><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p><p class="more">{more}</p><span class="on">Open the door<Icon name="arrow-right" /></span></div></a>; })}</div>
+            </Fragment>}
+            {i === 6 && <Fragment>
+              <h2 data-w>Small in scale.<br />Rich in experience.</h2>
+              <div class="doors">{small.map((s) => <a href={url(`${s.slug}.html`)}><span class="win" data-w><img src={url(`photos/${s.photo}.webp`)} alt="" loading="lazy" /></span><div data-w><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p><span class="on">Look inside<Icon name="arrow-right" /></span></div></a>)}</div>
+            </Fragment>}
+            {i === 7 && <Fragment>
+              <figure class="art hero low" {...alive} data-map={url('life/comfort-map.webp')} data-wind="1.4" data-reach="0.02" data-drift="0.004,-0.09,0.9" data-lamp="0.806,0.5,0.13"><img src={url('life/comfort.webp')} width="2000" height="744" alt="The garden at dusk, flowers on the table and the firepit lit" loading="lazy" /><canvas></canvas><h2 data-w>Golden comforts.</h2><button class="fire" type="button" data-fire aria-label="Stir the fire"><span data-w>Stir the fire</span></button></figure>
+              <div class="body"><h3 data-w>Amenities &amp; hospitality</h3><p data-w>Thoughtful comforts for relaxed mountain stays.</p>
+                <ol class="twelve">{comforts.map((t, n) => <li data-w><i>{pad(n + 1)}</i>{t}</li>)}</ol></div>
+              <p class="fine">Facilities vary by home; confirm when booking. Editorial visualisation.</p>
+            </Fragment>}
+            {i === 8 && <Fragment>
+              <figure class="art hero lamps" data-lamps {...alive} data-map={url('life/glass-map.webp')} data-wind="0.6" data-reach="0.024" data-lamp="0.35,0.31,0.2"><img src={url('life/glass.webp')} width="2000" height="1266" alt="Architectural visualisation: the Glasshouse after dark, tables laid under a slate and glass roof" loading="lazy" /><canvas></canvas><button class="switch" type="button" data-switch aria-pressed="true"><Icon name="lamp-pendant" /><span>Lamps</span></button></figure>
+              <div class="body"><h2 data-w>Heritage craft.<br />Contemporary comfort.</h2>
+                <p data-w>The Glasshouse is a thoughtfully crafted dining pavilion, where local slate, glass, carved woodwork, a modern hearth and Himalayan textiles bring traditional craft into a contemporary setting.</p>
+                <a class="on" data-w href={url('glasshouse.html')}>Walk into the Glasshouse<Icon name="arrow-right" /></a></div>
+              <p class="fine">Architectural visualisation</p>
+            </Fragment>}
+            {i === 9 && <Fragment>
+              <figure class="art hero low" {...alive} data-map={url('life/slow-map.webp')} data-wind="1.2" data-reach="0.02" data-drift="0.006,-0.05,5"><img src={url('life/slow.webp')} width="2000" height="711" alt="A steaming mug on a balcony table above the valley" loading="lazy" /><canvas></canvas><h2 data-w>Slow days, wide horizons.</h2></figure>
+              <div class="body"><h3 data-w>The Naggar experience</h3>
+                <ul class="sights">{sights.map((t, n) => <li data-w><span class="win"><img src={url(`life/n${n + 1}.webp`)} alt="" loading="lazy" /></span><i>{t}</i></li>)}</ul>
+                <h3 data-w>Things to do</h3><p class="doing" data-w>{todo.join(' · ')}</p>
+                <a class="on" data-w href={url('index.html#naggar')}>More of Naggar<Icon name="arrow-right" /></a></div>
+              <p class="fine">Editorial imagery; activities subject to local availability.</p>
+            </Fragment>}
+            {i === 10 && <Fragment>
+              <figure class="art hero" {...alive} data-map={url('life/story-map.webp')} data-wind="1.3" data-reach="0.02"><img src={url('life/story.webp')} width="2000" height="1188" alt="Treetops Cottage at the end of the day, the valley open beside it" loading="lazy" /><canvas></canvas><h2 data-w>Begin your<br />Treetops story.</h2></figure>
+              <div class="body"><b class="label" data-w>Direct reservations</b><h3 data-w>Treetops Cottage</h3>
+                <p data-w>Write to us for availability, rates and room guidance.</p>
+                <a class="button light" data-w href={whatsapp()} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Book on WhatsApp</a>
+                <p class="by-post" data-w><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={contact.instagram} target="_blank" rel="noopener">instagram.com/treetopscottage</a></p>
+                <p class="town" data-w>Naggar, District Kullu, Himachal Pradesh</p></div>
+              <p class="fine">Editorial visualisation</p>
+            </Fragment>}
+            {i > 0 && <div class="folio"><small>The Stay Collection</small><small>P. {pad(i + 1)}</small></div>}
+          </article>
+        ))}
+      </div>
+      <nav class="ruler" aria-label="Pages">
+        <button class="round" type="button" data-turn aria-label="Turn back a page" disabled><Icon name="caret-left" /></button>
+        <div class="ticks">{chapters.map((c, i) => <button type="button" data-go={i} aria-label={`Page ${i + 1}, ${c}`}><span>{c}</span></button>)}</div>
+        <p data-name aria-live="polite"></p>
+        <button class="round" type="button" data-turn aria-label="Turn the page"><Icon name="caret-right" /></button>
+      </nav>
+    </div>
+  </section>
+  <script>import '../scripts/life.ts';</script>
+</Page>

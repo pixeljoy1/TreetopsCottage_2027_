@@ -11,7 +11,7 @@ const shown = Array.from({ length: pages }, (_, i) => `pages/${slug}-${i + 1}.we
 ---
 <section class:list={['brochure', night ? 'night' : 'ivory']} id="brochure" data-book data-pages={shown.map(url).join(' ')} data-logo={url('logo-light.svg')} style={`--spreads:${Math.ceil(shown.length / 2)};--singles:${shown.length}`}>
   <div class="hold">
-    <canvas aria-hidden="true"></canvas>
+    <canvas data-paper aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="lectern" data-place>
         <a class="booklet" href={url(file)} download tabindex="-1" aria-hidden="true"><img src={url(`photos/cover-${slug}.webp`)} width="640" height="905" alt="" loading="lazy" /></a>
