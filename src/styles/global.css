@@ -191,7 +191,6 @@ h3 { font-size: 24px; line-height: 1.2; }
 .glass h2 { width: max-content; margin-bottom: clamp(28px, 4vw, 64px); text-shadow: 0 2px 40px rgb(12 34 48 / 0.7); hyphens: none; }
 .glass .lead { margin-bottom: 28px; }
 .glass figure, .glass-hero figure { position: relative; }
-.stamp { position: absolute; z-index: 1; top: 0; right: 0; padding: 12px 18px; background: var(--amber); color: #1b1a12; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
 figcaption, .credit { font-variation-settings: 'opsz' 36; margin-top: 12px; font: italic 400 17px/1.4 var(--serif); }
 .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 44px); margin-top: clamp(44px, 5vw, 80px); }
 .four li { padding-top: 20px; border-top: 1px solid var(--line); }
@@ -200,9 +199,7 @@ figcaption, .credit { font-variation-settings: 'opsz' 36; margin-top: 12px; font
 .glass-cover { padding: 116px 0 var(--room); }
 .glass-cover h1 { margin: 24px 0 -0.13em; position: relative; z-index: 1; font-size: min(17.4vw, 290px); white-space: nowrap; text-shadow: 0 2px 40px rgb(12 34 48 / 0.6); pointer-events: none; }
 .glass-hero { display: grid; grid-template-columns: minmax(0, 1000px) minmax(300px, 1fr); gap: clamp(28px, 3.6vw, 64px); align-items: end; }
-.glass-hero .stamp { top: auto; bottom: 0; }
 .glass-hero figure { padding-bottom: 0; }
-.glass-hero figure .stamp { bottom: 36px; }
 .glass-hero .lead { margin-bottom: 28px; }
 
 .five { grid-template-columns: repeat(5, 1fr); }
@@ -442,9 +439,7 @@ figcaption, .credit { font-variation-settings: 'opsz' 36; margin-top: 12px; font
   .glass-cover { padding-top: 96px; }
   .glass-hero figure { margin-inline: calc(var(--gap) * -1); }
   .glass-hero figcaption { padding-inline: var(--gap); }
-  .glass-hero .stamp, .glass-hero figure .stamp { bottom: auto; top: 0; }
   .glass-cover h1 { font-size: 17.4vw; margin-bottom: 14px; }
-  .stamp { padding: 9px 13px; font-size: 11px; }
   .four { grid-template-columns: 1fr 1fr; }
   .sky { display: block; min-height: 0; }
   .sky > img { position: static; width: 100%; height: 128vw; -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }

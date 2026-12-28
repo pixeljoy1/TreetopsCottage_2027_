@@ -14,14 +14,14 @@ const parts = [
 ];
 const note = 'Architectural visualisation';
 ---
-<Page title="The Glasshouse, coming to Treetops Cottage" description="A proposed dining pavilion in slate and glass at Treetops Cottage, Naggar. Architectural visualisation; not built yet.">
+<Page title="The Glasshouse, Treetops Cottage" description="A dining pavilion in slate and glass at Treetops Cottage, Naggar, with the mountains on every side of the table.">
   <section class="night glass-cover">
     <div class="wrap">
       <h1><em>The</em> Glasshouse</h1>
       <div class="glass-hero">
-        <figure><span class="stamp">Proposed space</span><Photo name="g-roof" eager sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}. The Glasshouse is not built yet and cannot be booked.</figcaption></figure>
+        <figure><Photo name="g-roof" eager sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}</figcaption></figure>
         <div><p class="lead">Heritage craft in a contemporary Himalayan setting: a dining pavilion for Treetops Cottage, made of slate, timber and light.</p>
-        <a class="button light" href={write('Hello Chandan, please tell me when the Glasshouse at Treetops Cottage opens. ')} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Tell me when it opens</a></div>
+        <a class="button light" href={write('Hello Chandan, I would like to know more about the Glasshouse at Treetops Cottage. ')} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about the Glasshouse</a></div>
       </div>
       <ul class="four five rise">{parts.map(([i, a, b]) => <li><Icon name={i} /><h3>{a}</h3><p>{b}</p></li>)}</ul>
     </div>
@@ -32,7 +32,7 @@ const note = 'Architectural visualisation';
       <figure class="rise"><Photo name="g-terrace" sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>{note}</figcaption></figure>
       <div class="rise">
         <h2>A window <em>to the mountains</em></h2>
-        <p class="drop">The Glasshouse is planned as the heart of Treetops: one bright room where every home comes to the table. Inside it, the outdoors is always part of the experience.</p>
+        <p class="drop">The Glasshouse is the heart of Treetops: one bright room where every home comes to the table. Inside it, the outdoors is always part of the experience.</p>
         <figure><Photo name="g-cup" ratio="8 / 7" focus="50% 70%" sizes="330px" /></figure>
       </div>
     </div>

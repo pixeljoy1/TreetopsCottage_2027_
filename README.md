@@ -15,7 +15,7 @@ Static site built with [Astro](https://astro.build), plain CSS and a little Type
 - `src/styles/global.css`: colours, type and spacing
 
 Every photograph of the six homes is of the real place. Do not add rendered or altered rooms.
-The Glasshouse is a proposal: its picture is an architectural visualisation and must always say so.
+The Glasshouse pictures are architectural visualisations and are labelled so. Say nothing about its status or dates unless Joydeep Mitra approves the words.
 
 Type: Playfair and Outfit (SIL Open Font License). Icons: Phosphor, light weight (MIT).
 The site asks search engines to stay away until it is ready: see `src/layouts/Page.astro`.
