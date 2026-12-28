@@ -689,18 +689,6 @@
   ],
   "alt": "The Milky Way over Treetops Cottage in black and white"
  },
- "sky-m31": {
-  "w": 4000,
-  "h": 2351,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "The Andromeda Galaxy, M31, crossing a field of stars"
- },
  "sky-m42": {
   "w": 1565,
   "h": 842,
@@ -886,19 +874,9 @@
   ],
   "alt": "The Pleiades: bright blue stars wrapped in blue dust"
  },
- "t-m31": {
-  "w": 2468,
-  "h": 1975,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "The Andromeda Galaxy, its bright core and dust lanes"
- },
  "t-butterfly": {
-  "w": 1900,
-  "h": 1899,
+  "w": 2042,
+  "h": 1634,
   "sizes": [
    640,
    1080,
@@ -944,44 +922,5 @@
    1280
   ],
   "alt": "The Milky Way from the garden at Treetops Cottage, trees round the edge of the sky"
- },
- "sky-m31-soft": {
-  "w": 1401,
-  "h": 1123,
-  "sizes": [
-   640,
-   1080,
-   1401
-  ],
-  "alt": "The Andromeda Galaxy, M31, in soft natural colour, its two small companions beside it"
- },
- "t-m31-soft": {
-  "w": 897,
-  "h": 896,
-  "sizes": [
-   640,
-   897
-  ],
-  "alt": "The Andromeda Galaxy in soft natural colour"
- },
- "sky-m31-blue": {
-  "w": 2160,
-  "h": 3840,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "The Andromeda Galaxy, M31, in blue and violet, standing upright in the frame"
- },
- "t-m31-blue": {
-  "w": 2160,
-  "h": 2160,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "The Andromeda Galaxy in blue and violet, close in"
  }
 }
