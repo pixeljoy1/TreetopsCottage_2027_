@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
@@ -18,10 +19,9 @@ const note = 'Architectural visualisation';
   <section class="poster" data-progress="leave">
     <div class="poster-art">
       <Photo name="g-cover" eager sizes="(max-width: 900px) 150vw, 100vw" />
-      <h1><em>The</em> Glasshouse</h1>
+      <Title name="Glasshouse" sub={['Heritage craft', 'in a contemporary', 'Himalayan setting']} />
       <img class="front" src={url('photos/g-front-1080.webp')} srcset={`${url('photos/g-front-1080.webp')} 1080w, ${url('photos/g-front-2110.webp')} 2110w`} sizes="(max-width: 900px) 150vw, 100vw" width="2110" height="900" alt="" />
     </div>
-    <p class="serif craft">Heritage craft in a contemporary Himalayan setting</p>
     <div class="wrap poster-foot">
       <div class="rise">
         <p class="opens" data-until={opens.until}>{opens.words}</p>

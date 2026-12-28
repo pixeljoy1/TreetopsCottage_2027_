@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
 import Road from '../components/Road.astro';
@@ -50,17 +51,17 @@ const todo = [
     <video data-film data-wide={url(film.wide)} data-tall={url(film.tall)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap">
       <p class="strip"><span>Naggar <i>·</i> Kullu valley <i>·</i> Himachal Pradesh</span></p>
-      <h1>Treetops <em>Cottage</em></h1>
+      <Title the={false} name={['Treetops', 'Cottage']} />
       <div class="lines">
         <div class="line">
           <a class="plus" href="#homes">
-            <h2><small>The</small> <em>Stay Collection</em></h2>
+            <Title as="h2" class="little" name="Stay Collection" />
             <p class="serif">Six private mountain homes, fully serviced</p>
           </a>
           <p class="names">{homes.map((h, i) => <>{i > 0 && <i> / </i>}<a href={url(`${h.slug}.html`)}>{short(h)}</a></>)}</p>
         </div>
         <a class="line plus" href="#glasshouse">
-          <h2><small>The</small> <em>Glasshouse</em></h2>
+          <Title as="h2" class="little" name="Glasshouse" />
           <p class="serif">A dining pavilion in slate and glass</p>
         </a>
       </div>
@@ -89,7 +90,7 @@ const todo = [
   <section class="chapter-cover" id="penthouse">
     <Photo name="kitchen" ratio="auto" sizes="max(100vw, 150vh)" focus="50% 55%" />
     <div class="wrap">
-      <div class="opener rise"><h2><em>The</em> Penthouse</h2><span class="serif">3 BHK mountain home</span></div>
+      <Title as="h2" class="opener rise" name="Penthouse" sub="3 BHK mountain home" />
       <div class="panel rise">
         <p class="lead">Stone, timber and one table long enough for everybody. The top of the house is all yours.</p>
         <ul class="specs">
@@ -129,7 +130,7 @@ const todo = [
   <section class="gable" id="glasshouse" data-progress="enter">
     <Photo name="g-gable" ratio="auto" shown={1.78} focus="66% 60%" sizes="max(100vw, 178vh)" />
     <div class="wrap">
-      <h2><em>The</em> Glasshouse</h2>
+      <Title as="h2" name="Glasshouse" sub={['Heritage craft', 'in a contemporary', 'Himalayan setting']} />
       <div class="rise">
         <p class="opens" data-until={opens.until}>{opens.words}</p>
         <p class="lead">A window to the mountains. A dining pavilion in slate and glass, where the outdoors is always part of the meal.</p>

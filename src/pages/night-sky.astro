@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
 import { sky, lead } from '../data/sky';
@@ -12,7 +13,7 @@ const credit = 'Photograph by Joydeep Mitra';
     <section class="heavens-cover">
       <Photo name="milky" opens="sky-milky" zoom eager ratio="auto" focus="50% 100%" caption={`The Milky Way over Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 100vw, 56vw" />
       <div class="wrap">
-        <h1>The heavens <em>over Treetops</em></h1>
+        <Title name="Heavens" sub="over Treetops Cottage" />
         <p class="lead">On a clear night in Naggar the Milky Way can stand right over the house. Stay with us, and it is a few steps from your door.</p>
         <a class="button light" href={underStars} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about a stay</a>
         <p class="by">Photographed at Treetops <i>·</i> Joydeep Mitra</p>

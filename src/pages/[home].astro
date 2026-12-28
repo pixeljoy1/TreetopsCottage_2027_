@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
@@ -19,7 +20,7 @@ const best = h.best;
   {p.cover.split ? (
     <section class:list={['split night', { wide: p.cover.wide }]}>
       <div class="wrap">
-        <div class="opener"><h1><em>The</em> {name}</h1><span class="serif">{h.kind}</span><Download slug={h.slug} /></div>
+        <Title class="opener" name={name} sub={h.kind}><Download slug={h.slug} /></Title>
         <Photo name={p.cover.photo} eager ratio="auto" focus={p.cover.focus} shown={p.cover.wide ? 1.5 : 0.8} sizes="(max-width: 900px) 100vw, 45vw" />
       </div>
     </section>
@@ -27,7 +28,7 @@ const best = h.best;
     <section class="chapter-cover first">
       <Photo name={p.cover.photo} tall={p.cover.tall} eager ratio="auto" focus={p.cover.focus} sizes="max(100vw, 150vh)" />
       <div class="wrap">
-        <div class="opener"><h1><em>The</em> {name}</h1><span class="serif">{h.kind}</span><Download slug={h.slug} /></div>
+        <Title class="opener" name={name} sub={h.kind}><Download slug={h.slug} /></Title>
         <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
       </div>
     </section>
@@ -70,7 +71,7 @@ const best = h.best;
   {p.vista && (
     <section class="vista">
       <Photo name={p.vista.photo} ratio="auto" focus={p.vista.focus} sizes="max(100vw, 200vh)" />
-      <div class:list={['wrap rise', { right: p.vista.right }]}><h2>{p.vista.line[0]} <em>{p.vista.line[1]}</em></h2>{p.vista.text && <p class="lead">{p.vista.text}</p>}</div>
+      <div class="wrap rise"><h2>{p.vista.line[0]} <em>{p.vista.line[1]}</em></h2>{p.vista.text && <p class="lead">{p.vista.text}</p>}</div>
     </section>
   )}
   {p.strip && <div class="ivory"><div class="slant rise">{p.strip.map(([n, f]) => <Photo name={n} ratio="auto" shown={1.2} focus={f} sizes="(max-width: 900px) 60vw, 38vw" />)}</div></div>}

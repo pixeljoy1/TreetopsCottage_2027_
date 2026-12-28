@@ -30,7 +30,7 @@ export interface HomePage {
   side: { photo: string; focus?: string };
   feature?: { photo: string; line: [string, string]; focus?: string };
   rooms: { line: [string, string]; lead: string; list: { photo: string; title: string; text: string }[]; small?: boolean };
-  vista?: { photo: string; line: [string, string]; text?: string; focus?: string; right?: boolean };
+  vista?: { photo: string; line: [string, string]; text?: string; focus?: string };
   strip?: [string, string][];
   plan?: { file: string; w: number; h: number; alt: string; text: string };
   who: { photo: string; focus?: string; list: [string, string][] };
@@ -107,7 +107,7 @@ export const homes: Home[] = [
         { photo: 'h-bed', title: 'The room', text: 'A wide bed against pale timber, a parquet floor and two chairs by the glass.' },
         { photo: 'h-bath', title: 'The bathroom', text: 'Stone tiles, a timber ceiling and sun from a high window.' },
       ] },
-      vista: { photo: 'h-gate', line: ['Above', 'the valley'], text: 'The path down to the house, and the ridge beyond it.', focus: '40% 50%', right: true },
+      vista: { photo: 'h-gate', line: ['Above', 'the valley'], text: 'The path down to the house, and the ridge beyond it.', focus: '40% 50%' },
       strip: [['h-flowers', '50% 60%'], ['h-snow', '40% 50%'], ['h-cherry', '60% 50%']],
       plan: { file: 'plan-hill', w: 1500, h: 1149, alt: 'First-floor plan of Hill Side: stair and verandah at the entry, the bedroom with seating and TV, then the closet and bathroom', text: 'Stair, verandah, room, bathroom. Everything is on one level once you are up.' },
       who: { photo: 'h-snow', focus: '30% 50%', list: [['For couples', 'One room, one verandah, and nobody walking past.'], ['For early risers', 'Take the first cup outside and watch the light come down the hill.'], ['Before you book', 'The room is on the first floor, up an outside stair.']] },

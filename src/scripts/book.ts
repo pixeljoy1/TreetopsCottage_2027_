@@ -73,7 +73,7 @@ function paper(colour: string, logo?: HTMLImageElement, words = '') {
     g.drawImage(logo, 330, words ? 470 : 632, 340, 148);
   }
   if (words) {
-    g.fillStyle = '#fff3dc'; g.textAlign = 'center'; g.font = 'italic 400 96px Playfair, Georgia, serif';
+    g.fillStyle = '#fff3dc'; g.textAlign = 'center'; g.font = 'italic 300 104px Newsreader, Georgia, serif';
     g.fillText(words, 500, 790);
     g.fillStyle = '#e6b960'; g.fillRect(455, 850, 90, 4);
     g.strokeStyle = '#e6b960'; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round';
@@ -93,7 +93,7 @@ export async function startBook(root: HTMLElement) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: false });
   if (!gl) throw new Error('No WebGL');
   const [logo, ...pages] = await Promise.all([root.dataset.logo!, ...root.dataset.pages!.split(' ')].map(fetchPic));
-  await document.fonts.load('italic 400 96px Playfair').catch(() => null);
+  await document.fonts.load('italic 300 104px Newsreader').catch(() => null);
 
   const prog = gl.createProgram()!;
   for (const [kind, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
@@ -129,6 +129,7 @@ export async function startBook(root: HTMLElement) {
   const inks = pages.map(print), inside = print(paper('#172a23', logo)), blank = print(paper('#f5ecdc')), last = print(paper('#0c2230', logo, 'Yours to keep'));
 
   // Which page is printed on which side of which sheet.
+  const dark = root.classList.contains('night');
   let sheets: [WebGLTexture, WebGLTexture][] = [], one = false;
   const bind = () => {
     one = narrow.matches;
@@ -202,7 +203,7 @@ export async function startBook(root: HTMLElement) {
     gl.uniform1f(u.over, 0); gl.uniform1f(u.soft, 0.3); gl.uniform1f(u.reach, 1.5);
     // Laid in tiles one page wide, so the soft edge has room on every side.
     for (const x of [-2, -1, 0, 1]) {
-      gl.uniform1f(u.slide, slide + x); gl.uniform4f(u.shade, leftmost - x, 1 - x, 0.42, 0);
+      gl.uniform1f(u.slide, slide + x); gl.uniform4f(u.shade, leftmost - x, 1 - x, dark ? 0.42 : 0.2, 0);
       quad({ sheet: 0, lay: -0.02, turn: 0, stiff: 0 });
     }
     gl.uniform1f(u.reach, 1);

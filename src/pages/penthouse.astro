@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
@@ -25,7 +26,7 @@ const know = [
   <section class="chapter-cover first">
     <Photo name="window" tall="teal" eager ratio="auto" focus="50% 60%" sizes="max(100vw, 220vh)" />
     <div class="wrap">
-      <div class="opener"><h1><em>The</em> Penthouse</h1><span class="serif">3 BHK mountain home</span><Download slug="penthouse" /></div>
+      <Title class="opener" name="Penthouse" sub="3 BHK mountain home"><Download slug="penthouse" /></Title>
       <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
     </div>
   </section>

@@ -1,0 +1,16 @@
+---
+/**
+ * The title block of the magazine covers: a small italic "The", the name in upright serif, an italic subtitle, a short rule.
+ * Letters carry different space on their left, so each line is moved by its own first letter until all start on one edge.
+ */
+interface Props { as?: 'h1' | 'h2'; name: string | string[]; sub?: string | string[]; the?: boolean; class?: string }
+const { as: Tag = 'h1', name, sub, the = true, class: cls } = Astro.props;
+const upright: Record<string, number> = { B: 0.033, C: 0.045, G: 0.045, H: 0.033, P: 0.033, S: 0.04, T: 0.02, V: -0.022 };
+const italic: Record<string, number> = { A: -0.079, B: -0.042, C: 0.075, H: -0.042, P: -0.042, S: 0.021, i: 0.02, o: 0.03, 1: 0.08, 2: 0.01, 3: 0.04 };
+const lines = [name].flat();
+---
+<div class:list={['name', cls]}>
+  <Tag>{the && <em>The </em>}{lines.map((l, i) => <span style={`margin-left:${-(upright[l[0]] ?? 0.03)}em`}>{i > 0 && ' '}{l}</span>)}</Tag>
+  {sub && <p class="sub">{[sub].flat().map((l, i) => <span style={`margin-left:${-(italic[l[0]] ?? 0)}em`}>{i > 0 && ' '}{l}</span>)}</p>}
+  <slot />
+</div>

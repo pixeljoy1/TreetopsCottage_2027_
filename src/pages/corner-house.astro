@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Page from '../layouts/Page.astro';
 import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
@@ -23,7 +24,7 @@ const half = '(max-width: 900px) 100vw, 68vw';
       <canvas aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div class="wrap">
-        <div class="opener"><h1><em>The</em> Corner House</h1><span class="serif">2.5 BHK mountain home</span><Download slug="corner-house" /></div>
+        <Title class="opener" name="Corner House" sub="2.5 BHK mountain home"><Download slug="corner-house" /></Title>
         <h2 class="own">A mountain home <em>of your own</em></h2>
       </div>
       <p class="stamp">Editorial visualisation</p>
