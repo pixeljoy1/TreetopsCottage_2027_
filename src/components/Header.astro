@@ -1,0 +1,19 @@
+---
+import { url } from '../data/url';
+import { whatsapp } from '../data/contact';
+const links = [['The homes', 'homes'], ['Naggar', 'naggar'], ['Your stay', 'stay'], ['Ask us', 'ask']];
+---
+<header class="top" data-top>
+  <a class="logo" href={url('index.html')} aria-label="Treetops Cottage, home page"><img src={url('logo-light.svg')} width="544" height="236" alt="Treetops Cottage" /></a>
+  <nav aria-label="Main">
+    {links.map(([t, id]) => <a href={url(`index.html#${id}`)}>{t}</a>)}
+    <a class="ask" href={whatsapp()} target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+  <details class="menu" data-menu>
+    <summary><span class="open">Menu</span><span class="close">Close</span></summary>
+    <div>
+      {links.map(([t, id]) => <a href={url(`index.html#${id}`)}>{t}</a>)}
+      <a class="small" href={whatsapp()} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </details>
+</header>

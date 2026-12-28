@@ -1,0 +1,268 @@
+{
+ "window": {
+  "w": 4031,
+  "h": 1834,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   3000
+  ],
+  "alt": "The living room window of the Penthouse, open onto the Kullu valley and a line of snow peaks"
+ },
+ "living": {
+  "w": 2117,
+  "h": 1588,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2117
+  ],
+  "alt": "The Penthouse living room: timber ceiling, stone wall, sofas and the attic above"
+ },
+ "evening": {
+  "w": 1370,
+  "h": 914,
+  "sizes": [
+   640,
+   1080,
+   1370
+  ],
+  "alt": "The Penthouse living room in the evening with the lights on"
+ },
+ "orchard": {
+  "w": 2052,
+  "h": 957,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2052
+  ],
+  "alt": "Two living room windows over the orchard, mountains behind"
+ },
+ "kitchen": {
+  "w": 3728,
+  "h": 1677,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   3000
+  ],
+  "alt": "The Penthouse kitchen, with a dining table under a gabled window"
+ },
+ "leaf": {
+  "w": 1268,
+  "h": 804,
+  "sizes": [
+   640,
+   1080,
+   1268
+  ],
+  "alt": "The gabled kitchen window full of green leaves"
+ },
+ "snow": {
+  "w": 2223,
+  "h": 972,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2223
+  ],
+  "alt": "The same kitchen window in winter, snow on every branch and plants on the sill"
+ },
+ "bed1": {
+  "w": 1963,
+  "h": 1028,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   1963
+  ],
+  "alt": "Bedroom one, with windows on two sides and a balcony"
+ },
+ "bed1view": {
+  "w": 1754,
+  "h": 790,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   1754
+  ],
+  "alt": "The view from the bed in bedroom one: hillside to the left, valley to the right"
+ },
+ "bed2": {
+  "w": 3558,
+  "h": 1602,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   3000
+  ],
+  "alt": "Bedroom two, with a wide window onto a deodar tree"
+ },
+ "bed2view": {
+  "w": 2485,
+  "h": 1032,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2485
+  ],
+  "alt": "Bedroom two, its corner windows facing the snow peaks"
+ },
+ "attic": {
+  "w": 2482,
+  "h": 1768,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2482
+  ],
+  "alt": "The attic room under the timber roof, open to the living room below"
+ },
+ "attic2": {
+  "w": 2046,
+  "h": 921,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2046
+  ],
+  "alt": "The attic bed with its own bathroom door"
+ },
+ "bath": {
+  "w": 1123,
+  "h": 903,
+  "sizes": [
+   640,
+   1123
+  ],
+  "alt": "A Penthouse bathroom: stone tiles, glass shower, basin on black stone"
+ },
+ "valley": {
+  "w": 2193,
+  "h": 1015,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2193
+  ],
+  "alt": "The valley and the snow line from the Penthouse balcony"
+ },
+ "balcony": {
+  "w": 1654,
+  "h": 1204,
+  "sizes": [
+   640,
+   1080,
+   1654
+  ],
+  "alt": "The balcony, two cane chairs and the valley under cloud"
+ },
+ "pots": {
+  "w": 2481,
+  "h": 1114,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2481
+  ],
+  "alt": "Geraniums along the balcony, the valley and a deodar beyond"
+ },
+ "castle": {
+  "w": 632,
+  "h": 537,
+  "sizes": [
+   632
+  ],
+  "alt": "The carved wooden courtyard of Naggar Castle"
+ },
+ "corner": {
+  "w": 822,
+  "h": 949,
+  "sizes": [
+   640,
+   822
+  ],
+  "alt": "A window seat in the Corner House, looking onto a deodar"
+ },
+ "studio": {
+  "w": 2133,
+  "h": 1536,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2133
+  ],
+  "alt": "The Studio: bed, seating by the window, timber ceiling, stone floor"
+ },
+ "hill": {
+  "w": 3144,
+  "h": 1490,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2400,
+   3000
+  ],
+  "alt": "The Hill Side room, opening onto its verandah"
+ },
+ "bangloo": {
+  "w": 1694,
+  "h": 1241,
+  "sizes": [
+   640,
+   1080,
+   1694
+  ],
+  "alt": "The Bangloo living room seen from the dining table"
+ },
+ "garden": {
+  "w": 2481,
+  "h": 1028,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2481
+  ],
+  "alt": "The garden, apple trees and mountains from the Studio side"
+ },
+ "sign": {
+  "w": 2480,
+  "h": 1254,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2480
+  ],
+  "alt": "The Treetops sign at the gate at night, the house lit behind it"
+ },
+ "valleyside": {
+  "w": 808,
+  "h": 441,
+  "sizes": [
+   640,
+   808
+  ],
+  "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
+ }
+}

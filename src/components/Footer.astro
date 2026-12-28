@@ -1,0 +1,28 @@
+---
+import Photo from './Photo.astro';
+import Ask from './Ask.astro';
+import { contact } from '../data/contact';
+import { url } from '../data/url';
+interface Props { home?: string }
+const { home } = Astro.props;
+---
+<footer class="forest" id="ask">
+  <div class="wrap end">
+    <div class="rise">
+      <h2>Begin your <br />Treetops story.</h2>
+      <p class="lead">Write to Chandan. Tell him your dates and how many of you there are, and he will tell you which home fits and what it costs.</p>
+      <Ask home={home} light />
+      <dl class="contact">
+        <div><dt>Call or WhatsApp</dt><dd><a href={contact.tel}>{contact.phone}</a></dd></div>
+        <div><dt>Write</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div><dt>Find us</dt><dd><a href={contact.map} target="_blank" rel="noopener">Naggar, District Kullu, Himachal Pradesh</a></dd></div>
+      </dl>
+    </div>
+    <Photo name="sign" ratio="4 / 5" focus="22% 50%" sizes="(max-width: 900px) 100vw, 42vw" class="rise" />
+  </div>
+  <div class="wrap foot">
+    <img src={url('logo-light.svg')} width="544" height="236" alt="" loading="lazy" />
+    <p>Private mountain homes, fully serviced.</p>
+    <a href={contact.instagram} target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>

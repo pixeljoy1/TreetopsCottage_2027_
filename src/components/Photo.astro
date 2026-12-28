@@ -1,0 +1,35 @@
+---
+import photos from '../data/photos.json';
+import { url } from '../data/url';
+
+interface Props {
+  name: string;
+  /** How wide the photo sits on the page, for the browser's choice of file. */
+  sizes?: string;
+  /** Crop, such as "3 / 2". Left out, the photo keeps its own shape. */
+  ratio?: string;
+  /** The shape the photo is shown in when the page decides it, so the browser picks a sharp enough file. */
+  shown?: number;
+  focus?: string;
+  eager?: boolean;
+  /** Opens large when clicked. */
+  zoom?: boolean;
+  class?: string;
+}
+const { name, sizes = '100vw', ratio, shown, focus, eager = false, zoom = false, class: cls } = Astro.props;
+const p = photos[name as keyof typeof photos];
+if (!p) throw new Error(`No photo called "${name}"`);
+const file = (w: number) => url(`photos/${name}-${w}.webp`);
+// A wide photo cropped into a narrower frame needs a larger file than the frame's width suggests.
+const [a, b = 1] = (ratio && ratio !== 'auto' ? ratio : '').split('/').map(Number);
+const extra = Math.max(1, p.w / p.h / (shown ?? (a ? a / b : p.w / p.h)));
+const need = sizes.split(',').map((s) => s.trim().replace(/(\S+)$/, `calc($1 * ${extra.toFixed(2)})`)).join(', ');
+const big = p.sizes[p.sizes.length - 1];
+const style = [`aspect-ratio:${ratio ?? `${p.w} / ${p.h}`}`, focus && `object-position:${focus}`].filter(Boolean).join(';');
+const mid = p.sizes.find((w) => w >= 1080) ?? big;
+const img = { src: file(mid), srcset: p.sizes.map((w) => `${file(w)} ${w}w`).join(', '), sizes: need, width: p.w, height: p.h, alt: p.alt, style,
+  loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : 'auto', decoding: 'async' } as const;
+---
+{zoom
+  ? <a class:list={['photo zoom', cls]} href={file(big)} data-zoom data-alt={p.alt}><img {...img} /></a>
+  : <img class:list={['photo', cls]} {...img} />}

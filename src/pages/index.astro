@@ -1,0 +1,119 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import { homes } from '../data/homes';
+import { whatsapp } from '../data/contact';
+import { film } from '../data/film';
+import { url } from '../data/url';
+
+const near = [
+  ['Naggar Castle', '10 minutes on foot'],
+  ['Tripura Sundari Temple', '10 minutes on foot'],
+  ['Roerich Art Gallery and Museum', '20 minutes on foot'],
+  ['Murlidhar Krishna Temple', 'A 30 minute hike'],
+  ['Jana Waterfall', '30 minutes by car'],
+];
+const care = [
+  ['Meals', 'Cooked in the Treetops Kitchen when you order.'],
+  ['Housekeeping', 'Every day.'],
+  ['Evenings', 'A firepit in the garden, lit when you ask.'],
+  ['Warmth', 'Heating in winter, cooling in summer.'],
+  ['Work', 'Fast Wi-Fi and a desk with a view.'],
+  ['Parking', 'Free, on the property.'],
+];
+---
+<Page title="Treetops Cottage, Naggar" description="Six private mountain homes, fully serviced, in Naggar in the Kullu valley, Himachal Pradesh.">
+  <section class="hero forest">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset={url(film.posterTall)} />
+      <img src={url(film.posterWide)} alt="A window at Treetops, open onto the Kullu valley and a line of snow peaks" width="1920" height="1080" fetchpriority="high" />
+    </picture>
+    <video data-film data-wide={url(film.wide)} data-tall={url(film.tall)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="wrap">
+      <h1>Where Naggar <br />slows the day down.</h1>
+      <p>Private mountain homes, fully serviced, above the Kullu valley.</p>
+      <button type="button" class="pause" data-pause hidden>Pause film</button>
+    </div>
+  </section>
+
+  <section class="ivory opening">
+    <div class="wrap rise">
+      <p class="say">Six homes among apple trees and deodars, in the old village of Naggar. Chandan and Kalpana Sharma built them, and look after everyone who comes to stay.</p>
+    </div>
+  </section>
+
+  <section class="ivory feature">
+    <div class="wrap">
+      <a class="rise big" href={url('penthouse.html')} tabindex="-1" aria-hidden="true"><Photo name="living" ratio="16 / 9" focus="50% 60%" sizes="(max-width: 1440px) 100vw, 1360px" /></a>
+      <div class="cols rise">
+        <h2><span class="no">01</span>A home above the valley.</h2>
+        <div>
+          <p class="lead">The Penthouse has a stone wall, a timber roof and one great window. Two bedrooms open onto their own balconies, and a third bed waits up in the attic.</p>
+          <a class="link" href={url('penthouse.html')}>See the Penthouse</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory homes" id="homes">
+    <div class="wrap">
+      <div class="title rise"><h2>Six ways to stay.</h2><p class="lead">Each is private, with its own bathroom and its own way out to the garden or the view.</p></div>
+      <ul>
+        {homes.map((h) => (
+          <li class="rise">
+            <a href={h.page ? url(h.page) : whatsapp(h.name.replace(/^The /, ''))} {...(h.page ? {} : { target: '_blank', rel: 'noopener' })}>
+              <span class="frame"><Photo name={h.photo} ratio="auto" shown={1.33} focus={h.photo === 'corner' ? '50% 40%' : undefined} sizes="(max-width: 900px) 100vw, 60vw" /></span>
+              <h3><span class="no">{h.no}</span>{h.name}</h3>
+              <p class="kind">{h.kind}</p>
+              <p>{h.text}</p>
+              <span class="link">{h.page ? 'See this home' : 'Ask about it on WhatsApp'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="forest seasons">
+    <div class="wrap">
+      <div class="title rise"><h2>One kitchen window.</h2><p class="lead">In leaf, and in snow. Come for either, or for both.</p></div>
+      <div class="pair rise">
+        <Photo name="leaf" ratio="4 / 3" zoom sizes="(max-width: 900px) 100vw, 46vw" />
+        <Photo name="snow" ratio="4 / 3" zoom sizes="(max-width: 900px) 100vw, 46vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory" id="stay">
+    <div class="wrap stay">
+      <Photo name="balcony" ratio="4 / 5" focus="62% 50%" sizes="(max-width: 900px) 100vw, 42vw" class="rise" />
+      <div class="rise">
+        <h2>Yours alone, and well looked after.</h2>
+        <p class="lead">Close your own door, or come and sit by the fire. The house is run by the family who built it.</p>
+        <dl class="facts">{care.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p class="note">Comforts differ a little from home to home. Ask Chandan about the one you have in mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide"><Photo name="garden" sizes="(max-width: 900px) 150vh, 100vw" /></section>
+
+  <section class="ivory" id="naggar">
+    <div class="wrap naggar">
+      <div class="rise">
+        <h2>Out of the gate, <br />into Naggar.</h2>
+        <p class="lead">Naggar sits at about 1,700 m, in the valley between Kullu and Manali. Most of it is a walk away.</p>
+        <dl class="walks">{near.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+      <figure class="rise"><Photo name="castle" zoom sizes="(max-width: 900px) 100vw, 480px" /><figcaption>Naggar Castle</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ivory words">
+    <div class="wrap rise">
+      <blockquote><p>May all who arrive as guests, leave as friends.</p></blockquote>
+      <p>The family’s wish for every guest. On Airbnb, 145 reviews give the homes 4.97 out of 5.</p>
+      <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read the reviews on Airbnb</a>
+    </div>
+  </section>
+</Page>

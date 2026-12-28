@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../data/url';
+interface Props { title: string; description: string; home?: string }
+const { title, description, home } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#172A23" />
+    <!-- Draft: keep search engines away. Remove this line when the site goes live. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={url('fonts/gfs-didot-italic.woff2')} as="font" type="font/woff2" crossorigin />
+    <Fragment set:html={`<style>
+@font-face{font-family:Didot GFS;src:url(${url('fonts/gfs-didot.woff2')}) format("woff2");font-display:swap}
+@font-face{font-family:Didot GFS;font-style:italic;src:url(${url('fonts/gfs-didot-italic.woff2')}) format("woff2");font-display:swap}
+@font-face{font-family:Instrument Sans;font-weight:400 700;src:url(${url('fonts/instrument-sans.woff2')}) format("woff2");font-display:swap}
+</style>`} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer home={home} />
+    <dialog class="viewer" data-viewer aria-label="Photograph">
+      <img alt="" />
+      <p></p>
+      <div><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-close>Close</button></div>
+    </dialog>
+    <script>import '../scripts/main.ts';</script>
+  </body>
+</html>

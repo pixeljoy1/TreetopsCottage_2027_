@@ -1,0 +1,140 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import Ask from '../components/Ask.astro';
+import { homes } from '../data/homes';
+import { whatsapp } from '../data/contact';
+import { url } from '../data/url';
+
+const here = [
+  ['Living', 'Smart TV, sofas, valley and mountain views'],
+  ['Kitchen', 'Private and fully equipped, dining table for six'],
+  ['Sleeping', 'Two bedrooms, an attic room and a kids’ bed'],
+  ['Bathrooms', 'One to each room, and a powder room. Toiletries are here'],
+  ['Outside', 'Private balconies, garden, firepit, barbecue, outdoor dining'],
+  ['Comfort', 'Air conditioning that heats and cools, power backup'],
+  ['Work', 'Desk and chair, Wi-Fi'],
+  ['Service', 'Housekeeping, laundry, and meals from the Treetops Kitchen'],
+];
+const know = [
+  ['Arrive', 'From 1 pm'],
+  ['Leave', 'By 11 am'],
+  ['Parking', 'Free, for cars and SUVs'],
+  ['Pets', 'Not in this home'],
+  ['Bring', 'A photo ID for each guest'],
+  ['Extra', 'Meals, laundry and bonfires are charged separately'],
+];
+---
+<Page title="The Penthouse, Treetops Cottage" home="Penthouse" description="A three-bedroom private home at the top of Treetops Cottage, Naggar, for up to six guests, with the Kullu valley in every window.">
+  <section class="hero still forest">
+    <Photo name="window" eager ratio="auto" focus="50% 60%" sizes="(max-aspect-ratio: 1/1) 220vh, 100vw" />
+    <div class="wrap">
+      <h1>The Penthouse</h1>
+      <p>A home above the valley.</p>
+    </div>
+  </section>
+
+  <section class="ivory intro">
+    <div class="wrap">
+      <ul class="glance rise">
+        <li><b>6</b> guests</li><li><b>3</b> sleeping rooms</li><li><b>3</b> bathrooms</li><li><b>2</b> balconies</li>
+      </ul>
+      <div class="cols rise">
+        <p class="say">Climb the stair, open your own door, and the valley is already in the room.</p>
+        <div>
+          <p>The Penthouse is the top of the house, and all of it is yours: a wide living room under a timber roof, a kitchen with a table for six, two bedrooms with their own bathrooms and balconies, and an attic room above.</p>
+          <p>It suits a family or a group of friends best. The attic is semi-open to the living room, so it is not the right fit for three couples.</p>
+          <Ask home="Penthouse" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory chapter">
+    <div class="wrap">
+      <div class="title rise"><h2>The living room</h2><p class="lead">Stone on one side, glass on the other. By day you face the mountains. In the evening the timber glows.</p></div>
+      <div class="mosaic rise">
+        <Photo name="living" zoom ratio="4 / 3" sizes="(max-width: 900px) 100vw, 58vw" />
+        <div>
+          <Photo name="evening" zoom ratio="auto" shown={1.6} sizes="(max-width: 900px) 100vw, 38vw" />
+          <Photo name="orchard" zoom ratio="auto" shown={1.5} focus="60% 50%" sizes="(max-width: 900px) 100vw, 38vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="forest chapter">
+    <div class="wrap">
+      <div class="title rise"><h2>The kitchen</h2><p class="lead">Cook for yourselves, or let the Treetops Kitchen send something up. Either way, you eat under the gabled window.</p></div>
+      <Photo name="kitchen" zoom class="rise" sizes="(max-width: 1440px) 100vw, 1360px" />
+    </div>
+  </section>
+
+  <section class="ivory chapter">
+    <div class="wrap">
+      <div class="title rise"><h2>Three rooms to sleep in</h2></div>
+      <div class="room rise">
+        <Photo name="bed1" zoom ratio="16 / 9" sizes="(max-width: 900px) 100vw, 62vw" />
+        <div><h3>Bedroom one</h3><p>Windows on two sides, a desk, a pair of armchairs, and a balcony of its own. The bathroom is attached.</p>
+          <Photo name="bed1view" zoom ratio="3 / 2" focus="70% 50%" sizes="(max-width: 900px) 100vw, 30vw" /></div>
+      </div>
+      <div class="room flip rise">
+        <Photo name="bed2" zoom ratio="16 / 9" focus="40% 50%" sizes="(max-width: 900px) 100vw, 62vw" />
+        <div><h3>Bedroom two</h3><p>A deodar at the window and snow peaks at the corner. Its own balcony and bathroom, and a kids’ bed up a short stair.</p>
+          <Photo name="bed2view" zoom ratio="3 / 2" focus="45% 50%" sizes="(max-width: 900px) 100vw, 30vw" /></div>
+      </div>
+      <div class="room rise">
+        <Photo name="attic" zoom ratio="16 / 9" focus="50% 62%" sizes="(max-width: 900px) 100vw, 62vw" />
+        <div><h3>The attic</h3><p>Tucked under the roof, looking down into the living room. It has a curtain, a carved rail and its own bathroom.</p>
+          <Photo name="attic2" zoom ratio="3 / 2" focus="62% 50%" sizes="(max-width: 900px) 100vw, 30vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide say-over forest">
+    <Photo name="valley" sizes="(max-width: 900px) 135vh, 100vw" />
+    <div class="wrap"><h2>Take your tea outside.</h2></div>
+  </section>
+
+  <section class="ivory chapter">
+    <div class="wrap trio rise">
+      <figure><Photo name="balcony" zoom ratio="1 / 1" focus="70% 50%" sizes="(max-width: 900px) 100vw, 31vw" /><figcaption>Two cane chairs, one valley</figcaption></figure>
+      <figure><Photo name="pots" zoom ratio="1 / 1" focus="80% 50%" sizes="(max-width: 900px) 100vw, 31vw" /><figcaption>Geraniums on the balcony</figcaption></figure>
+      <figure><Photo name="bath" zoom ratio="1 / 1" focus="20% 50%" sizes="(max-width: 900px) 100vw, 31vw" /><figcaption>One of the bathrooms</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ivory chapter ruled">
+    <div class="wrap plan">
+      <div class="rise"><h2>How it is laid out</h2><p>The stair brings you in by the kitchen. The living room lies between the two bedrooms, and the attic sits above.</p></div>
+      <div class="drawings rise">
+        <img src={url('photos/plan.webp')} width="1800" height="1217" loading="lazy" alt="Floor plan: entry stair, kitchen with dining table, powder room, bedroom one with bath and balcony, bedroom two with bath, living room, and a balcony on the valley side" />
+        <img src={url('photos/attic.webp')} width="900" height="1060" loading="lazy" alt="Upper level plan: the attic room with its bathroom, and the kids’ bed reached from bedroom two" />
+      </div>
+    </div>
+  </section>
+
+  <section class="forest chapter">
+    <div class="wrap two">
+      <div class="rise"><h2>What is here</h2><dl class="facts">{here.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      <div class="rise"><h2>Good to know</h2><dl class="facts">{know.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p class="reviews">Guests on Airbnb give the Penthouse 5.0 out of 5, from 71 reviews. <a class="link" href="https://www.airbnb.com/rooms/23897494" target="_blank" rel="noopener">Read them there</a></p></div>
+    </div>
+  </section>
+
+  <section class="ivory chapter others">
+    <div class="wrap">
+      <div class="title rise"><h2>The other homes</h2></div>
+      <ul class="rise">
+        {homes.filter((h) => !h.page).map((h) => (
+          <li><a href={whatsapp(h.name.replace(/^The /, ''))} target="_blank" rel="noopener"><Photo name={h.photo} ratio="4 / 3" sizes="(max-width: 900px) 70vw, 20vw" /><h3>{h.name}</h3><p>{h.kind}</p><span class="link">Ask on WhatsApp</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="bar" data-bar>
+    <p><em>The Penthouse</em><span>Up to 6 guests, three sleeping rooms</span></p>
+    <Ask home="Penthouse" light />
+  </div>
+</Page>
