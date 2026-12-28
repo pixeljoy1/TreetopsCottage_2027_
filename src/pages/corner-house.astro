@@ -16,17 +16,16 @@ const pic = (f: string) => url(`photos/${f}.webp`);
 const half = '(max-width: 900px) 100vw, 68vw';
 ---
 <Page title="Corner House, Treetops Cottage" home="Corner House" description={p.description}>
-  <!-- The cover of the brochure, as deep and as alive as a view. -->
+  <!-- The real photograph, from the balconies in the sky down to the garden path. -->
   <section class="arrive" data-progress="pin">
-    <div class="stage" data-deep data-map={art('cover-map')} data-wind="1" data-reach="0.034" data-focus="0.22" data-lamp="0.643,0.769,0.075">
-      <img class="tall-art" src={art('cover-1300')} srcset={`${art('cover-1300')} 1300w, ${art('cover-2600')} 2600w`} sizes="(max-width: 900px) 88svh, 100vw" width="2600" height="3413" fetchpriority="high" alt="The Corner House from its garden path: carved timber balconies, red and pink flowers, a tall deodar and snow peaks beyond" />
+    <div class="stage" data-deep data-map={art('house-map')} data-wind="0.8" data-reach="0.026" data-focus="0.3">
+      <img class="tall-art" src={art('house-1000')} srcset={`${art('house-1000')} 1000w, ${art('house-1600')} 1600w, ${art('house-2200')} 2200w`} sizes="(max-width: 900px) 67svh, 100vw" width="2200" height="3907" fetchpriority="high" alt="The Corner House from its garden path: carved timber balconies, red and pink roses and a tall deodar under a blue sky" />
       <canvas aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div class="wrap">
         <Title class="opener" name="Corner House" sub="2.5 BHK mountain home" />
         <Title section name="Stay" sub="A mountain home of your own" class="own" />
       </div>
-      <p class="stamp">Editorial visualisation</p>
     </div>
   </section>
 
@@ -35,10 +34,9 @@ const half = '(max-width: 900px) 100vw, 68vw';
       <div class="body rise">
         <Title section name="Stay" sub={p.line.join(' ')} class="again" />
         <p class="lead">{p.opening}</p>
-        <ul class="glance">{p.glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
         <p class="acts"><Ask home="Corner House" light /></p>
       </div>
-      <figure class="rise"><Photo name="c-house" zoom sizes="(max-width: 900px) 100vw, 38vw" /><figcaption>The same corner of the garden, in a photograph</figcaption></figure>
+      <ul class="glance rise">{p.glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
     </div>
   </section>
 
