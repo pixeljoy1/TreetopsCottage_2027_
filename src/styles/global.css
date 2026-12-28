@@ -94,9 +94,12 @@ h3 { font-size: 24px; line-height: 1.2; }
 .plus { position: relative; max-width: 24em; }
 .plus h2 em { transition: color 0.4s; }
 .plus:hover h2 em { color: var(--amber); }
-.pause { position: absolute; z-index: 3; right: 0; top: 50%; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 138px; height: 46px; padding: 0 18px 0 14px; border: 1px solid rgb(255 243 220 / 0.55); border-radius: 23px; background: rgb(8 22 30 / 0.55); color: var(--warm); font: 400 15px/1 var(--sans); white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: border-color 0.4s; }
+.pause { position: absolute; z-index: 3; right: 0; top: 50%; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgb(255 243 220 / 0.55); border-radius: 50%; background: rgb(8 22 30 / 0.5); color: var(--warm); cursor: pointer; touch-action: manipulation; transition: border-color 0.4s; }
 .pause[hidden] { display: none; }
 .pause:hover { border-color: var(--amber); }
+.pause.pressed { outline: none; }
+.pause span { position: absolute; right: calc(100% + 12px); top: 50%; translate: 0 -50%; padding: 8px 12px; border-radius: 16px; background: rgb(8 22 30 / 0.5); font: 400 15px/1 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.7s; }
+.pause span.on { opacity: 1; transition-duration: 0.15s; }
 .pause .icon { width: 22px; height: 22px; color: inherit; }
 .pause[data-on='true'] .icon + .icon, .pause[data-on='false'] .icon:first-child { display: none; }
 
@@ -507,7 +510,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .line h2 em, .line h2 small { display: inline; }
   .line h2 { font-size: 32px; }
   .line h2 small { font-size: 12px; margin: 0; }
-  .pause { top: calc(88px + 11px * 1.6 + min(23.4vw, 17vh) * 2); height: 44px; }
+  .pause { top: calc(88px + 11px * 1.6 + min(23.4vw, 17vh) * 2); }
 
   .letter, .letter.flip, .spread, .title, .comfort-grid, .naggar, .rating .wrap, .pairing, .kitchen-grid, .who, .two { grid-template-columns: minmax(0, 1fr); }
   .tall { min-height: 0; height: 112vw; }

@@ -52,7 +52,18 @@ if (film && pause) {
   // What the visitor wants, not what the network has managed so far: on a slow phone the film can take a while to begin.
   let wanted = !calm.matches && !saving;
   let near = true;
-  const show = () => { pause.dataset.on = String(wanted); $('span', pause)!.textContent = wanted ? 'Pause film' : 'Play film'; };
+  const show = () => { pause.dataset.on = String(wanted); pause.setAttribute('aria-label', wanted ? 'Pause film' : 'Play film'); };
+  // The words beside the button answer a press, once the film has really stopped or started, then fade.
+  const label = $('span', pause)!;
+  let asked = false;
+  let fade = 0;
+  const say = (words: string) => {
+    asked = false;
+    label.textContent = words;
+    label.classList.add('on');
+    clearTimeout(fade);
+    fade = window.setTimeout(() => label.classList.remove('on'), 1800);
+  };
   const run = () => {
     show();
     if (!wanted || !near) { film.pause(); return; }
@@ -61,10 +72,20 @@ if (film && pause) {
     film.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') { wanted = false; show(); } });
   };
   film.muted = true;
-  film.addEventListener('playing', () => film.classList.add('ready'));
+  film.addEventListener('playing', () => { film.classList.add('ready'); if (asked && wanted) say('Film playing'); });
   film.addEventListener('error', () => { pause.hidden = true; film.classList.remove('ready'); });
   pause.hidden = false;
-  pause.addEventListener('click', () => { wanted = !wanted; run(); });
+  pause.addEventListener('click', () => {
+    wanted = !wanted;
+    asked = true;
+    label.classList.remove('on');
+    run();
+    if (!wanted) say('Film paused');
+  });
+  // The focus ring is for the keyboard: a press with a mouse or finger leaves none behind.
+  pause.addEventListener('pointerdown', () => pause.classList.add('pressed'));
+  pause.addEventListener('blur', () => pause.classList.remove('pressed'));
+  pause.addEventListener('keydown', (e) => { if (['Enter', ' ', 'Tab'].includes(e.key)) pause.classList.remove('pressed'); });
   new IntersectionObserver(([e]) => { near = e.isIntersecting; run(); }).observe(film);
 }
 
