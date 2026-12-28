@@ -4,4 +4,4 @@ import Icon from './Icon.astro';
 interface Props { to?: string; class?: string }
 const { to = '', class: cls } = Astro.props;
 ---
-<div class:list={['sign', cls]} aria-hidden="true"><Icon name="caret-left" /><span><b class="touch">Swipe</b><b class="mouse">Drag</b>{to && ` ${to}`}</span><Icon name="caret-right" /></div>
+<div class:list={['sign', cls]} aria-hidden="true"><Icon name="caret-left" /><span><b class="touch">Swipe</b><b class="mouse">Drag</b>{to && <i> {to}</i>}</span><Icon name="caret-right" /></div>

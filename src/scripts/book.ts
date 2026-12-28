@@ -1,5 +1,5 @@
 /**
- * The brochure as a real magazine. Scrolling opens the cover and turns the first pages; a tap or a sideways drag turns
+ * A home's PDF as a real magazine. Scrolling opens the cover and turns the first pages; a tap or a sideways drag turns
  * them by hand. Each sheet is a bent surface, so paper curls, shades and casts a shadow as it goes over.
  * On a wide screen the book lies open, two pages at a time. On a phone one page fills the width, spine at the left.
  */
@@ -184,23 +184,27 @@ export async function startBook(root: HTMLElement, life?: Magazine) {
   // Scroll to page, with a rest on every spread so it can be looked at.
   // The magazine's cover opens at the first touch of the scroll.
   const REST = life ? 0.55 : 0.45, FIRST = life ? 0.12 : REST;
-  const span = () => sheets.length * (1 + REST) + FIRST;
+  // A short book turns its first pages while its band crosses the screen; the rest are turned by hand.
+  const turns = () => (life ? sheets.length : Math.min(3, sheets.length));
+  const span = () => turns() * (1 + REST) + FIRST;
   const middle = (k: number) => (k ? FIRST + k * (1 + REST) - REST / 2 : life ? 0 : FIRST / 2) / span();
   const wanted = () => {
     const r = root.getBoundingClientRect();
-    let v = clamp(-r.top / (r.height - innerHeight)) * span();
-    for (let i = 0; i < sheets.length; i++) {
+    let v = clamp(life ? -r.top / (r.height - innerHeight) : 1.6 - (r.top + r.height / 2) / (innerHeight / 2)) * span();
+    for (let i = 0; i < turns(); i++) {
       const rest = i ? REST : FIRST;
       if (v <= rest) return i;
       v -= rest;
       if (v < 1) return i + v;
       v -= 1;
     }
-    return sheets.length;
+    return turns();
   };
   const goTo = (k: number) => {
     peel = 0;
     if (calm) { want = have = k; ask(); return; }
+    // Once a short book has been turned by hand it stays at that page.
+    if (!life) { held = k; ask(); return; }
     const r = root.getBoundingClientRect();
     held = k; clearTimeout(letGo); letGo = window.setTimeout(() => { held = null; ask(); }, 1400);
     scrollTo({ top: scrollY + r.top + middle(k) * (r.height - innerHeight), behavior: 'smooth' });
@@ -299,7 +303,7 @@ export async function startBook(root: HTMLElement, life?: Magazine) {
       life.still(rest, { one, page, tall, x: midX + slide * page, y: midY });
       // Have the pages on either side ready before they are asked for.
       if (rest !== null) for (let i = 0; i < total; i++) { const d = spreadOf(i) - rest; if (d === 0) fetchInk(i, true); else if (Math.abs(d) <= 1) fetchInk(i, false); }
-    } else next.setAttribute('aria-label', settled >= n ? 'Download the brochure' : 'Turn the page');
+    } else next.setAttribute('aria-label', settled >= n ? 'Download the PDF' : 'Turn the page');
     root.classList.toggle('opened', have > 0.3);
     if (come < 1 || have !== want || lean.some((v, i) => Math.abs(v - leaning[i]) > 0.002)) ask();
   };
@@ -366,7 +370,7 @@ export async function startBook(root: HTMLElement, life?: Magazine) {
     if (!calm) addEventListener('scroll', settle, { passive: true });
   }
 
-  narrow.addEventListener('change', () => { shown = -1; bind(); if (calm) want = have = one || life ? 0 : 1; ask(); });
+  narrow.addEventListener('change', () => { shown = -1; held = null; bind(); if (calm) want = have = one || life ? 0 : 1; ask(); });
   addEventListener('scroll', () => { if (near) ask(); }, { passive: true });
   addEventListener('resize', ask);
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('book'); canvas.classList.remove('ready'); });
