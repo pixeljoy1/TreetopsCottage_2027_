@@ -392,7 +392,10 @@ figcaption, .credit { margin-top: 12px; font: italic 400 17px/1.4 var(--serif); 
 .naggar { display: grid; grid-template-columns: 1fr 1fr; background: #111; }
 .castle { position: relative; min-height: min(105vh, 1000px); }
 .castle img { position: absolute; inset: 0; height: 100%; }
-.castle .credit { position: absolute; inset-inline: var(--gap); bottom: 20px; color: #fff; }
+.castle::after { content: ''; position: absolute; inset: 68% 0 0; background: linear-gradient(transparent, rgb(10 10 9 / 0.62) 40%, rgb(10 10 9 / 0.9) 80%); }
+.past { position: absolute; z-index: 1; inset-inline: var(--gap); bottom: clamp(24px, 3vw, 48px); max-width: 33em; color: var(--warm); }
+.past h3 { margin: 0 0 10px; font: italic 400 clamp(24px, 2vw, 32px)/1.15 var(--serif); }
+.past p { margin: 0; }
 .naggar .body { padding: var(--room) var(--gap) var(--room) clamp(28px, 4.4vw, 84px); background: var(--ivory); }
 .naggar .lead { margin: 26px 0 36px; }
 .drives li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
@@ -679,7 +682,11 @@ html:not(.live) .through .after { bottom: 28px; }
   .stops .beside { display: block; }
   .stops .beside h3 { margin-top: 24px; }
   .seat .pane { height: 122vw; min-height: 0; }
-  .castle { min-height: 0; height: 118vw; }
+  /* On a phone the words sit below the walls, so the castle stays in full view */
+  .castle { min-height: 0; padding-top: 92vw; background: #0d0d0c; }
+  .castle img { height: 104vw; }
+  .castle::after { inset: 72vw 0 auto; height: 33vw; background: linear-gradient(transparent, #0d0d0c 88%); }
+  .past { position: relative; inset: auto; margin: 0 var(--gap); padding-bottom: 40px; }
   .todo ul { grid-template-columns: repeat(3, 1fr); }
   .todo li { font-size: 15px; line-height: 1.35; }
   .glance { grid-template-columns: 1fr 1fr; }
