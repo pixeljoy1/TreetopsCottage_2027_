@@ -24,6 +24,26 @@ const seen = new IntersectionObserver((list) => {
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.rise').forEach((el) => seen.observe(el));
 
+// Scenes that move with the page. Each one gets --p, from 0 to 1. Left still if the visitor prefers less motion.
+const scenes = [...document.querySelectorAll<HTMLElement>('[data-progress]')];
+if (scenes.length && !calm.matches) {
+  document.documentElement.classList.add('live');
+  let waiting = false;
+  const move = () => {
+    waiting = false;
+    for (const el of scenes) {
+      const { top, height } = el.getBoundingClientRect();
+      if (top > innerHeight * 1.2 || top + height < 0) continue;
+      const way = { leave: -top / (innerHeight * 0.75), pin: -top / (height - innerHeight), enter: (innerHeight * 0.75 - top) / (innerHeight * 0.75) }[el.dataset.progress!]!;
+      el.style.setProperty('--p', Math.min(1, Math.max(0, way)).toFixed(4));
+    }
+  };
+  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(move); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  move();
+}
+
 // Banner film: the photograph stays if the visitor prefers less motion, saves data, or the film fails.
 const film = $<HTMLVideoElement>('[data-film]');
 const pause = $<HTMLButtonElement>('[data-pause]');

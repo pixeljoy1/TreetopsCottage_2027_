@@ -6,61 +6,81 @@ import Brochure from '../components/Brochure.astro';
 import { url } from '../data/url';
 import { write } from '../data/contact';
 const parts = [
-  ['house-line', 'Glass and slate', 'A light-filled roof in local slate and glass.'],
-  ['hammer', 'Traditional woodwork', 'Hand-carved skirting, from local craft.'],
-  ['flame', 'Modern comfort', 'A contemporary room for all seasons.'],
-  ['scroll', 'Local textiles', 'Himalayan weaves and natural textures.'],
-  ['fork-knife', 'Good company', 'Thoughtful dining, and room to gather.'],
+  ['g-slate', 'Glass and slate', 'A light-filled roof in local slate and glass'],
+  ['g-wood', 'Traditional woodwork', 'Hand-carved skirting, from local craft'],
+  ['g-stove', 'Modern comfort', 'A contemporary room for all seasons'],
+  ['g-weave', 'Local textiles', 'Himalayan weaves and natural textures'],
+  ['g-dome', 'Good company', 'Thoughtful dining, and room to gather'],
 ];
 const note = 'Architectural visualisation';
 ---
 <Page title="The Glasshouse, Treetops Cottage" description="A dining pavilion in slate and glass at Treetops Cottage, Naggar, with the mountains on every side of the table.">
-  <section class="night glass-cover">
-    <div class="wrap">
+  <section class="poster" data-progress="leave">
+    <div class="poster-art">
+      <Photo name="g-cover" eager sizes="(max-width: 900px) 150vw, 100vw" />
       <h1><em>The</em> Glasshouse</h1>
-      <div class="glass-hero">
-        <figure><Photo name="g-roof" eager sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}</figcaption></figure>
-        <div><p class="lead">Heritage craft in a contemporary Himalayan setting: a dining pavilion for Treetops Cottage, made of slate, timber and light.</p>
-        <a class="button light" href={write('Hello Chandan, I would like to know more about the Glasshouse at Treetops Cottage. ')} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about the Glasshouse</a></div>
-      </div>
-      <ul class="four five rise">{parts.map(([i, a, b]) => <li><Icon name={i} /><h3>{a}</h3><p>{b}</p></li>)}</ul>
+      <img class="front" src={url('photos/g-front-1080.webp')} srcset={`${url('photos/g-front-1080.webp')} 1080w, ${url('photos/g-front-2110.webp')} 2110w`} sizes="(max-width: 900px) 150vw, 100vw" width="2110" height="900" alt="" />
     </div>
-  </section>
-
-  <section class="ivory panes">
-    <div class="wrap">
-      <figure class="rise"><Photo name="g-terrace" sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>{note}</figcaption></figure>
+    <p class="serif craft">Heritage craft in a contemporary Himalayan setting</p>
+    <div class="wrap poster-foot">
       <div class="rise">
-        <h2>A window <em>to the mountains</em></h2>
-        <p class="drop">The Glasshouse is the heart of Treetops: one bright room where every home comes to the table. Inside it, the outdoors is always part of the experience.</p>
-        <figure><Photo name="g-cup" ratio="8 / 7" focus="50% 70%" sizes="330px" /></figure>
+        <p class="lead">A thoughtfully crafted dining pavilion at Treetops Cottage, where local materials, traditional detailing and modern comfort come together.</p>
+        <a class="button light" href={write('Hello Chandan, I would like to know more about the Glasshouse at Treetops Cottage. ')} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about the Glasshouse</a>
       </div>
+      <p class="stamp">{note}</p>
     </div>
+    <ul class="wrap craftwork rise">{parts.map(([i, a, b]) => <li><Photo name={i} ratio="4 / 3" sizes="(max-width: 900px) 46vw, 20vw" /><h2>{a}</h2><p>{b}</p></li>)}</ul>
   </section>
 
-  <section class="night hours">
+  <section class="ivory hearth">
     <div class="wrap">
-      <h2 class="rise">A conversation <em>with the mountains</em></h2>
-      <div class="hour rise"><figure><Photo name="g-day" sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}</figcaption></figure><div><h3>By day</h3><p>Deodars overhead, the ridge behind them, and smoke rising from the village chimneys.</p></div></div>
-      <div class="hour late rise"><figure><Photo name="g-night" sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}</figcaption></figure><div><h3>After dark</h3><p>When the mountains fall silent, the lamps come on and dinner takes as long as it likes.</p></div></div>
-    </div>
-  </section>
-
-  <section class="ivory panes season">
-    <div class="wrap">
-      <div class="rise">
-        <h2>A space for <em>every season</em></h2>
-        <p class="lead">Snow on the slate in January, apple blossom at the glass in April. Dine, read, work, or watch the mountains change through the day.</p>
+      <div class="ruled rise">
+        <h2>The heart <em>of Treetops</em></h2>
+        <p class="lead">More than a dining space. Mornings arrive with dappled sun, afternoons invite unhurried conversation, and evenings bring a warm glow against the mountain night.</p>
       </div>
-      <figure class="rise"><Photo name="g-dusk" sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>{note}</figcaption></figure>
+      <div class="trio rise">
+        <Photo name="g-table" sizes="(max-width: 900px) 100vw, 33vw" />
+        <Photo name="g-above" sizes="(max-width: 900px) 50vw, 33vw" />
+        <Photo name="g-chair" sizes="(max-width: 900px) 50vw, 33vw" />
+      </div>
+      <p class="credit">{note}</p>
     </div>
   </section>
 
-  <section class="night-door">
-    <div class="wrap">
-      <figure class="rise"><Photo name="g-stars" sizes="(max-width: 900px) 100vw, 1000px" /><figcaption>{note}</figcaption></figure>
-      <div class="rise"><h2>A call to <em>the heavens</em></h2><p class="lead">Indoor comfort, with an open view of the night sky. A good base for slow astrophotography.</p><a class="link" href={url('night-sky.html')}>See the night sky gallery</a></div>
+  <section class="turning" data-progress="pin" aria-label="The Glasshouse by day and after dark">
+    <div class="stage">
+      <div class="scene by-day">
+        <Photo name="g-day" ratio="auto" shown={1.1} focus="52% 41%" sizes="max(100vw, 76vh)" />
+        <div class="wrap"><h2>A conversation <em>with the mountains</em></h2><p class="lead">Deodars overhead, the ridge behind them, and smoke drifting from the village chimneys.</p></div>
+      </div>
+      <div class="scene by-night">
+        <Photo name="g-night" ratio="auto" shown={1.1} focus="60% 55%" sizes="max(100vw, 76vh)" />
+        <div class="wrap"><h2>When the mountains <em>fall silent</em></h2><p class="lead">The lamps come on, conversations linger, and dinner takes as long as it likes.</p></div>
+      </div>
+      <p class="dial" aria-hidden="true"><span>Day</span><i></i><span>Night</span></p>
+      <p class="stamp">{note}</p>
     </div>
+  </section>
+
+  <section class="ivory season">
+    <div class="full">
+      <Photo name="g-terrace" ratio="auto" shown={1.7} focus="60% 60%" sizes="max(100vw, 150vh)" />
+      <div class="wrap rise"><h2>A space for <em>every season</em></h2></div>
+      <p class="stamp">{note}</p>
+    </div>
+    <div class="wrap season-foot">
+      <p class="lead rise">The outdoors comes in. Dine, read, work, or simply watch the mountains change through the day.</p>
+      <Photo name="g-cup" ratio="4 / 5" class="rise" sizes="(max-width: 900px) 50vw, 26vw" />
+      <Photo name="g-garden" ratio="4 / 5" class="rise" sizes="(max-width: 900px) 50vw, 26vw" />
+    </div>
+  </section>
+
+  <section class="call">
+    <div class="full">
+      <Photo name="g-stars" ratio="auto" shown={1.9} focus="50% 50%" sizes="max(100vw, 150vh)" />
+      <p class="stamp">{note}</p>
+    </div>
+    <div class="wrap rise"><h2>A call to <em>the heavens</em></h2><div><p class="lead">Indoor comfort, with an open view of the night sky. A good base for slow astrophotography.</p><a class="link" href={url('night-sky.html')}>See the night sky gallery</a></div></div>
   </section>
 
   <Brochure slug="glasshouse" name="The Glasshouse" pages={8} />

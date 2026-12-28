@@ -124,26 +124,16 @@ const todo = [
     </div>
   </section>
 
-  <section class="night glass" id="glasshouse">
+  <section class="gable" id="glasshouse" data-progress="enter">
+    <Photo name="g-gable" ratio="auto" shown={1.78} focus="66% 60%" sizes="max(100vw, 178vh)" />
     <div class="wrap">
-      <div class="glass-grid">
-        <div class="words rise">
-          <h2><em>The</em> Glass&shy;house</h2>
-          <p class="lead">A window to the mountains. A dining pavilion in slate and glass, where the outdoors is always part of the meal.</p>
-          <a class="button light" href={url('glasshouse.html')}>Step inside<Icon name="arrow-right" /></a>
-        </div>
-        <figure class="rise">
-          <Photo name="glasshouse" sizes="(max-width: 900px) 100vw, 900px" />
-          <figcaption>Architectural visualisation</figcaption>
-        </figure>
+      <h2><em>The</em> Glasshouse</h2>
+      <div class="rise">
+        <p class="lead">A window to the mountains. A dining pavilion in slate and glass, where the outdoors is always part of the meal.</p>
+        <a class="button light" href={url('glasshouse.html')}>Step inside<Icon name="arrow-right" /></a>
       </div>
-      <ul class="four rise">
-        <li><Icon name="house-line" /><h3>Glass and slate</h3><p>A roof of local slate, opened up with glass</p></li>
-        <li><Icon name="hammer" /><h3>Traditional woodwork</h3><p>Hand-carved, from local craft</p></li>
-        <li><Icon name="flame" /><h3>A modern hearth</h3><p>For all four seasons</p></li>
-        <li><Icon name="scroll" /><h3>Local textiles</h3><p>Himalayan weaves and natural textures</p></li>
-      </ul>
     </div>
+    <p class="stamp">Architectural visualisation</p>
   </section>
 
   <section class="sky" id="sky">
