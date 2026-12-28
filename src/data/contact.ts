@@ -1,7 +1,7 @@
 const phone = '919816053370';
 
+/** The phone number is shown in one place only, the contact section at the foot of each page. */
 export const contact = {
-  name: 'Chandan Sharma',
   phone: '+91 98160 53370',
   tel: `tel:+${phone}`,
   email: 'info@treetopscottage.com',
@@ -12,9 +12,9 @@ export const contact = {
 /** A WhatsApp link that opens with the first words already written. */
 export const write = (words: string) => `https://wa.me/${phone}?text=${encodeURIComponent(words)}`;
 export const whatsapp = (home?: string) =>
-  write(home ? `Hello Chandan, I would like to stay in the ${home} at Treetops Cottage. ` : 'Hello Chandan, I would like to stay at Treetops Cottage. ');
+  write(home ? `Hello Treetops Cottage, I would like to stay in the ${home}. ` : 'Hello Treetops Cottage, I would like to come and stay. ');
 
-export const underStars = write('Hello Chandan, I would like to stay at Treetops Cottage and see the night sky. ');
+export const underStars = write('Hello Treetops Cottage, I would like to come and stay, and see the night sky. ');
 
 /** Our sister concern. When its new site moves to upnorth.co.in, change this one line. */
 export const upnorth = 'https://newsite.upnorth.co.in/';

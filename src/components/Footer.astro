@@ -12,7 +12,7 @@ const { home } = Astro.props;
   <div class="wrap">
     <div class="panel rise">
       <h2>{home ? <>Reserve the <em>{home}</em></> : <>Begin your <em>Treetops story</em></>}</h2>
-      <p class="lead">Tell Chandan your dates and how many of you there are. You will hear which home fits, and what it costs.</p>
+      <p class="lead">Tell us your dates and how many of you there are. You will hear which home fits, and what it costs.</p>
       <Ask home={home} light />
       <ul class="reach">
         <li><Icon name="phone" /><a href={contact.tel}>{contact.phone}</a></li>

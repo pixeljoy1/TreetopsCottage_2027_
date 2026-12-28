@@ -133,7 +133,7 @@ export const homes: Home[] = [
       vista: { photo: 'sunset', line: ['Then the light', 'goes gold'], text: 'Evening over the Kullu valley, from Naggar.', focus: '60% 60%' },
       who: { photo: 'garden', focus: '20% 50%', list: [['For couples', 'A room with its own outdoors, and the valley close by.'], ['For readers and lookers', 'Bring the book you have been meaning to finish. You may not.']] },
       includes: ['Double bedroom with attached bathroom', 'Private verandah', 'Daily housekeeping', 'Wi-Fi', 'Garden and firepit', 'Free parking'],
-      know: [['fork-knife', 'Meals come from the Treetops Kitchen when you order'], ['chat-circle', 'Ask Chandan which facilities come with this room']],
+      know: [['fork-knife', 'Meals come from the Treetops Kitchen when you order'], ['chat-circle', 'Ask us which facilities come with this room']],
     } },
 
   { no: '06', name: 'The Bangloo', slug: 'bangloo', kind: '1 BHK home', photo: 'b-living', focus: '45% 50%', pages: 5,
