@@ -649,18 +649,6 @@
   ],
   "alt": "Bougainvillea climbing past the balconies"
  },
- "sky-fire": {
-  "w": 4800,
-  "h": 3200,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "The California Nebula, a long cloud of glowing hydrogen, ember to gold with a teal edge"
- },
  "sky-california": {
   "w": 4800,
   "h": 8000,
@@ -723,18 +711,6 @@
   ],
   "alt": "The Orion Nebula, M42, a red and blue cloud on a dark sky"
  },
- "sky-horsehead": {
-  "w": 3000,
-  "h": 1981,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "The Horsehead and Flame nebulae in Orion, with the Treetops Cottage mark"
- },
  "sky-butterfly": {
   "w": 2042,
   "h": 3631,
@@ -744,29 +720,6 @@
    1600
   ],
   "alt": "The Butterfly Nebula in Cygnus: two red clouds parted by a lane of dark dust"
- },
- "sky-m33": {
-  "w": 7228,
-  "h": 4066,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "The Triangulum Galaxy, M33, its blue-green spiral arms seen face on"
- },
- "sky-moon": {
-  "w": 2000,
-  "h": 1644,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2000
-  ],
-  "alt": "A full moon above a ridge of deodars, in black and white"
  },
  "g-cover": {
   "w": 2400,
@@ -934,7 +887,7 @@
   "alt": "The Pleiades: bright blue stars wrapped in blue dust"
  },
  "t-m31": {
-  "w": 1976,
+  "w": 2468,
   "h": 1975,
   "sizes": [
    640,
@@ -954,53 +907,13 @@
   "alt": "Two red clouds in Cygnus parted by a lane of dark dust"
  },
  "t-m42": {
-  "w": 704,
+  "w": 876,
   "h": 705,
   "sizes": [
    640,
-   704
+   876
   ],
   "alt": "The Orion Nebula, red and blue, close in"
- },
- "t-moon": {
-  "w": 1500,
-  "h": 1499,
-  "sizes": [
-   640,
-   1080,
-   1500
-  ],
-  "alt": "A full moon above a ridge of deodars, in black and white"
- },
- "t-horsehead": {
-  "w": 1584,
-  "h": 1585,
-  "sizes": [
-   640,
-   1080,
-   1584
-  ],
-  "alt": "The Horsehead and Flame nebulae in Orion"
- },
- "t-m33": {
-  "w": 2522,
-  "h": 2521,
-  "sizes": [
-   640,
-   1080,
-   1600
-  ],
-  "alt": "The Triangulum Galaxy, its blue-green arms seen face on"
- },
- "t-milky": {
-  "w": 1280,
-  "h": 1594,
-  "sizes": [
-   640,
-   1080,
-   1280
-  ],
-  "alt": "The Milky Way standing over the lit gables of Treetops Cottage"
  },
  "t-bw": {
   "w": 1280,
@@ -1011,5 +924,64 @@
    1280
   ],
   "alt": "The Milky Way over Treetops Cottage in black and white"
+ },
+ "sky-garden": {
+  "w": 1280,
+  "h": 1920,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way from the garden at Treetops Cottage, trees standing round the edge of the sky"
+ },
+ "t-garden": {
+  "w": 1280,
+  "h": 1594,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way from the garden at Treetops Cottage, trees round the edge of the sky"
+ },
+ "sky-m31-soft": {
+  "w": 1401,
+  "h": 1123,
+  "sizes": [
+   640,
+   1080,
+   1401
+  ],
+  "alt": "The Andromeda Galaxy, M31, in soft natural colour, its two small companions beside it"
+ },
+ "t-m31-soft": {
+  "w": 897,
+  "h": 896,
+  "sizes": [
+   640,
+   897
+  ],
+  "alt": "The Andromeda Galaxy in soft natural colour"
+ },
+ "sky-m31-blue": {
+  "w": 2160,
+  "h": 3840,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Andromeda Galaxy, M31, in blue and violet, standing upright in the frame"
+ },
+ "t-m31-blue": {
+  "w": 2160,
+  "h": 2160,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Andromeda Galaxy in blue and violet, close in"
  }
 }

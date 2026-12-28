@@ -1,51 +1,55 @@
 ---
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
-import { sky, earlier } from '../data/sky';
+import { sky, lead } from '../data/sky';
+import Icon from '../components/Icon.astro';
+import { underStars } from '../data/contact';
 import { url } from '../data/url';
-const walls = [{ shots: sky, lead: 2 }, { shots: earlier, lead: 0 }];
 const credit = 'Photograph by Joydeep Mitra';
 ---
-<Page title="The night sky, Treetops Cottage" description="Astrophotography by Joydeep Mitra: the Milky Way over Treetops Cottage in Naggar, and what lies further out.">
+<Page title="The night sky over Treetops Cottage, Naggar" description="Stay in Naggar and see the Milky Way over Treetops Cottage, from the garden, your own balcony or verandah, or the Glasshouse. Photographs by Joydeep Mitra.">
   <div class="heavens">
     <section class="heavens-cover">
-      <Photo name="sky-fire" eager ratio="auto" focus="50% 40%" sizes="max(100vw, 150vh)" />
+      <Photo name="milky" opens="sky-milky" zoom eager ratio="auto" focus="50% 100%" caption={`The Milky Way over Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 100vw, 56vw" />
       <div class="wrap">
-        <h1>A call to <em>the heavens</em></h1>
-        <p class="by">Astrophotography <i>·</i> Joydeep Mitra</p>
+        <h1>The heavens <em>over Treetops</em></h1>
+        <p class="lead">On a clear night in Naggar the Milky Way can stand right over the house. Stay with us, and it is a few steps from your door.</p>
+        <a class="button light" href={underStars} target="_blank" rel="noopener"><Icon name="whatsapp-logo" />Ask about a stay</a>
+        <p class="by">Photographed at Treetops <i>·</i> Joydeep Mitra</p>
       </div>
     </section>
 
     <section class="wrap over">
-      <figure class="rise"><Photo name="t-milky" opens="sky-milky" zoom ratio="4 / 5" caption={`The Milky Way over Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
+      <figure class="rise"><Photo name="t-garden" opens="sky-garden" zoom ratio="4 / 5" caption={`The Milky Way from the garden at Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
       <div class="rise">
-        <h2>Over <em>the house</em></h2>
-        <p class="lead">The Milky Way, standing above the gables at Treetops. On a clear night, with the lights turned down, you can see it from the garden.</p>
+        <h2>Three places <em>to look up</em></h2>
+        <ul class="places">
+          <li><Icon name="campfire" /><b>The garden</b><span>Sit by the firepit, let it burn low, and give your eyes a few minutes.</span></li>
+          <li><Icon name="moon-stars" /><b>Your own balcony</b><span>Every home has a balcony or a verandah of its own.</span></li>
+          <li><Icon name="binoculars" /><b>The Glasshouse</b><span>A warm seat indoors, with an open view of the night sky.</span></li>
+        </ul>
       </div>
       <figure class="rise"><Photo name="t-bw" opens="sky-bw" zoom ratio="4 / 5" caption={`The Milky Way over Treetops Cottage, in black and white. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
     </section>
 
     <section class="wrap wall">
-      {walls.map(({ shots, lead }, w) => (
-        <>
-          <h2 class="rise">{w === 0 ? <>Further <em>out</em></> : <em>Earlier</em>}</h2>
-          <div class="shots">
-            {shots.map((s, i) => (
-              <figure class:list={['rise', { lead: i < lead }]}>
-                <Photo name={s.thumb} opens={s.photo} zoom ratio={i < lead ? '5 / 4' : '1'} caption={`${s.id}, ${s.name}. ${s.note ? `${s.note}. ` : ''}${credit}`} sizes={i < lead ? '(max-width: 900px) 100vw, 600px' : '(max-width: 900px) 50vw, 400px'} />
-                <figcaption><b>{s.id}</b><span>{s.name}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        </>
-      ))}
+      <h2 class="rise">Further <em>out</em></h2>
+      <p class="lead rise">Past the Milky Way there is more. These are the latest deep-sky photographs by Joydeep Mitra. A camera gathers light for far longer than an eye can, so it finds colours you would not see from the garden.</p>
+      <div class="shots">
+        {sky.map((s, i) => (
+          <figure class:list={['rise', { lead: i < lead }]}>
+            <Photo name={s.thumb} opens={s.photo} zoom ratio={i < lead ? '5 / 4' : '1'} caption={`${s.id}, ${s.name}. ${s.note ? `${s.note}. ` : ''}${credit}`} sizes={i < lead ? '(max-width: 900px) 100vw, 600px' : '(max-width: 900px) 50vw, 400px'} />
+            <figcaption><b>{s.id}</b><span>{s.name}</span></figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
 
     <section class="wrap window">
       <figure class="rise"><Photo name="g-stars" sizes="(max-width: 900px) 100vw, 900px" /><figcaption>Architectural visualisation</figcaption></figure>
       <div class="rise">
         <h2>A warm seat <em>under it</em></h2>
-        <p class="lead">The Glasshouse has a roof you can see the stars through, and a table for the telescope.</p>
+        <p class="lead">The Glasshouse gives you the comfort of indoors and an open view of the sky. In Naggar’s clear December nights it makes a good base for slow astrophotography.</p>
         <a class="link" href={url('glasshouse.html')}>See the Glasshouse</a>
       </div>
     </section>

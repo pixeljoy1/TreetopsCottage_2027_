@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Download from '../components/Download.astro';
 import Photo from '../components/Photo.astro';
 import Ask from '../components/Ask.astro';
 import Icon from '../components/Icon.astro';
@@ -24,7 +25,7 @@ const know = [
   <section class="chapter-cover first">
     <Photo name="window" tall="teal" eager ratio="auto" focus="50% 60%" sizes="max(100vw, 220vh)" />
     <div class="wrap">
-      <div class="opener"><h1><em>The</em> Penthouse</h1><span class="serif">3 BHK mountain home</span></div>
+      <div class="opener"><h1><em>The</em> Penthouse</h1><span class="serif">3 BHK mountain home</span><Download slug="penthouse" /></div>
       <p class="where">Naggar <i>·</i> Himachal Pradesh</p>
     </div>
   </section>
@@ -35,7 +36,7 @@ const know = [
         <h2>The stay, <em>at a glance</em></h2>
         <p class="drop">Climb the stair, open your own door, and the valley is already in the room. The Penthouse is the top of the house: a wide living room under a folded timber roof, a sunny kitchen, two bedrooms with balconies, and an attic above.</p>
         <ul class="glance">{glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
-        <p class="acts"><Ask home="Penthouse" /><a class="link" href="#brochure">Get the brochure</a></p>
+        <p class="acts"><Ask home="Penthouse" /></p>
       </div>
     </div>
     <div class="tall"><Photo name="entrance" ratio="auto" shown={0.72} focus="50% 60%" sizes="(max-width: 900px) 100vw, 40vw" /></div>

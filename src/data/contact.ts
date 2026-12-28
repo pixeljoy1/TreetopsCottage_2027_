@@ -14,6 +14,8 @@ export const write = (words: string) => `https://wa.me/${phone}?text=${encodeURI
 export const whatsapp = (home?: string) =>
   write(home ? `Hello Chandan, I would like to stay in the ${home} at Treetops Cottage. ` : 'Hello Chandan, I would like to stay at Treetops Cottage. ');
 
+export const underStars = write('Hello Chandan, I would like to stay at Treetops Cottage and see the night sky. ');
+
 /** Our sister concern. When its new site moves to upnorth.co.in, change this one line. */
 export const upnorth = 'https://newsite.upnorth.co.in/';
 

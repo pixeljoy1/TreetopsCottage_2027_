@@ -130,6 +130,13 @@ h3 { font-size: 24px; line-height: 1.2; }
 .chapter-cover > .wrap { position: relative; z-index: 1; min-height: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 34vh; padding-block: clamp(40px, 5vw, 80px) 0; }
 .chapter-cover.first { height: 100svh; min-height: 620px; }
 .chapter-cover.first > .wrap { height: 100%; gap: 0; padding-block: 104px 32px; }
+.get { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 14px; border: 1px solid var(--amber); background: rgb(12 34 48 / 0.62); color: var(--warm); font: 400 16px/1 var(--sans); text-decoration: none; text-shadow: none; letter-spacing: 0; white-space: nowrap; transition: background 0.4s; }
+.get:hover { background: rgb(12 34 48 / 0.92); }
+.get .icon { width: 22px; height: 22px; color: var(--amber); }
+.get i { font-style: normal; }
+.get small { font-size: 13px; opacity: 0.78; }
+.cover .get { align-self: flex-start; margin-top: 22px; }
+.opener .get { display: flex; width: max-content; margin-top: 26px; }
 .opener { text-shadow: 0 0 34px rgb(12 34 48 / 0.75), 0 0 5px rgb(12 34 48 / 0.35); }
 .opener h2, .opener h1 { margin-top: 10px; font-size: clamp(66px, 12.4vw, 210px); line-height: 0.86; letter-spacing: -0.03em; }
 .opener em { display: block; font-size: 0.42em; line-height: 0.9; }
@@ -302,26 +309,32 @@ figcaption, .credit { font-variation-settings: 'opsz' 36; margin-top: 12px; font
 
 /* The night sky gallery: black, thin frames, small lettering */
 .heavens { background: #04080b; color: var(--warm); }
-.heavens-cover { position: relative; height: 100svh; min-height: 560px; }
-.heavens-cover > img { position: absolute; inset: 0; height: 100%; }
-.heavens-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(4 8 11 / 0.72), transparent 26%), linear-gradient(transparent 48%, #04080b); }
-.heavens-cover .wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: clamp(36px, 7vh, 80px); text-align: center; text-shadow: 0 0 40px rgb(4 8 11 / 0.8); }
-.heavens-cover h1 { font-size: clamp(54px, 9.4vw, 172px); line-height: 0.9; letter-spacing: -0.02em; }
+.heavens-cover { position: relative; min-height: max(100svh, 620px); display: grid; }
+.heavens .heavens-cover .photo { position: absolute; inset: 0 0 0 auto; width: 56vw; border: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 38%); mask: linear-gradient(90deg, transparent, #000 38%); }
+.heavens-cover .photo img { height: 100%; }
+.heavens-cover::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(4 8 11 / 0.7), transparent 20%), linear-gradient(transparent 84%, #04080b); }
+.heavens-cover .wrap { position: relative; z-index: 1; align-self: center; padding-block: 110px 48px; pointer-events: none; }
+.heavens-cover .wrap a { pointer-events: auto; }
+.heavens-cover h1 { font-size: clamp(54px, 7.8vw, 150px); line-height: 0.92; letter-spacing: -0.02em; text-shadow: 0 0 40px rgb(4 8 11 / 0.8); }
 .heavens-cover h1 em { display: block; }
-.by { margin-top: 30px; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; }
-.by::before { content: ''; display: block; width: 64px; height: 1px; margin: 0 auto 24px; background: var(--amber); }
+.heavens-cover .lead { max-width: 25em; margin: 28px 0 32px; text-shadow: 0 0 24px #04080b; }
+.by { margin-top: 40px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; }
 .by i { color: var(--amber); }
 .heavens .zoom { border: 1px solid rgb(255 243 220 / 0.34); transition: border-color 0.6s; }
 .heavens .zoom:hover { border-color: var(--amber); }
 .over { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr) minmax(0, 380px); gap: clamp(24px, 5vw, 96px); align-items: center; padding-block: var(--room); text-align: center; }
 .over h2 { font-size: clamp(44px, 5vw, 92px); }
-.over .lead { margin: 24px auto 0; }
+.places { margin-top: 34px; }
+.places li { display: grid; justify-items: center; gap: 4px; padding: 20px 0; border-top: 1px solid rgb(255 243 220 / 0.2); }
+.places .icon { width: 30px; height: 30px; color: var(--amber); }
+.places b { font: italic 400 24px/1.2 var(--serif); }
+.places span { max-width: 24em; font-size: 16px; text-wrap: balance; }
+.wall > .lead { max-width: 34em; margin: calc(clamp(40px, 5vw, 80px) * -0.6) auto clamp(40px, 5vw, 80px); text-align: center; }
 .over figure:last-child { translate: 0 72px; }
 .wall { padding-block: calc(var(--room) * 0.8) var(--room); }
 .wall h2 { text-align: center; margin-bottom: clamp(40px, 5vw, 80px); }
 .wall h2 em { display: inline; }
-.shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); max-width: 1240px; margin-inline: auto; }
-.shots + h2 { margin-top: var(--room); }
+.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); max-width: 1240px; margin-inline: auto; }
 .shots figure { grid-column: span 2; }
 .shots .lead { grid-column: span 3; }
 .shots .zoom { overflow: hidden; }
@@ -497,6 +510,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .menu-open .top { background: none; }
   .menu-open .logo { position: relative; z-index: 2; }
 
+  .cover { min-height: 650px; }
   .cover .wrap { padding: 88px 0 24px; }
   .cover::after { background: linear-gradient(rgb(12 34 48 / 0.58), rgb(12 34 48 / 0.24) 32%, transparent 46%), linear-gradient(transparent 44%, rgb(8 22 30 / 0.86) 72%); }
   .strip { font-size: 11px; letter-spacing: 0.1em; gap: 12px; }
@@ -510,6 +524,13 @@ html:has(.viewer[open]) { overflow: hidden; }
   .line h2 { font-size: 32px; }
   .line h2 small { font-size: 12px; margin: 0; }
   .pause { top: calc(88px + 11px * 1.6 + min(23.4vw, 17vh) * 2); }
+  .cover .get { position: absolute; z-index: 3; left: 0; top: calc(88px + 11px * 1.6 + min(23.4vw, 17vh) * 2); margin: 0; padding: 0 12px 0 10px; gap: 8px; font-size: 14px; }
+  .cover .get i { display: none; }
+  .pause span { right: calc(100% + 8px); padding: 8px 10px; font-size: 13px; }
+  .heavens .heavens-cover .photo { width: 100%; -webkit-mask: none; mask: none; }
+  .heavens-cover::after { background: linear-gradient(rgb(4 8 11 / 0.8), rgb(4 8 11 / 0.35) 44%, transparent 62%), linear-gradient(transparent 80%, #04080b); }
+  .heavens-cover .wrap { align-self: start; padding-block: 104px 24px; }
+  .heavens-cover .by { font-size: 11px; letter-spacing: 0.14em; margin-top: 28px; }
 
   .letter, .letter.flip, .spread, .title, .comfort-grid, .naggar, .rating .wrap, .pairing, .kitchen-grid, .who, .two { grid-template-columns: minmax(0, 1fr); }
   .tall { min-height: 0; height: 112vw; }
