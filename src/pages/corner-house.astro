@@ -1,0 +1,104 @@
+---
+import Page from '../layouts/Page.astro';
+import Download from '../components/Download.astro';
+import Photo from '../components/Photo.astro';
+import Ask from '../components/Ask.astro';
+import Icon from '../components/Icon.astro';
+import Brochure from '../components/Brochure.astro';
+import Others from '../components/Others.astro';
+import CornerPlan from '../components/CornerPlan.astro';
+import { homes } from '../data/homes';
+import { url } from '../data/url';
+const h = homes.find((x) => x.slug === 'corner-house')!;
+const p = h.page!;
+const art = (f: string) => url(`corner/${f}.webp`);
+const pic = (f: string) => url(`photos/${f}.webp`);
+const half = '(max-width: 900px) 100vw, 68vw';
+---
+<Page title="Corner House, Treetops Cottage" home="Corner House" description={p.description}>
+  <!-- The cover of the brochure, as deep and as alive as a view. -->
+  <section class="arrive" data-progress="pin">
+    <div class="stage" data-deep data-map={art('cover-map')} data-wind="1" data-reach="0.034" data-focus="0.22" data-lamp="0.643,0.769,0.075">
+      <img class="tall-art" src={art('cover-1300')} srcset={`${art('cover-1300')} 1300w, ${art('cover-2600')} 2600w`} sizes="(max-width: 900px) 88svh, 100vw" width="2600" height="3413" fetchpriority="high" alt="The Corner House from its garden path: carved timber balconies, red and pink flowers, a tall deodar and snow peaks beyond" />
+      <canvas aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <div class="wrap">
+        <div class="opener"><h1><em>The</em> Corner House</h1><span class="serif">2.5 BHK mountain home</span><Download slug="corner-house" /></div>
+        <h2 class="own">A mountain home <em>of your own</em></h2>
+      </div>
+      <p class="stamp">Editorial visualisation</p>
+    </div>
+  </section>
+
+  <section class="night settle">
+    <div class="wrap">
+      <div class="body rise">
+        <h2 class="again">{p.line[0]} <em>{p.line[1]}</em></h2>
+        <p class="lead">{p.opening}</p>
+        <ul class="glance">{p.glance.map(([i, a, b]) => <li><Icon name={i} /><b>{a}</b><span>{b}</span></li>)}</ul>
+        <p class="acts"><Ask home="Corner House" light /></p>
+      </div>
+      <figure class="rise"><Photo name="c-house" zoom sizes="(max-width: 900px) 100vw, 38vw" /><figcaption>The same corner of the garden, in a photograph</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- The real front door opens onto the real living room. -->
+  <section class="through" data-door id="verandah">
+    <div class="stage">
+      <div class="inside" data-deep data-map={art('living-map')} data-reach="0.022" data-focus="0.3">
+        <img src={pic('c-living-1600')} srcset={`${pic('c-living-1080')} 1080w, ${pic('c-living-1600')} 1600w, ${pic('c-living-2300')} 2300w`} sizes="max(100vw, 160svh)" width="2300" height="1443" loading="lazy" alt="The Corner House living room: a timber stair, a slate wall and the kitchen beyond" />
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="world">
+        <img class="leaf" src={art('leaf')} width="300" height="560" loading="lazy" alt="" />
+        <img class="wall-out" src={art('door')} width="1790" height="1044" loading="lazy" alt="" />
+      </div>
+      <Photo name="c-door" class="still" ratio="auto" sizes="100vw" />
+      <div class="wrap">
+        <h2 class="before">A front door <em>that is only yours</em></h2>
+        <h2 class="after">Living, dining, <em>gathering</em></h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="ivory tour" data-tour>
+    <div class="wrap">
+      <aside><div class="plan-card"><CornerPlan /><p class="serif" data-name aria-live="off">The living room</p></div></aside>
+      <div class="stops">
+        <article id="living" data-room="living"><Photo name="c-lounge" zoom ratio="3 / 2" focus="68% 50%" sizes={half} /><h3>The living room</h3><p>Three sofas drawn up to the glass, with trees on the other side of it. Slate underfoot, timber overhead.</p></article>
+        <article id="table" data-room="table"><Photo name="c-dining" zoom ratio="3 / 2" sizes={half} /><Photo name="c-kitchen" class="second" zoom ratio="3 / 2" sizes="(max-width: 900px) 72vw, 40vw" /><h3>Kitchen and dining</h3><p>One table for everybody, a few steps from the stove. The kitchen is fully equipped, and it is yours.</p></article>
+        <article id="bedrooms" data-room="bedrooms"><Photo name="c-bed" zoom ratio="3 / 2" focus="75% 50%" sizes={half} /><Photo name="c-bed2" class="second" zoom ratio="3 / 2" sizes="(max-width: 900px) 72vw, 40vw" /><h3>Two bedrooms</h3><p>Up the timber stair, with lamps along the timber and a bathroom to each.</p></article>
+        <article class="beside" id="kids" data-room="kids"><Photo name="c-nook" zoom ratio="3 / 2" sizes="(max-width: 900px) 100vw, 42vw" /><h3>The kids’ room</h3><p>A bed set right by the window, against a wall of stacked stone.</p></article>
+        <article class="beside" id="balcony" data-room="balcony"><Photo name="c-balcony" zoom ratio="3 / 2" focus="60% 50%" sizes="(max-width: 900px) 100vw, 42vw" /><h3>The balcony</h3><p>A carved rail, a cane chair, and the mountains across the valley. This is how they look in winter.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="who seat">
+    <div class="pane" data-deep data-map={art('seat-map')} data-reach="0.045" data-focus="0.45">
+      <img src={pic('c-seat-1600')} srcset={`${pic('c-seat-1080')} 1080w, ${pic('c-seat-1600')} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" width="2137" height="2402" loading="lazy" alt="An armchair and a low table at the Corner House window, the old deodar just outside" />
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="body rise">
+      <h2>Who <em>it’s for</em></h2>
+      {p.who.list.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}
+    </div>
+  </section>
+
+  <section class="vista">
+    <Photo name="h-snow" ratio="auto" focus="50% 40%" sizes="max(100vw, 200vh)" />
+    <div class="wrap rise"><h2>Wake to <em>mountain light</em></h2></div>
+  </section>
+
+  <section class="ivory includes">
+    <div class="wrap two">
+      <div class="rise"><h2>What the stay <em>includes</em></h2><ol class="numbered">{p.includes.map((t) => <li><Icon name="check" />{t}</li>)}</ol></div>
+      <div class="rise"><h2>Good <em>to know</em></h2><ul class="know">{p.know.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <Brochure slug={h.slug} name="The Corner House" pages={h.pages} night />
+  <Others but={h.slug} />
+  <div class="bar" data-bar><p><em>{h.name}</em><span>{h.best}</span></p><Ask home="Corner House" light /></div>
+  <script>import '../scripts/corner.ts';</script>
+</Page>

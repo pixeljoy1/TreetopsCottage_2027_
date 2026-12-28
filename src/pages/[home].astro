@@ -9,7 +9,7 @@ import Others from '../components/Others.astro';
 import { homes, short, type Home } from '../data/homes';
 import { url } from '../data/url';
 
-export const getStaticPaths = () => homes.filter((h) => h.page).map((h) => ({ params: { home: h.slug }, props: { h } }));
+export const getStaticPaths = () => homes.filter((h) => h.page && h.slug !== 'corner-house').map((h) => ({ params: { home: h.slug }, props: { h } }));
 const { h } = Astro.props as { h: Home };
 const p = h.page!;
 const name = short(h);

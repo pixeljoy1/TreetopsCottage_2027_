@@ -1,0 +1,31 @@
+---
+/** The two floors of the Corner House, drawn from the plan in its brochure. Each lit area is a link to its photographs. */
+const areas: [string, string, string][] = [
+  ['living', 'The living room', 'M88 484H370V500H650V935H285V926H88Z'],
+  ['table', 'Kitchen and dining', 'M370 186H650V500H370Z'],
+  ['verandah', 'The front door', 'M281 935H650V1096H281Z'],
+  ['bedrooms', 'Bedroom two', 'M1212 180H1563V467H1040V341H1212Z'],
+  ['bedrooms', 'Bedroom one', 'M1127 630H1181V467H1284V633H1510V928H1127Z'],
+  ['kids', 'The kids’ room', 'M833 912H1127V1097H833Z'],
+  ['balcony', 'The balcony', 'M1127 928H1510V1097H1127Z'],
+  ['balcony', 'The second balcony', 'M1563 290H1650V467H1563Z'],
+];
+---
+<svg class="floors" viewBox="60 70 1610 1130" role="group" aria-label="Plan of the Corner House, ground floor and first floor">
+  {areas.map(([id, t, d]) => <a href={`#${id}`} data-area={id} aria-label={t}><path d={d} /></a>)}
+  <g class="thin">
+    <path d="M650 496V656M650 744V902M414 935H622M650 935V1096H382" />
+    <path d="M1269 180H1540M1563 238V404M1563 290H1650V467H1536M1510 680V924M1271 928H1482M1127 946V1064M878 1097H1090M1130 1097H1510V954" />
+    <path d="M92 799H172M92 823H172M92 846H172V782M172 851H244M179 851V921M203 851V921M228 851V921M970 818H1050M970 842H1050M970 865H1050M970 888H1050M1050 778V912" />
+  </g>
+  <g class="walls">
+    <path d="M345 470H370V186H650V496M370 273H245V484H88V926H281V1096M313 380H370M650 656V744M650 902V935H622M382 935H414" />
+    <path d="M1096 341H1040V98H1212V341H1161M1040 341V474H1096M1040 474H966V912H1050M1212 180H1269M1540 180H1563V238M1536 467H1181V521M1284 467V521M1510 467V680M1510 633H1282V576M1181 598V630H1127V946M966 912H833V1097H878M1090 1097H1127V1064M1203 928H1271M1482 928H1510V954" />
+  </g>
+  <g class="things">
+    <rect x="478" y="432" width="126" height="63" rx="8" /><path d="M376 240H601V300H645" />
+    <rect x="412" y="644" width="140" height="70" rx="10" /><rect x="412" y="844" width="140" height="70" rx="10" /><rect x="558" y="722" width="70" height="114" rx="10" /><rect x="424" y="744" width="110" height="72" rx="6" />
+    <rect x="1327" y="283" width="125" height="176" rx="10" /><path d="M1327 420H1452" /><rect x="1327" y="642" width="125" height="176" rx="10" /><path d="M1327 684H1452" /><rect x="847" y="936" width="156" height="139" rx="10" /><path d="M888 936V1075" />
+  </g>
+  <text x="369" y="1180">Ground floor</text><text x="1240" y="1180">First floor</text>
+</svg>

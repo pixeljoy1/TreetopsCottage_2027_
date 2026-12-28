@@ -327,70 +327,85 @@
   "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
  },
  "c-door": {
-  "w": 896,
-  "h": 525,
+  "w": 2300,
+  "h": 1341,
   "sizes": [
    640,
-   896
+   1080,
+   1600,
+   2300
   ],
   "alt": "The front door of the Corner House at night, lamplight on the stone wall"
  },
  "c-house": {
-  "w": 687,
-  "h": 1220,
+  "w": 1786,
+  "h": 3172,
   "sizes": [
-   687
+   640,
+   1080,
+   1600,
+   1786
   ],
   "alt": "The Corner House from the garden path: timber balconies, roses and a tall deodar"
  },
  "c-living": {
-  "w": 886,
-  "h": 557,
+  "w": 2300,
+  "h": 1443,
   "sizes": [
    640,
-   886
+   1080,
+   1600,
+   2300
   ],
   "alt": "The Corner House living room: a timber stair, a slate wall and the kitchen beyond"
  },
  "c-lounge": {
-  "w": 814,
-  "h": 361,
+  "w": 2116,
+  "h": 933,
   "sizes": [
    640,
-   814
+   1080,
+   1600,
+   2116
   ],
   "alt": "Sofas by three tall windows in the Corner House, trees outside each one"
  },
  "c-bed": {
-  "w": 882,
-  "h": 386,
+  "w": 2300,
+  "h": 986,
   "sizes": [
    640,
-   882
+   1080,
+   1600,
+   2300
   ],
-  "alt": "The upper bedroom of the Corner House, lamps along a timber ceiling"
+  "alt": "A bedroom in the Corner House, lamps along a timber ceiling"
  },
  "c-bed2": {
-  "w": 490,
-  "h": 303,
+  "w": 1274,
+  "h": 762,
   "sizes": [
-   490
+   640,
+   1080,
+   1274
   ],
-  "alt": "A Corner House bedroom with a wide window onto the trees"
+  "alt": "A Corner House bedroom with an armchair by a wide window onto the trees"
  },
  "c-nook": {
-  "w": 391,
-  "h": 186,
+  "w": 996,
+  "h": 481,
   "sizes": [
-   391
+   640,
+   996
   ],
-  "alt": "The smaller room of the Corner House, a bed set by the window"
+  "alt": "The kids\u2019 room of the Corner House, a bed set by the window"
  },
  "c-balcony": {
-  "w": 402,
-  "h": 186,
+  "w": 1037,
+  "h": 481,
   "sizes": [
-   402
+   640,
+   1037
   ],
   "alt": "The Corner House balcony in winter, snow on the mountains across the valley"
  },
@@ -922,5 +937,34 @@
    1280
   ],
   "alt": "The Milky Way from the garden at Treetops Cottage, trees round the edge of the sky"
+ },
+ "c-dining": {
+  "w": 1040,
+  "h": 637,
+  "sizes": [
+   640,
+   1040
+  ],
+  "alt": "The Corner House dining table, looking past the sofas to the windows"
+ },
+ "c-kitchen": {
+  "w": 1040,
+  "h": 627,
+  "sizes": [
+   640,
+   1040
+  ],
+  "alt": "The Corner House kitchen: dark cupboards, a black stone counter and the dining chairs"
+ },
+ "c-seat": {
+  "w": 2137,
+  "h": 2402,
+  "sizes": [
+   640,
+   1080,
+   1600,
+   2137
+  ],
+  "alt": "An armchair and a low table at the Corner House window, the old deodar just outside"
  }
 }
