@@ -401,9 +401,9 @@ figcaption, .credit { margin-top: 12px; font: italic 400 17px/1.4 var(--serif); 
 .castle .credit { position: absolute; inset-inline: var(--gap); bottom: 20px; color: #fff; }
 .naggar .body { padding: var(--room) var(--gap) var(--room) clamp(28px, 4.4vw, 84px); background: var(--ivory); }
 .naggar .lead { margin: 26px 0 36px; }
-.walks li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
-.walks span { font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--serif); }
-.walks i { flex: none; color: var(--soft); }
+.drives li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+.drives span { font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--serif); }
+.drives i { flex: none; color: var(--soft); }
 .todo { position: relative; color: #fff; background: var(--night); }
 .todo > img { position: absolute; inset: 0; height: 100%; }
 .todo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(12 34 48 / 0.2), rgb(12 34 48 / 0.86) 62%); }

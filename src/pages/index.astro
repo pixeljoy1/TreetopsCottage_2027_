@@ -30,10 +30,10 @@ const comforts = [
   ['car', 'Free parking', 'On the property'],
 ];
 const near = [
-  ['Naggar Castle', '10 min walk'],
-  ['Tripura Sundari Temple', '10 min walk'],
-  ['Roerich Art Gallery', '20 min walk'],
-  ['Murlidhar Krishna Temple', '30 min hike'],
+  ['Naggar Castle', 'Short drive'],
+  ['Tripura Sundari Temple', 'Short drive'],
+  ['Roerich Art Gallery', 'Short drive'],
+  ['Murlidhar Krishna Temple', 'Short drive'],
   ['Jana Waterfall', '30 min drive'],
 ];
 const todo = [
@@ -176,8 +176,8 @@ const todo = [
     <div class="castle"><Photo name="castle" ratio="auto" shown={0.85} focus="50% 75%" sizes="(max-width: 900px) 100vw, 55vw" /><p class="credit">Naggar Castle. Photograph by Joydeep Mitra</p></div>
     <div class="body rise">
       <Title section the={false} name="See & Do in Naggar" sub="Slow days, wide horizons" />
-      <p class="lead">Naggar sits at about 1,700 m, between Kullu and Manali. Most of what you came to see is a walk from the gate.</p>
-      <ol class="walks">{near.map(([a, b]) => <li><span>{a}</span><i>{b}</i></li>)}</ol>
+      <p class="lead">Naggar sits at about 1,700 m, between Kullu and Manali. Most of what you came to see is a short drive from the gate.</p>
+      <ol class="drives">{near.map(([a, b]) => <li><span>{a}</span><i>{b}</i></li>)}</ol>
     </div>
   </section>
 
