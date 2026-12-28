@@ -1,21 +1,28 @@
 ---
-import { statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import Icon from './Icon.astro';
 import { url } from '../data/url';
-/** The PDF brochure, to keep or to send to the others. */
+/** The PDF brochure, to keep or to send to the others. Its first pages turn like a magazine: src/scripts/book.ts. */
 interface Props { slug: string; name: string; pages: number; night?: boolean }
 const { slug, name, pages, night = false } = Astro.props;
 const file = `brochures/treetops-${slug}.pdf`;
 const size = `${(statSync(`public/${file}`).size / 1e6).toFixed(1)} MB`;
+const shown = Array.from({ length: pages }, (_, i) => `pages/${slug}-${i + 1}.webp`).filter((f) => existsSync(`public/${f}`));
 ---
-<section class:list={['brochure', night ? 'night' : 'ivory']} id="brochure">
-  <div class="wrap rise">
-    <a class="booklet" href={url(file)} download tabindex="-1" aria-hidden="true"><img src={url(`photos/cover-${slug}.webp`)} width="640" height="905" alt="" loading="lazy" /></a>
-    <div>
-      <h2>Take it <em>with you</em></h2>
-      <p class="lead">{name} has a brochure of its own, to read later or send to whoever is coming along.</p>
-      <a class:list={['button', { light: night }]} href={url(file)} download><Icon name="download-simple" />Download the brochure</a>
-      <p class="note">PDF, {pages} pages, {size}</p>
+<section class:list={['brochure', night ? 'night' : 'ivory']} id="brochure" data-book data-pages={shown.map(url).join(' ')} data-logo={url('logo-light.svg')} style={`--spreads:${Math.ceil(shown.length / 2)};--singles:${shown.length}`}>
+  <div class="hold">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="lectern" data-place>
+        <a class="booklet" href={url(file)} download tabindex="-1" aria-hidden="true"><img src={url(`photos/cover-${slug}.webp`)} width="640" height="905" alt="" loading="lazy" /></a>
+        <div class="hands"><button type="button" data-turn aria-label="Turn back a page" disabled></button><button type="button" data-turn aria-label="Turn the page"></button></div>
+      </div>
+      <div class="words">
+        <h2>Take it <em>with you</em></h2>
+        <p class="lead">{name} has a brochure of its own, to read later or send to whoever is coming along.</p>
+        <a class:list={['button', { light: night }]} href={url(file)} download><Icon name="download-simple" />Download the brochure</a>
+        <p class="note">PDF, {pages} pages, {size}</p>
+      </div>
     </div>
   </div>
 </section>

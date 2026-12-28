@@ -100,6 +100,17 @@ if (valley && !calm.matches) new IntersectionObserver(([e], o) => {
   import('./valley').then((m) => m.startValley(valley)).catch(() => valley.classList.remove('running'));
 }, { rootMargin: '150% 0px' }).observe(valley);
 
+// The brochure becomes a book to leaf through, fetched when it is close. Its cover stays as a picture if that fails.
+const book = $<HTMLElement>('[data-book]');
+if (book && 'WebGL2RenderingContext' in window) {
+  book.classList.add('book');
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    import('./book').then((m) => m.startBook(book)).catch(() => book.classList.remove('book'));
+  }, { rootMargin: '120% 0px' }).observe(book);
+}
+
 // Photographs open large. Without scripts the link simply opens the picture.
 const viewer = $<HTMLDialogElement>('[data-viewer]')!;
 const shots = [...document.querySelectorAll<HTMLAnchorElement>('[data-zoom]')];
