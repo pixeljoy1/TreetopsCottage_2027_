@@ -216,6 +216,9 @@ html:has(.life), body:has(.life) { background: #071822; }
   .ticks span { display: none; }
 }
 
+/* Until the cover is opened, the arrow that opens it stirs */
+@media (prefers-reduced-motion: no-preference) { .life.ready:not(.opened) .ruler > .round:last-child .icon { animation: beckon 2.6s ease-in-out infinite reverse; } }
+
 /* A page has landed: its picture wakes and the words settle in, one after another. */
 @media (prefers-reduced-motion: no-preference) {
   .page.fresh [data-w] { animation: settle 1.1s var(--ease) both; animation-delay: calc(0.08s + var(--n, 0) * 0.055s); }

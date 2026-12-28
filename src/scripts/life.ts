@@ -56,7 +56,7 @@ const still = (...now: Still) => {
     life.style.setProperty('--glow', glows[now_[0]]);
     history.replaceState(history.state, '', k ? `#p${now_[0] + 1}` : location.pathname);
     ticks.forEach((t, i) => { t.classList.toggle('on', now_.includes(i)); if (now_.includes(i)) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-    name.textContent = k ? (at.one ? chapters[now_[0]] : now_.map((i) => chapters[i]).join(', ')) : 'Scroll, drag or tap to open';
+    name.textContent = k ? (at.one ? chapters[now_[0]] : now_.map((i) => chapters[i]).join(', ')) : matchMedia('(hover: none)').matches ? 'Swipe or tap to open' : 'Drag, scroll or click to open';
     if (fresh) arrive(now_);
     // Have the neighbours' pictures ready, so the next page wakes at once.
     for (const i of [...spread(k + 1, at.one), ...(k ? spread(k - 1, at.one) : [])]) for (const p of pics(i)) p.loading = 'eager';

@@ -325,12 +325,14 @@ export async function startBook(root: HTMLElement, life?: Magazine) {
     }
   }, { passive: true });
   const drop = () => {
+    if (from?.moved) root.classList.add('handled');
     if (from?.moved && held !== null) { const way = held - from.at; goTo(from.at + (Math.abs(way) > 0.18 ? Math.sign(way) : 0)); }
     if (from?.moved) quiet = performance.now() + 80;
     from = null;
   };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   const tapped = () => performance.now() > quiet;
+  for (const b of [back, next]) b.addEventListener('click', () => root.classList.add('handled'));
   back.addEventListener('click', () => { if (tapped()) goTo(Math.max(0, Math.round(have) - 1)); });
   next.addEventListener('click', () => { if (!tapped()) return; const k = Math.round(have); if (k >= sheets.length) { if (!life) get.click(); } else goTo(k + 1); });
 

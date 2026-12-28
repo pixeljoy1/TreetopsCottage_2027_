@@ -485,15 +485,36 @@ figcaption, .credit { margin-top: 12px; font: italic 400 17px/1.4 var(--serif); 
 .bar em { font: 450 23px/1.15 var(--serif); margin-right: 20px; }
 .bar .button { min-height: 46px; padding: 0 20px; flex: none; }
 
+/* A small sign that something moves sideways */
+.sign { display: flex; align-items: center; justify-content: center; gap: 9px; font: 400 14px/1 var(--sans); letter-spacing: 0.04em; white-space: nowrap; pointer-events: none; transition: opacity 0.6s; }
+.sign b { font-weight: 400; }
+.sign .icon { width: 15px; height: 15px; color: var(--gold); }
+.night .sign .icon, .viewer .sign .icon { color: var(--amber); }
+.sign .touch { display: none; }
+@media (hover: none) { .sign .touch { display: inline; } .sign .mouse { display: none; } }
+.handled .sign { opacity: 0; }
+.lectern .sign { position: absolute; left: 0; right: 0; bottom: -25px; opacity: 0; }
+.book:not(.handled) canvas.ready ~ .wrap .sign { opacity: 0.86; }
+.others .sign, .viewer:not(.many) :is(.sign, small, [data-prev], [data-next]) { display: none; }
+.viewer .sign { position: absolute; left: 50%; translate: -50% 0; bottom: 116px; padding: 11px 16px; border-radius: 20px; background: rgb(4 8 11 / 0.66); }
+.viewer small { padding-bottom: 18px; font: 400 14px/1.4 var(--sans); letter-spacing: 0.06em; color: rgb(255 243 220 / 0.7); }
+.viewer.many img { cursor: grab; user-select: none; -webkit-user-select: none; }
+.viewer.many img:active { cursor: grabbing; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign .icon:first-child { animation: beckon 2.6s ease-in-out infinite; }
+  .sign .icon:last-child { animation: beckon 2.6s ease-in-out infinite reverse; }
+  @keyframes beckon { 0%, 60%, 100% { translate: 0; } 30% { translate: -4px 0; } }
+}
+
 /* Photo viewer */
 html:has(.viewer[open]) { overflow: hidden; }
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #04080b; color: var(--warm); }
 .viewer::backdrop { background: #04080b; }
-.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; animation: open 0.4s var(--ease); }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; animation: open 0.4s var(--ease); }
 @keyframes open { from { opacity: 0; } }
 .viewer img { max-width: 100%; max-height: 100%; min-height: 0; align-self: center; transition: opacity 0.4s; }
 .viewer img.wait { opacity: 0; transition: none; }
-.viewer p { max-width: 74ch; padding: 14px 24px 18px; font: 400 15px/1.45 var(--sans); text-align: center; text-wrap: balance; color: rgb(255 243 220 / 0.82); }
+.viewer p { max-width: 74ch; padding: 14px 24px 8px; font: 400 15px/1.45 var(--sans); text-align: center; text-wrap: balance; color: rgb(255 243 220 / 0.82); }
 .viewer button { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgb(255 243 220 / 0.4); border-radius: 50%; background: rgb(4 8 11 / 0.6); color: inherit; cursor: pointer; touch-action: manipulation; transition: border-color 0.4s; }
 .viewer button:hover { border-color: var(--amber); }
 .viewer button .icon { width: 24px; height: 24px; color: inherit; }
@@ -647,7 +668,7 @@ html:not(.live) .through .after { bottom: 28px; }
   .book .words { display: contents; }
   .book .section { grid-row: 1; }
   .book .lead { display: none; }
-  .book .lectern { grid-row: 2; margin-block: 24px 28px; }
+  .book .lectern { grid-row: 2; margin-block: 24px 38px; }
   .book .booklet { max-width: 100%; }
   .book .button { grid-row: 3; justify-content: center; }
   .book .note { grid-row: 4; margin-top: 8px; }
@@ -657,7 +678,14 @@ html:not(.live) .through .after { bottom: 28px; }
   .shots { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
   .shots figure { grid-column: auto; }
   .shots .lead, .shots figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .viewer [data-prev], .viewer [data-next] { display: none; }
+  /* On a phone the arrows sit either side of the count, where a thumb is */
+  .viewer [data-prev], .viewer [data-next] { top: auto; bottom: 5px; translate: none; width: 48px; height: 48px; border: 0; background: none; color: var(--amber); }
+  .viewer [data-prev] { left: calc(50% - 90px); }
+  .viewer [data-next] { right: calc(50% - 90px); }
+  .viewer button:is([data-prev], [data-next]) .icon { width: 18px; height: 18px; }
+  .viewer small { padding-bottom: 19px; }
+  .others .sign { display: flex; justify-content: flex-end; margin: -6px 0 14px; }
+  .lectern .sign { bottom: -27px; font-size: 13px; }
   .viewer [data-close] { top: max(12px, env(safe-area-inset-top)); right: 12px; }
   .by { font-size: 11px; letter-spacing: 0.2em; }
   .amen { grid-template-columns: 1fr; }

@@ -1,6 +1,7 @@
 ---
 import { existsSync, statSync } from 'node:fs';
 import Title from './Title.astro';
+import Sign from './Sign.astro';
 import Icon from './Icon.astro';
 import { url } from '../data/url';
 /** The PDF brochure, to keep or to send to the others. Its first pages turn like a magazine: src/scripts/book.ts. */
@@ -17,6 +18,7 @@ const shown = Array.from({ length: pages }, (_, i) => `pages/${slug}-${i + 1}.we
       <div class="lectern" data-place>
         <a class="booklet" href={url(file)} download tabindex="-1" aria-hidden="true"><img src={url(`photos/cover-${slug}.webp`)} width="640" height="905" alt="" loading="lazy" /></a>
         <div class="hands"><button type="button" data-turn aria-label="Turn back a page" disabled></button><button type="button" data-turn aria-label="Turn the page"></button></div>
+        <Sign to="to turn the page" />
       </div>
       <div class="words">
         <Title section name="Brochure" sub="Take it with you" />

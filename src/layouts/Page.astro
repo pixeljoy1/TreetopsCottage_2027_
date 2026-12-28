@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Sign from '../components/Sign.astro';
 import Icon from '../components/Icon.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -38,6 +39,8 @@ const { title, description, home, alone = false } = Astro.props;
     <dialog class="viewer" data-viewer aria-label="Photograph">
       <img alt="" />
       <p aria-live="polite"></p>
+      <small data-count></small>
+      <Sign to="to see more" />
       <button type="button" data-prev aria-label="Previous photograph"><Icon name="caret-left" /></button>
       <button type="button" data-next aria-label="Next photograph"><Icon name="caret-right" /></button>
       <button type="button" data-close aria-label="Close" autofocus><Icon name="x" /></button>

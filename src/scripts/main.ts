@@ -119,6 +119,14 @@ const large = $<HTMLImageElement>('img', viewer)!;
 const ready = () => large.classList.remove('wait');
 large.addEventListener('load', ready);
 large.addEventListener('error', ready);
+const many = shots.length > 1;
+viewer.classList.toggle('many', many);
+let came = 0;
+// The next picture glides in from the side it was pulled from.
+large.addEventListener('load', () => {
+  if (came && !calm.matches) large.animate([{ translate: `${came * 80}px 0` }, { translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+  came = 0;
+});
 const put = (i: number) => {
   at = (i + shots.length) % shots.length;
   const img = large;
@@ -128,34 +136,61 @@ const put = (i: number) => {
   }
   img.alt = shots[at].dataset.alt ?? '';
   $('p', viewer)!.textContent = shots[at].dataset.caption ?? shots[at].dataset.alt ?? '';
+  $('[data-count]', viewer)!.textContent = `${at + 1} of ${shots.length}`;
 };
+const turn = (way: number) => { viewer.classList.add('handled'); came = way; put(at + way); };
 shots.forEach((a, i) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   put(i);
   viewer.showModal();
 }));
-$('[data-prev]', viewer)!.addEventListener('click', () => put(at - 1));
-$('[data-next]', viewer)!.addEventListener('click', () => put(at + 1));
+$('[data-prev]', viewer)!.addEventListener('click', () => turn(-1));
+$('[data-next]', viewer)!.addEventListener('click', () => turn(1));
 $('[data-close]', viewer)!.addEventListener('click', () => viewer.close());
-// A tap beside the picture closes it; a sideways swipe turns to the next one.
+// The picture follows a finger or the mouse sideways, and turns to the next one when let go. A tap beside it closes it.
 let from: { x: number; y: number } | null = null;
 let swiped = false;
+const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.05;
+const pull = (x: number, y: number) => {
+  if (!from || !many || zoomed()) return;
+  const dx = x - from.x;
+  if (!swiped && (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(y - from.y) * 1.5)) return;
+  swiped = true;
+  large.style.translate = `${dx}px 0`;
+};
+const letGo = (x: number) => {
+  const dx = from ? x - from.x : 0;
+  from = null;
+  large.style.translate = '';
+  if (!swiped) return;
+  if (Math.abs(dx) >= 50 && !zoomed()) turn(dx < 0 ? 1 : -1);
+  else if (!calm.matches) large.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+};
 viewer.addEventListener('touchstart', (e) => {
   swiped = false;
+  large.style.translate = '';
   from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
 }, { passive: true });
-viewer.addEventListener('touchend', (e) => {
-  if (!from || (window.visualViewport?.scale ?? 1) > 1.05) return;
-  const x = e.changedTouches[0].clientX - from.x;
-  const y = e.changedTouches[0].clientY - from.y;
-  from = null;
-  if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
-  swiped = true;
-  put(at + (x < 0 ? 1 : -1));
-}, { passive: true });
+viewer.addEventListener('touchmove', (e) => pull(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+viewer.addEventListener('touchend', (e) => letGo(e.changedTouches[0].clientX), { passive: true });
+viewer.addEventListener('touchcancel', () => { from = null; large.style.translate = ''; }, { passive: true });
+large.addEventListener('dragstart', (e) => e.preventDefault());
+viewer.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button) return;
+  swiped = false;
+  if (e.target === large) from = { x: e.clientX, y: e.clientY };
+});
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pull(e.clientX, e.clientY); }, { passive: true });
+addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && from) letGo(e.clientX); });
 viewer.addEventListener('click', (e) => { if (e.target === viewer && !swiped) viewer.close(); });
 viewer.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') put(at - 1);
-  if (e.key === 'ArrowRight') put(at + 1);
+  if (e.key === 'ArrowLeft') turn(-1);
+  if (e.key === 'ArrowRight') turn(1);
+});
+
+// A row that slides sideways drops its sign once it has been moved.
+document.querySelectorAll<HTMLElement>('[data-strip]').forEach((el) => {
+  const moved = () => { if (el.scrollLeft > 30) { el.parentElement!.classList.add('handled'); el.removeEventListener('scroll', moved); } };
+  el.addEventListener('scroll', moved, { passive: true });
 });
