@@ -1,10 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
 import Photo from '../components/Photo.astro';
-import photos from '../data/photos.json';
-import { sky } from '../data/sky';
+import { sky, earlier } from '../data/sky';
 import { url } from '../data/url';
-const shape = (n: string) => { const p = photos[n as keyof typeof photos]; return p.w / p.h; };
+const walls = [{ shots: sky, lead: 2 }, { shots: earlier, lead: 0 }];
 const credit = 'Photograph by Joydeep Mitra';
 ---
 <Page title="The night sky, Treetops Cottage" description="Astrophotography by Joydeep Mitra: the Milky Way over Treetops Cottage in Naggar, and what lies further out.">
@@ -18,25 +17,27 @@ const credit = 'Photograph by Joydeep Mitra';
     </section>
 
     <section class="wrap over">
-      <figure class="rise"><Photo name="sky-milky" zoom ratio="2 / 3" caption={`The Milky Way over Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 50vw, 30vw" /></figure>
+      <figure class="rise"><Photo name="t-milky" opens="sky-milky" zoom ratio="4 / 5" caption={`The Milky Way over Treetops Cottage. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
       <div class="rise">
         <h2>Over <em>the house</em></h2>
         <p class="lead">The Milky Way, standing above the gables at Treetops. On a clear night, with the lights turned down, you can see it from the garden.</p>
       </div>
-      <figure class="rise"><Photo name="sky-bw" zoom ratio="2 / 3" caption={`The Milky Way over Treetops Cottage, in black and white. ${credit}`} sizes="(max-width: 900px) 50vw, 30vw" /></figure>
+      <figure class="rise"><Photo name="t-bw" opens="sky-bw" zoom ratio="4 / 5" caption={`The Milky Way over Treetops Cottage, in black and white. ${credit}`} sizes="(max-width: 900px) 50vw, 380px" /></figure>
     </section>
 
     <section class="wrap wall">
-      <h2 class="rise">Further <em>out</em></h2>
-      {sky.map((row) => (
-        <div class="row">
-          {row.map((s) => (
-            <figure class="rise" style={`--r:${shape(s.photo).toFixed(4)}`}>
-              <Photo name={s.photo} zoom caption={`${s.id}, ${s.name}. ${s.note ? `${s.note}. ` : ''}${credit}`} sizes={row.length === 1 ? '100vw' : `(max-width: 900px) 100vw, ${Math.round((shape(s.photo) / row.reduce((t, x) => t + shape(x.photo), 0)) * 100)}vw`} />
-              <figcaption><b>{s.id}</b><span>{s.name}</span>{s.note && <small>{s.note}</small>}</figcaption>
-            </figure>
-          ))}
-        </div>
+      {walls.map(({ shots, lead }, w) => (
+        <>
+          <h2 class="rise">{w === 0 ? <>Further <em>out</em></> : <em>Earlier</em>}</h2>
+          <div class="shots">
+            {shots.map((s, i) => (
+              <figure class:list={['rise', { lead: i < lead }]}>
+                <Photo name={s.thumb} opens={s.photo} zoom ratio={i < lead ? '5 / 4' : '1'} caption={`${s.id}, ${s.name}. ${s.note ? `${s.note}. ` : ''}${credit}`} sizes={i < lead ? '(max-width: 900px) 100vw, 600px' : '(max-width: 900px) 50vw, 400px'} />
+                <figcaption><b>{s.id}</b><span>{s.name}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
       ))}
     </section>
 

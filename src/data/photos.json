@@ -735,18 +735,6 @@
   ],
   "alt": "The Horsehead and Flame nebulae in Orion, with the Treetops Cottage mark"
  },
- "sky-trails": {
-  "w": 5322,
-  "h": 1649,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "Star trails circling above the snow line of the Dhauladhar, town lights below"
- },
  "sky-butterfly": {
   "w": 2042,
   "h": 3631,
@@ -924,5 +912,104 @@
    660
   ],
   "alt": "Architectural visualisation: polished serving domes"
+ },
+ "t-california": {
+  "w": 3840,
+  "h": 3072,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The California Nebula, close in on its ember and gold ridge"
+ },
+ "t-pleiades": {
+  "w": 3211,
+  "h": 2569,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Pleiades: bright blue stars wrapped in blue dust"
+ },
+ "t-m31": {
+  "w": 1976,
+  "h": 1975,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Andromeda Galaxy, its bright core and dust lanes"
+ },
+ "t-butterfly": {
+  "w": 1900,
+  "h": 1899,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "Two red clouds in Cygnus parted by a lane of dark dust"
+ },
+ "t-m42": {
+  "w": 704,
+  "h": 705,
+  "sizes": [
+   640,
+   704
+  ],
+  "alt": "The Orion Nebula, red and blue, close in"
+ },
+ "t-moon": {
+  "w": 1500,
+  "h": 1499,
+  "sizes": [
+   640,
+   1080,
+   1500
+  ],
+  "alt": "A full moon above a ridge of deodars, in black and white"
+ },
+ "t-horsehead": {
+  "w": 1584,
+  "h": 1585,
+  "sizes": [
+   640,
+   1080,
+   1584
+  ],
+  "alt": "The Horsehead and Flame nebulae in Orion"
+ },
+ "t-m33": {
+  "w": 2522,
+  "h": 2521,
+  "sizes": [
+   640,
+   1080,
+   1600
+  ],
+  "alt": "The Triangulum Galaxy, its blue-green arms seen face on"
+ },
+ "t-milky": {
+  "w": 1280,
+  "h": 1594,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way standing over the lit gables of Treetops Cottage"
+ },
+ "t-bw": {
+  "w": 1280,
+  "h": 1594,
+  "sizes": [
+   640,
+   1080,
+   1280
+  ],
+  "alt": "The Milky Way over Treetops Cottage in black and white"
  }
 }

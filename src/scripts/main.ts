@@ -83,10 +83,17 @@ if (valley && !calm.matches) new IntersectionObserver(([e], o) => {
 const viewer = $<HTMLDialogElement>('[data-viewer]')!;
 const shots = [...document.querySelectorAll<HTMLAnchorElement>('[data-zoom]')];
 let at = 0;
+const large = $<HTMLImageElement>('img', viewer)!;
+const ready = () => large.classList.remove('wait');
+large.addEventListener('load', ready);
+large.addEventListener('error', ready);
 const put = (i: number) => {
   at = (i + shots.length) % shots.length;
-  const img = $<HTMLImageElement>('img', viewer)!;
-  img.src = shots[at].href;
+  const img = large;
+  if (img.src !== shots[at].href) {
+    img.classList.add('wait');
+    img.src = shots[at].href;
+  }
   img.alt = shots[at].dataset.alt ?? '';
   $('p', viewer)!.textContent = shots[at].dataset.caption ?? shots[at].dataset.alt ?? '';
 };
@@ -99,7 +106,23 @@ shots.forEach((a, i) => a.addEventListener('click', (e) => {
 $('[data-prev]', viewer)!.addEventListener('click', () => put(at - 1));
 $('[data-next]', viewer)!.addEventListener('click', () => put(at + 1));
 $('[data-close]', viewer)!.addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+// A tap beside the picture closes it; a sideways swipe turns to the next one.
+let from: { x: number; y: number } | null = null;
+let swiped = false;
+viewer.addEventListener('touchstart', (e) => {
+  swiped = false;
+  from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+viewer.addEventListener('touchend', (e) => {
+  if (!from || (window.visualViewport?.scale ?? 1) > 1.05) return;
+  const x = e.changedTouches[0].clientX - from.x;
+  const y = e.changedTouches[0].clientY - from.y;
+  from = null;
+  if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+  swiped = true;
+  put(at + (x < 0 ? 1 : -1));
+}, { passive: true });
+viewer.addEventListener('click', (e) => { if (e.target === viewer && !swiped) viewer.close(); });
 viewer.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') put(at - 1);
   if (e.key === 'ArrowRight') put(at + 1);
