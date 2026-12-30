@@ -34,7 +34,7 @@ const big = p.sizes[p.sizes.length - 1];
 const whole = photos[(opens ?? name) as keyof typeof photos];
 if (!whole) throw new Error(`No photo called "${opens}"`);
 const style = [`aspect-ratio:${ratio ?? `${p.w} / ${p.h}`}`, focus && `object-position:${focus}`].filter(Boolean).join(';');
-const mid = p.sizes.find((w) => w >= 1080) ?? big;
+const mid = p.sizes.find((w) => w >= 1280) ?? big;
 const img = { src: file(mid), srcset: p.sizes.map((w) => `${file(w)} ${w}w`).join(', '), sizes: need, width: p.w, height: p.h, alt: p.alt, style,
   loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : 'auto', decoding: 'async' } as const;
 const t = tall ? photos[tall as keyof typeof photos] : undefined;

@@ -1,92 +1,76 @@
 {
  "kitchen": {
-  "w": 2714,
-  "h": 2133,
+  "w": 2000,
+  "h": 1572,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   2714
+   1280,
+   2000
   ],
   "alt": "The Penthouse kitchen in morning sun: a gabled window full of trees and a table for six"
  },
  "table": {
-  "w": 2133,
-  "h": 3200,
+  "w": 1280,
+  "h": 1920,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280
   ],
   "alt": "The dining table with a basket of green apples, sunlight falling from the roof window"
  },
  "lounge": {
-  "w": 3200,
-  "h": 2133,
+  "w": 2000,
+  "h": 1333,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   2800
+   1280,
+   2000
   ],
   "alt": "The Penthouse living room, windows along two sides under a folded timber roof"
  },
  "living": {
-  "w": 3200,
-  "h": 2133,
+  "w": 2000,
+  "h": 1333,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   2800
+   1280,
+   2000
   ],
   "alt": "The Penthouse living room: a stone wall, sofas and tall windows"
  },
  "entrance": {
-  "w": 2133,
-  "h": 3200,
+  "w": 1280,
+  "h": 1920,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280
   ],
   "alt": "The private entrance to the Penthouse, sun on the stone wall and mountains beyond the rail"
  },
  "verandah": {
-  "w": 2133,
-  "h": 3200,
+  "w": 1280,
+  "h": 1920,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280
   ],
   "alt": "A cane chair on the balcony, the slate roof below and the mountains beyond"
  },
  "teal": {
-  "w": 2133,
-  "h": 3200,
+  "w": 1280,
+  "h": 1920,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280
   ],
   "alt": "A Penthouse bedroom under the timber gable, with a desk, an armchair and its own balcony"
  },
  "deodar": {
-  "w": 2133,
-  "h": 3200,
+  "w": 1280,
+  "h": 1920,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280
   ],
   "alt": "The old deodar beside the house, forest and hillside behind"
  },
@@ -95,20 +79,17 @@
   "h": 1705,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way above Treetops Cottage, the timber gables lit below"
  },
  "sunset": {
-  "w": 3200,
-  "h": 1930,
+  "w": 2000,
+  "h": 1206,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   2800
+   1280,
+   2000
   ],
   "alt": "Last light over the Kullu valley from Naggar, cloud rolling off the ridge"
  },
@@ -117,32 +98,27 @@
   "h": 1037,
   "sizes": [
    640,
-   1080,
-   1600,
+   1280,
    2000
   ],
   "alt": "Evening cloud over the mountains across the valley from Naggar"
  },
  "castle": {
-  "w": 2560,
-  "h": 2768,
+  "w": 1280,
+  "h": 1384,
   "sizes": [
    640,
-   1080,
-   1600,
-   2560
+   1280
   ],
   "alt": "Naggar Castle in black and white, sunbeams breaking through the deodars behind it"
  },
  "window": {
-  "w": 4031,
-  "h": 1834,
+  "w": 2000,
+  "h": 910,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   4031
+   1280,
+   2000
   ],
   "alt": "The living room window of the Penthouse, open onto the Kullu valley and a line of snow peaks"
  },
@@ -151,19 +127,17 @@
   "h": 914,
   "sizes": [
    640,
-   1080,
    1370
   ],
   "alt": "The Penthouse living room in the evening with the lights on"
  },
  "snow": {
-  "w": 2223,
-  "h": 972,
+  "w": 2000,
+  "h": 874,
   "sizes": [
    640,
-   1080,
-   1600,
-   2223
+   1280,
+   2000
   ],
   "alt": "The kitchen window in winter, snow on every branch and plants on the sill"
  },
@@ -172,43 +146,28 @@
   "h": 1028,
   "sizes": [
    640,
-   1080,
-   1600,
+   1280,
    1963
   ],
   "alt": "Bedroom one, with windows on two sides and a balcony"
  },
- "bed2": {
-  "w": 3200,
-  "h": 1441,
-  "sizes": [
-   640,
-   1080,
-   1600,
-   2400,
-   2800
-  ],
-  "alt": "Bedroom two, with a wide window onto a deodar tree"
- },
  "bed2view": {
-  "w": 2485,
-  "h": 1032,
+  "w": 2000,
+  "h": 831,
   "sizes": [
    640,
-   1080,
-   1600,
-   2485
+   1280,
+   2000
   ],
   "alt": "Bedroom two, its corner windows facing the snow peaks"
  },
  "attic": {
-  "w": 2482,
-  "h": 1768,
+  "w": 2000,
+  "h": 1425,
   "sizes": [
    640,
-   1080,
-   1600,
-   2482
+   1280,
+   2000
   ],
   "alt": "The attic room under the timber roof, open to the living room below"
  },
@@ -222,13 +181,12 @@
   "alt": "A Penthouse bathroom: stone tiles, glass shower, basin on black stone"
  },
  "valley": {
-  "w": 2193,
-  "h": 1015,
+  "w": 2000,
+  "h": 926,
   "sizes": [
    640,
-   1080,
-   1600,
-   2193
+   1280,
+   2000
   ],
   "alt": "The valley and the snow line from the Penthouse balcony"
  },
@@ -237,41 +195,38 @@
   "h": 1204,
   "sizes": [
    640,
-   1080,
+   1280,
    1654
   ],
   "alt": "The balcony, two cane chairs and the valley under cloud"
  },
  "pots": {
-  "w": 2481,
-  "h": 1114,
+  "w": 2000,
+  "h": 898,
   "sizes": [
    640,
-   1080,
-   1600,
-   2481
+   1280,
+   2000
   ],
   "alt": "Geraniums along the balcony, the valley and a deodar beyond"
  },
  "garden": {
-  "w": 2481,
-  "h": 1028,
+  "w": 2000,
+  "h": 829,
   "sizes": [
    640,
-   1080,
-   1600,
-   2481
+   1280,
+   2000
   ],
   "alt": "The garden at Treetops, apples on the trees and mountains behind"
  },
  "sign": {
-  "w": 2480,
-  "h": 1254,
+  "w": 2000,
+  "h": 1011,
   "sizes": [
    640,
-   1080,
-   1600,
-   2480
+   1280,
+   2000
   ],
   "alt": "The Treetops sign at the gate at night, the house lit behind it"
  },
@@ -285,25 +240,22 @@
   "alt": "A window seat in the Corner House, looking onto a deodar"
  },
  "studio": {
-  "w": 2133,
-  "h": 1536,
+  "w": 2000,
+  "h": 1440,
   "sizes": [
    640,
-   1080,
-   1600,
-   2133
+   1280,
+   2000
   ],
   "alt": "The Studio: bed, seating by the window, timber ceiling, stone floor"
  },
  "hill": {
-  "w": 2992,
-  "h": 1418,
+  "w": 2000,
+  "h": 948,
   "sizes": [
    640,
-   1080,
-   1600,
-   2400,
-   2800
+   1280,
+   2000
   ],
   "alt": "The Hill Side room, opening onto its verandah"
  },
@@ -312,72 +264,57 @@
   "h": 1241,
   "sizes": [
    640,
-   1080,
+   1280,
    1694
   ],
   "alt": "The Bangloo living room seen from the dining table"
  },
- "valleyside": {
-  "w": 808,
-  "h": 441,
-  "sizes": [
-   640,
-   808
-  ],
-  "alt": "The Valley Side room, timber all round, its door opening onto the verandah"
- },
  "c-door": {
-  "w": 2300,
-  "h": 1341,
+  "w": 2000,
+  "h": 1166,
   "sizes": [
    640,
-   1080,
-   1600,
-   2300
+   1280,
+   2000
   ],
   "alt": "The front door of the Corner House at night, lamplight on the stone wall"
  },
  "c-house": {
-  "w": 1786,
-  "h": 3172,
+  "w": 1200,
+  "h": 2131,
   "sizes": [
    640,
-   1080,
-   1600,
-   1786
+   1200
   ],
   "alt": "The Corner House from the garden path: timber balconies, roses and a tall deodar"
  },
  "c-living": {
-  "w": 2300,
-  "h": 1443,
+  "w": 2000,
+  "h": 1255,
   "sizes": [
    640,
-   1080,
-   1600,
-   2300
+   1280,
+   2000
   ],
   "alt": "The Corner House living room: a timber stair, a slate wall and the kitchen beyond"
  },
  "c-lounge": {
-  "w": 2116,
-  "h": 933,
+  "w": 2000,
+  "h": 882,
   "sizes": [
    640,
-   1080,
-   1600,
-   2116
+   1280,
+   2000
   ],
   "alt": "Sofas by three tall windows in the Corner House, trees outside each one"
  },
  "c-bed": {
-  "w": 2300,
-  "h": 986,
+  "w": 2000,
+  "h": 857,
   "sizes": [
    640,
-   1080,
-   1600,
-   2300
+   1280,
+   2000
   ],
   "alt": "A bedroom in the Corner House, lamps along a timber ceiling"
  },
@@ -386,7 +323,6 @@
   "h": 762,
   "sizes": [
    640,
-   1080,
    1274
   ],
   "alt": "A Corner House bedroom with an armchair by a wide window onto the trees"
@@ -410,34 +346,30 @@
   "alt": "The Corner House balcony in winter, snow on the mountains across the valley"
  },
  "s-house": {
-  "w": 1536,
-  "h": 2048,
+  "w": 1280,
+  "h": 1707,
   "sizes": [
    640,
-   1080,
-   1536
+   1280
   ],
   "alt": "The ground-floor verandah of the house, a stone path running beside it"
  },
  "s-room": {
-  "w": 2148,
-  "h": 995,
+  "w": 2000,
+  "h": 926,
   "sizes": [
    640,
-   1080,
-   1600,
-   2148
+   1280,
+   2000
   ],
   "alt": "The Studio from the window: wardrobes, a work desk and the bed"
  },
  "s-kitchen": {
-  "w": 1737,
-  "h": 1861,
+  "w": 1280,
+  "h": 1371,
   "sizes": [
    640,
-   1080,
-   1600,
-   1737
+   1280
   ],
   "alt": "The Studio kitchenette, timber cupboards and a window over the garden"
  },
@@ -455,29 +387,17 @@
   "h": 914,
   "sizes": [
    640,
-   1080,
    1233
   ],
   "alt": "The Studio bathroom: slate tiles, a walk-in shower and a wide basin"
  },
- "s-gold": {
-  "w": 1555,
-  "h": 490,
-  "sizes": [
-   640,
-   1080,
-   1555
-  ],
-  "alt": "The garden in golden autumn light"
- },
  "h-gate": {
-  "w": 2481,
-  "h": 1117,
+  "w": 2000,
+  "h": 900,
   "sizes": [
    640,
-   1080,
-   1600,
-   2481
+   1280,
+   2000
   ],
   "alt": "The Treetops sign by the path, the house and the valley behind it"
  },
@@ -486,8 +406,7 @@
   "h": 882,
   "sizes": [
    640,
-   1080,
-   1600,
+   1280,
    1770
   ],
   "alt": "The Hill Side bed against a wall of pale timber"
@@ -506,7 +425,7 @@
   "h": 935,
   "sizes": [
    640,
-   1080,
+   1280,
    1400
   ],
   "alt": "The Hill Side bathroom, sun coming in from a high window"
@@ -516,30 +435,27 @@
   "h": 931,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "Treetops under snow, white mountains across the valley"
  },
  "h-flowers": {
-  "w": 2158,
-  "h": 816,
+  "w": 2000,
+  "h": 756,
   "sizes": [
    640,
-   1080,
-   1600,
-   2158
+   1280,
+   2000
   ],
   "alt": "Daisies in the grass below the house"
  },
  "h-cherry": {
-  "w": 2484,
-  "h": 679,
+  "w": 2000,
+  "h": 547,
   "sizes": [
    640,
-   1080,
-   1600,
-   2484
+   1280,
+   2000
   ],
   "alt": "Cherries on the tree beside the house"
  },
@@ -562,23 +478,21 @@
   "alt": "The Valley Side corner: stone, timber and a door from the verandah"
  },
  "b-night": {
-  "w": 2048,
-  "h": 1536,
+  "w": 2000,
+  "h": 1500,
   "sizes": [
    640,
-   1080,
-   1600,
-   2048
+   1280,
+   2000
   ],
   "alt": "The house on a snowy night, lamps lit on every floor"
  },
  "b-tall": {
-  "w": 1536,
-  "h": 2048,
+  "w": 1280,
+  "h": 1707,
   "sizes": [
    640,
-   1080,
-   1536
+   1280
   ],
   "alt": "The lit house between snow-covered trees at night"
  },
@@ -587,8 +501,7 @@
   "h": 844,
   "sizes": [
    640,
-   1080,
-   1600,
+   1280,
    1755
   ],
   "alt": "The house in bright weather, a red maple in front of its balconies"
@@ -598,30 +511,28 @@
   "h": 844,
   "sizes": [
    640,
-   1080,
+   1280,
    1634
   ],
   "alt": "The garden under snow at night, lit from the house"
  },
  "b-view": {
-  "w": 2481,
-  "h": 1150,
+  "w": 2000,
+  "h": 927,
   "sizes": [
    640,
-   1080,
-   1600,
-   2481
+   1280,
+   2000
   ],
   "alt": "The view from the garden rail in early spring, snow on the mountains"
  },
  "b-living": {
-  "w": 2048,
-  "h": 1536,
+  "w": 2000,
+  "h": 1500,
   "sizes": [
    640,
-   1080,
-   1600,
-   2048
+   1280,
+   2000
   ],
   "alt": "The Bangloo living room, arches leading through to the dining table and kitchen"
  },
@@ -630,19 +541,18 @@
   "h": 759,
   "sizes": [
    640,
-   1080,
+   1280,
    1632
   ],
   "alt": "The Bangloo bedroom, morning light behind the curtains"
  },
  "b-bed2": {
-  "w": 2099,
-  "h": 1439,
+  "w": 2000,
+  "h": 1371,
   "sizes": [
    640,
-   1080,
-   1600,
-   2099
+   1280,
+   2000
   ],
   "alt": "The Bangloo bedroom, its door open to the living room"
  },
@@ -665,22 +575,20 @@
   "alt": "Bougainvillea climbing past the balconies"
  },
  "sky-california": {
-  "w": 4800,
-  "h": 8000,
+  "w": 1280,
+  "h": 2133,
   "sizes": [
    640,
-   1080,
-   1600
+   1280
   ],
   "alt": "The California Nebula, NGC 1499, in ember and gold, signed by Joydeep Mitra with the Treetops Cottage mark"
  },
  "sky-pleiades": {
-  "w": 3600,
-  "h": 4014,
+  "w": 1280,
+  "h": 1427,
   "sizes": [
    640,
-   1080,
-   1600
+   1280
   ],
   "alt": "The Pleiades, M45: bright blue stars wrapped in blue dust, signed by Joydeep Mitra with the Treetops Cottage mark"
  },
@@ -689,7 +597,6 @@
   "h": 1920,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way standing over the lit gables of Treetops Cottage"
@@ -699,7 +606,6 @@
   "h": 1920,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way over Treetops Cottage in black and white"
@@ -709,68 +615,68 @@
   "h": 842,
   "sizes": [
    640,
-   1080,
+   1280,
    1565
   ],
   "alt": "The Orion Nebula, M42, a red and blue cloud on a dark sky"
  },
  "g-cover": {
-  "w": 2400,
-  "h": 2468,
+  "w": 2000,
+  "h": 2057,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: the Glasshouse at sunset, its slate roof opened up with glass, tables lit inside and snow peaks behind"
  },
  "g-gable": {
-  "w": 2400,
-  "h": 1356,
+  "w": 2000,
+  "h": 1130,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: the lit Glasshouse at dusk among flowers and trees, mountains beyond"
  },
  "g-day": {
-  "w": 2400,
-  "h": 3185,
+  "w": 2000,
+  "h": 2654,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: the dining room in daylight, a deodar above the glass roof and the forest behind"
  },
  "g-night": {
-  "w": 2400,
-  "h": 3185,
+  "w": 2000,
+  "h": 2654,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: the same room after dark, candles on the table and the Milky Way over the glass roof"
  },
  "g-terrace": {
-  "w": 2400,
-  "h": 1426,
+  "w": 2000,
+  "h": 1188,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: a breakfast table facing snow peaks"
  },
  "g-stars": {
-  "w": 2400,
-  "h": 1267,
+  "w": 2000,
+  "h": 1056,
   "sizes": [
-   1080,
-   1600,
-   2400
+   640,
+   1280,
+   2000
   ],
   "alt": "Architectural visualisation: a telescope at the window under the night sky"
  },
@@ -860,22 +766,22 @@
   "alt": "Architectural visualisation: polished serving domes"
  },
  "t-california": {
-  "w": 3840,
-  "h": 3072,
+  "w": 2000,
+  "h": 1600,
   "sizes": [
    640,
-   1080,
-   1600
+   1280,
+   2000
   ],
   "alt": "The California Nebula, close in on its ember and gold ridge"
  },
  "t-pleiades": {
-  "w": 3211,
-  "h": 2569,
+  "w": 2000,
+  "h": 1600,
   "sizes": [
    640,
-   1080,
-   1600
+   1280,
+   2000
   ],
   "alt": "The Pleiades: bright blue stars wrapped in blue dust"
  },
@@ -893,7 +799,6 @@
   "h": 1594,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way over Treetops Cottage in black and white"
@@ -903,7 +808,6 @@
   "h": 1920,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way from the garden at Treetops Cottage, trees standing round the edge of the sky"
@@ -913,7 +817,6 @@
   "h": 1594,
   "sizes": [
    640,
-   1080,
    1280
   ],
   "alt": "The Milky Way from the garden at Treetops Cottage, trees round the edge of the sky"
@@ -937,13 +840,11 @@
   "alt": "The Corner House kitchen: dark cupboards, a black stone counter and the dining chairs"
  },
  "c-seat": {
-  "w": 2137,
-  "h": 2402,
+  "w": 1280,
+  "h": 1439,
   "sizes": [
    640,
-   1080,
-   1600,
-   2137
+   1280
   ],
   "alt": "An armchair and a low table at the Corner House window, the old deodar just outside"
  }

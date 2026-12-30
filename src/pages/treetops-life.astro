@@ -50,7 +50,7 @@ const small = [by('studio'), by('valley-side'), by('hill-side')];
               <figure class="art hero" {...alive} data-map={url('life/welcome-map.webp')} data-wind="1.3" data-reach="0.02"><img src={url('life/welcome.webp')} width="2000" height="1400" alt="Evening in the garden at Treetops: flowers on the table, the deodar and the snow line" loading="lazy" /><canvas></canvas><h2 data-w>Where Naggar<br />slows the day down</h2></figure>
               <div class="body"><h3 data-w>A stay for every kind of traveller</h3>
                 <p data-w>Private mountain homes in Naggar, fully serviced, bringing together independent accommodation, mountain views, warm hospitality and the slower pace of village life.</p>
-                <div class="twin"><img data-w src={url('photos/kitchen-1080.webp')} alt="The Penthouse kitchen in morning sun" loading="lazy" /><img data-w src={url('life/terrace.webp')} alt="Lanterns on the terrace at dusk, mountains beyond" loading="lazy" /></div></div>
+                <div class="twin"><img data-w src={url('photos/kitchen-1280.webp')} alt="The Penthouse kitchen in morning sun" loading="lazy" /><img data-w src={url('life/terrace.webp')} alt="Lanterns on the terrace at dusk, mountains beyond" loading="lazy" /></div></div>
               <p class="fine">Photograph: Joydeep Mitra. Garden and terrace: editorial visualisation.</p>
             </Fragment>}
             {i === 3 && <Fragment>
@@ -58,15 +58,15 @@ const small = [by('studio'), by('valley-side'), by('hill-side')];
               <ul class="tiles">{stays.map((s) => <li data-w><a href={url(`${s.slug}.html`)}><span class="win"><img src={url(`photos/${s.photo}.webp`)} alt="" loading="lazy" /></span><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p></a></li>)}</ul>
             </Fragment>}
             {i === 4 && <Fragment>
-              <figure class="art hero"><img class="slow" src={url('photos/window-1600.webp')} alt="The living room window of the Penthouse, open onto the Kullu valley" loading="lazy" /><h2 data-w>A home above<br />the valley.</h2></figure>
+              <figure class="art hero"><img class="slow" src={url('photos/window-2000.webp')} alt="The living room window of the Penthouse, open onto the Kullu valley" loading="lazy" /><h2 data-w>A home above<br />the valley.</h2></figure>
               <div class="body both"><div><h3 data-w>The Penthouse</h3><b data-w>3 BHK, up to 6 guests</b>
                 <p data-w>Two enclosed bedrooms and a semi-open attic. Private living, kitchen and dining. Best for families or friends comfortable sharing the semi-open upper room; not ideal for three couples wanting equal privacy.</p>
                 <a class="on" data-w href={url('penthouse.html')}>Step inside<Icon name="arrow-right" /></a></div>
-                <div class="duo"><img data-w src={url('photos/attic-1080.webp')} alt="The attic room under the timber roof" loading="lazy" /><img data-w src={url('photos/bed1-1080.webp')} alt="Bedroom one, with windows on two sides" loading="lazy" /></div></div>
+                <div class="duo"><img data-w src={url('photos/attic-1280.webp')} alt="The attic room under the timber roof" loading="lazy" /><img data-w src={url('photos/bed1-1280.webp')} alt="Bedroom one, with windows on two sides" loading="lazy" /></div></div>
             </Fragment>}
             {i === 5 && <Fragment>
               <h2 data-w>Space to settle in.</h2><p class="under" data-w>Two distinct private mountain homes.</p>
-              <div class="doors">{([['corner-house', 'c-house-1080', 'Private entrance, kitchen and dining, powder room and balconies. The kids’ room has no attached bathroom.'], ['bangloo', 'b-living-1080', 'Private verandah and sit-out area, and a kitchen and dining of your own.']] as const).map(([slug, photo, more]) => { const s = by(slug); return <a href={url(`${slug}.html`)}><span class="win" data-w><img src={url(`photos/${photo}.webp`)} alt="" loading="lazy" /></span><div data-w><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p><p class="more">{more}</p><span class="on">Open the door<Icon name="arrow-right" /></span></div></a>; })}</div>
+              <div class="doors">{([['corner-house', 'c-house-1200', 'Private entrance, kitchen and dining, powder room and balconies. The kids’ room has no attached bathroom.'], ['bangloo', 'b-living-1280', 'Private verandah and sit-out area, and a kitchen and dining of your own.']] as const).map(([slug, photo, more]) => { const s = by(slug); return <a href={url(`${slug}.html`)}><span class="win" data-w><img src={url(`photos/${photo}.webp`)} alt="" loading="lazy" /></span><div data-w><h3>{s.name}</h3><b>{s.kind}</b><p>{s.text}</p><p class="more">{more}</p><span class="on">Open the door<Icon name="arrow-right" /></span></div></a>; })}</div>
             </Fragment>}
             {i === 6 && <Fragment>
               <h2 data-w>Small in scale.<br />Rich in experience.</h2>
